@@ -11,14 +11,7 @@
       {% include "components/nav_links.html" %}
     </ul>
 
-    <form method="post" action="{% url 'set_language' %}">
-      {% csrf_token %}
-      <input type="hidden" name="lang" value="{{ other_lang }}">
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button type="submit" class="btn-secondary px-3">
-        {% icon "languages" %}<span lang="{{ other_lang }}">{% t "lang_switch_to" %}</span>
-      </button>
-    </form>
+    {% include "components/lang_toggle.html" %}
 
     <details class="group relative sm:hidden">
       <summary class="btn-secondary min-w-tap list-none px-3 [&::-webkit-details-marker]:hidden">

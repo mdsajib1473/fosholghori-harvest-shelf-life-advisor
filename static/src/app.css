@@ -96,6 +96,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Quick check: maturity only applies to tomato. Without :has support it stays visible. */
+  .quick-form:has(input[name="crop"][value="tomato"]:not(:checked)) .maturity-field {
+    display: none;
+  }
+
   /* Data table: stacked labelled rows below 640 px, a normal table above. */
   .data-table td::before {
     content: attr(data-label);

@@ -4,7 +4,7 @@ Form field with label, help text and inline error. Param: field (a bound field).
 Radio choices render as a fieldset; selects get a chevron.
 {% endcomment %}
 {% if field.widget_type == "radioselect" %}
-<fieldset class="space-y-1"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+<fieldset class="min-w-0 space-y-1"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
   <legend class="font-semibold">{{ field.label }}{% if field.field.required %} <span aria-hidden="true" class="text-unsafe-deep">*</span>{% endif %}</legend>
   <div class="flex flex-wrap gap-2">
     {% for radio in field %}

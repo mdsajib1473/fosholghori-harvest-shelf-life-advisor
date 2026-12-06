@@ -160,6 +160,35 @@ DEMO_MODE = env_bool("DEMO_MODE")
 RATE_LIMIT_ADVICE_PER_HOUR = int(os.environ.get("RATE_LIMIT_ADVICE_PER_HOUR", "20"))
 RETRIEVAL_THRESHOLD = float(os.environ.get("RETRIEVAL_THRESHOLD", "0.80"))
 
+# Shelf life engine. Storage offsets (C added to air temperature) are design
+# assumptions, not sourced values, and the interface labels them as such.
+STORAGE_CONDITION_OFFSETS = {"shade": 0.0, "open_sun": 5.0, "closed_vehicle": 8.0}
+# Risk bands on the pessimistic fraction of life used: design choices.
+RISK_TIGHT_FROM = 0.6
+RISK_UNSAFE_ABOVE = 0.9
+QUICK_MAX_HOURS_SINCE_HARVEST = 72
+# Crop slug to an i18n key shown as a caution with that crop's estimate.
+CROP_RESULT_NOTES = {"cabbage": "note_cabbage"}
+
+# Weather (Open-Meteo, no key). Free use is non commercial and needs attribution.
+OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
+OPEN_METEO_TIMEOUT = float(os.environ.get("OPEN_METEO_TIMEOUT", "8"))
+WEATHER_CACHE_TTL = 60 * 60
+WEATHER_PAST_DAYS = 3
+WEATHER_FORECAST_DAYS = 7
+SEASONAL_TABLE_PATH = BASE_DIR / "data" / "seasonal_temperature.json"
+
+# Source links shown on pages (footer, stats, method note).
+SOURCE_LINKS = {
+    "fao_151": "https://www.fao.org/4/y4893e/y4893e06.htm",
+    "fao_152": "https://www.fao.org/4/y5431e/y5431e04.htm",
+    "loss_tbs": "https://www.tbsnews.net/bangladesh/bangladesh-wastes-34-food-annually-experts-1249056",
+    "districts": "https://en.wikipedia.org/wiki/Districts_of_Bangladesh",
+    "openmeteo": "https://open-meteo.com/",
+    "openmeteo_licence": "https://open-meteo.com/en/licence",
+}
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

@@ -1,34 +1,72 @@
 {% extends "base.html" %}
 {% load ui %}
+{% block main_class %}w-full flex-1{% endblock %}
+{% block messages_class %}mx-auto max-w-5xl px-4 pt-6 sm:px-6{% endblock %}
 {% block content %}
-{% t "home_title" as title %}{% t "home_intro" as intro %}
-{% include "components/page_header.html" with title=title subtitle=intro %}
-
-<div class="grid gap-8 md:grid-cols-[2fr_1fr]">
-  <section aria-labelledby="how-heading" class="space-y-4">
-    <h2 id="how-heading" class="text-lg font-bold">{% t "home_how" %}</h2>
-    <ol class="divide-y divide-line border-y border-line">
-      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 1|digits:lang }}</span><span>{% t "home_step1" %}</span></li>
-      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 2|digits:lang }}</span><span>{% t "home_step2" %}</span></li>
-      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 3|digits:lang }}</span><span>{% t "home_step3" %}</span></li>
-      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 4|digits:lang }}</span><span>{% t "home_step4" %}</span></li>
-    </ol>
-    {% t "home_status_note" as note %}
-    {% include "components/alert.html" with kind="info" text=note %}
-  </section>
-
-  <aside class="space-y-4">
-    {% if user.is_authenticated %}
-      <p class="text-lg font-semibold">{% t "home_welcome" name=user.username %}</p>
-    {% else %}
-      {% url 'accounts:register' as register_url %}{% t "home_cta_register" as register_label %}
-      {% include "components/button.html" with label=register_label href=register_url icon_name="user-plus" %}
-      <p><a href="{% url 'accounts:login' %}">{% t "home_cta_login" %}</a></p>
-    {% endif %}
-    <div class="rounded border border-line bg-surface px-4 py-3">
-      <h2 class="font-semibold">{% t "home_crops_title" %}</h2>
-      <p class="text-muted">{% t "home_crops_list" %}</p>
+<section aria-labelledby="hero-heading" class="bg-paper">
+  <div class="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-16">
+    <div class="space-y-5">
+      <h1 id="hero-heading" class="text-xl font-bold">{% t "home_title" %}</h1>
+      <p class="text-lg text-muted">{% t "home_hero_text" %}</p>
+      {% if user.is_authenticated %}<p class="font-semibold">{% t "home_welcome" name=user.username %}</p>{% endif %}
+      <div class="flex flex-wrap gap-3">
+        {% url 'quick' as quick_url %}{% t "home_cta_quick" as quick_label %}
+        {% include "components/button.html" with label=quick_label href=quick_url icon_name="timer" %}
+        {% if not user.is_authenticated %}
+          {% url 'accounts:register' as register_url %}{% t "home_cta_register" as register_label %}
+          {% include "components/button.html" with label=register_label href=register_url icon_name="user-plus" variant="secondary" %}
+        {% endif %}
+      </div>
     </div>
-  </aside>
-</div>
+    {% if example %}
+      <figure class="space-y-3 rounded border border-line bg-surface p-4">
+        <figcaption class="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span class="rounded border border-muted px-2 font-semibold text-ink">{% t "sample" %}</span>
+          <span>{% t "home_hero_gauge_caption" hours=example.hours %}</span>
+        </figcaption>
+        <div class="flex flex-wrap gap-2">
+          {% risk_badge example.estimate.band %}
+          {% include "components/countdown_badge.html" with low=example.low_h high=example.high_h %}
+        </div>
+        {% shelf_gauge example.estimate.elapsed_hours example.estimate.remaining_hours_pessimistic example.estimate.remaining_hours_optimistic example.estimate.band %}
+      </figure>
+    {% endif %}
+  </div>
+</section>
+
+<section aria-labelledby="stats-heading" class="border-y border-line bg-surface">
+  <div class="mx-auto max-w-5xl space-y-6 px-4 py-12 sm:px-6">
+    <h2 id="stats-heading" class="text-lg font-bold">{% t "home_stats_title" %}</h2>
+    <div class="grid gap-8 md:grid-cols-3">
+      {% t "stat_loss_value" as v1 %}{% t "stat_loss_label" as l1 %}{% t "stat_loss_source" as s1 %}
+      {% include "components/stat.html" with value=v1 label=l1 source_label=s1 source_url=sources.loss_tbs %}
+      {% t "stat_crops_label" as l2 %}{% t "stat_crops_source" as s2 %}
+      {% include "components/stat.html" with value=crop_count|digits:lang label=l2 source_label=s2 source_url=sources.fao_151 %}
+      {% t "stat_districts_label" as l3 %}{% t "stat_districts_source" as s3 %}
+      {% include "components/stat.html" with value=district_count|digits:lang label=l3 source_label=s3 source_url=sources.districts %}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="how-heading" class="bg-paper">
+  <div class="mx-auto max-w-5xl space-y-6 px-4 py-12 sm:px-6">
+    <h2 id="how-heading" class="text-lg font-bold">{% t "home_how" %}</h2>
+    <ol class="grid gap-8 md:grid-cols-3">
+      {% t "home_step1_title" as st1 %}{% t "home_step1" as sx1 %}{% include "components/step.html" with number=1|digits:lang title=st1 text=sx1 %}
+      {% t "home_step2_title" as st2 %}{% t "home_step2" as sx2 %}{% include "components/step.html" with number=2|digits:lang title=st2 text=sx2 %}
+      {% t "home_step3_title" as st3 %}{% t "home_step3" as sx3 %}{% include "components/step.html" with number=3|digits:lang title=st3 text=sx3 %}
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="trust-heading" class="border-t border-line bg-surface">
+  <div class="mx-auto max-w-5xl space-y-4 px-4 py-10 sm:px-6">
+    <h2 id="trust-heading" class="text-lg font-bold">{% t "home_trust_title" %}</h2>
+    <ul class="grid gap-4 md:grid-cols-3">
+      <li class="border-l-2 border-line pl-4"><p class="text-lg font-bold">FAO</p><p class="text-muted">{% t "trust_fao" %}</p></li>
+      <li class="border-l-2 border-line pl-4"><p class="text-lg font-bold">Open-Meteo</p><p class="text-muted">{% t "trust_openmeteo" %}</p></li>
+      <li class="border-l-2 border-line pl-4"><p class="text-lg font-bold">BARI</p><p class="text-muted">{% t "trust_bari" %}</p></li>
+    </ul>
+  </div>
+</section>
 {% endblock %}

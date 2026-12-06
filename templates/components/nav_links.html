@@ -1,6 +1,8 @@
 {% load ui %}
 {% url 'home' as home_url %}
 <li><a href="{{ home_url }}" class="flex min-h-tap items-center rounded px-3 no-underline hover:bg-paper"{% if request.path == home_url %} aria-current="page"{% endif %}>{% t "nav_home" %}</a></li>
+{% url 'quick' as quick_url %}
+<li><a href="{{ quick_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == quick_url %} aria-current="page"{% endif %}>{% icon "timer" %}{% t "nav_quick" %}</a></li>
 {% if user.is_authenticated %}
   <li class="flex min-h-tap items-center px-3 text-sm text-muted">{% t "signed_in_as" name=user.username %}</li>
   <li>

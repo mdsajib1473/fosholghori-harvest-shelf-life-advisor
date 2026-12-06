@@ -31,3 +31,8 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# Never reach Open-Meteo from tests: an unmocked call fails fast and falls back.
+OPEN_METEO_FORECAST_URL = "http://127.0.0.1:9/forecast"
+OPEN_METEO_ARCHIVE_URL = "http://127.0.0.1:9/archive"
+OPEN_METEO_TIMEOUT = 0.5

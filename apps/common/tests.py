@@ -133,3 +133,36 @@ class AdminTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "jazzmin")
         self.assertContains(response, "FosholGhori")
+
+
+class HomePageTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from django.core.management import call_command
+
+        call_command("seed_reference", verbosity=0)
+
+    def test_hero_buttons_and_live_gauge(self):
+        response = self.client.get("/")
+        self.assertContains(response, 'href="/quick/"')
+        self.assertContains(response, 'href="/accounts/register/"')
+        self.assertContains(response, STRINGS["sample"]["bn"])
+        # gauge text equivalent from the engine: red tomato, 6 h at 25 C, 43 to 55 h left
+        self.assertContains(response, "আরও ৪৩ থেকে ৫৫ ঘণ্টা ভালো থাকতে পারে")
+
+    def test_stats_are_sourced(self):
+        response = self.client.get("/")
+        self.assertContains(response, STRINGS["stat_loss_value"]["bn"])
+        self.assertContains(response, settings.SOURCE_LINKS["loss_tbs"])
+        self.assertContains(response, ">৭<")
+        self.assertContains(response, ">৬৪<")
+        self.assertContains(response, settings.SOURCE_LINKS["districts"])
+
+    def test_trust_strip_and_footer(self):
+        response = self.client.get("/")
+        for name in ("FAO", "Open-Meteo", "BARI"):
+            self.assertContains(response, name)
+        self.assertContains(response, settings.SOURCE_LINKS["openmeteo_licence"])
+        self.assertContains(response, STRINGS["disclaimer"]["bn"])
+        self.assertContains(response, STRINGS["footer_licence"]["bn"])
+        self.assertContains(response, 'name="lang" value="en"', count=2)

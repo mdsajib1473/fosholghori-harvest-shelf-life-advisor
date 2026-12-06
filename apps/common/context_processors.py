@@ -1,11 +1,12 @@
 """Template context shared by every page."""
 
+from django.conf import settings
 from django.http import HttpRequest
 
 from .i18n import get_lang
 
 
-def language(request: HttpRequest) -> dict[str, str]:
-    """Expose the interface language as `lang` and the toggle target as `other_lang`."""
+def language(request: HttpRequest) -> dict[str, object]:
+    """Expose `lang`, the toggle target `other_lang` and the `sources` links used in the footer."""
     lang = get_lang(request)
-    return {"lang": lang, "other_lang": "en" if lang == "bn" else "bn"}
+    return {"lang": lang, "other_lang": "en" if lang == "bn" else "bn", "sources": settings.SOURCE_LINKS}

@@ -24,7 +24,8 @@ TEXT_PAIRS = [
     ("ink", "surface", "secondary button"),
     ("white", "unsafe", "danger button"),
     ("white", "unsafe-deep", "danger button hover"),
-    ("amber-deep", "paper", "step numbers on home"),
+    ("amber-deep", "amber-tint", "step numbers on home"),
+    ("amber-deep", "surface", "weather fallback label"),
     ("amber-deep", "amber-tint", "tight badge, warning alert"),
     ("safe-deep", "safe-tint", "safe badge, success alert"),
     ("unsafe-deep", "unsafe-tint", "unsafe badge, error alert"),
@@ -44,6 +45,7 @@ NON_TEXT_PAIRS = [
     ("unsafe", "surface", "gauge window stripes, unsafe"),
     ("amber", "amber-tint", "tight badge and warning alert border"),
     ("amber", "paper", "amber border on page"),
+    ("amber", "surface", "stat accent border, step number border"),
 ]
 
 

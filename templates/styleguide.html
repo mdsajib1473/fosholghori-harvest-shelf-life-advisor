@@ -90,6 +90,37 @@
     {% t "empty_title" as e_title %}{% t "empty_text" as e_text %}{% t "ph_action" as e_action %}
     {% include "components/empty_state.html" with title=e_title text=e_text action_label=e_action action_href="#" %}
   </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_stat" %}</h3>
+    {% t "stat_loss_value" as v1 %}{% t "stat_loss_label" as l1 %}{% t "stat_loss_source" as s1 %}
+    <div class="max-w-sm">{% include "components/stat.html" with value=v1 label=l1 source_label=s1 source_url=sources.loss_tbs %}</div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_step" %}</h3>
+    {% t "home_step1_title" as st1 %}{% t "home_step1" as sx1 %}
+    <ol class="max-w-sm">{% include "components/step.html" with number=1|digits:lang title=st1 text=sx1 %}</ol>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_chips" %}</h3>
+    <fieldset class="space-y-2">
+      <legend class="font-semibold">{% t "field_crop" %}</legend>
+      <div class="flex flex-wrap gap-2">
+        {% for value, text in section.crop_options %}
+          <label class="flex min-h-tap cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+            <span class="sr-only"><input type="radio" name="{{ section.lang }}-chip" value="{{ value }}"{% if forloop.first %} checked{% endif %}></span>{{ text }}
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_lang_toggle" %}</h3>
+    {% include "components/lang_toggle.html" %}
+  </div>
 </section>
 {% endwith %}
 {% endfor %}

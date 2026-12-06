@@ -8,6 +8,10 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST, require_safe
 
+from apps.engine.shelf_life import estimate
+from apps.lots.models import Crop, District
+from apps.lots.services import crop_params, risk_thresholds
+
 from .i18n import LANGUAGES, translate
 
 ONE_YEAR = 365 * 24 * 60 * 60
@@ -21,10 +25,33 @@ class StyleguideForm(forms.Form):
     phone = forms.CharField(required=False)
 
 
+HERO_EXAMPLE_HOURS = 6
+HERO_EXAMPLE_TEMP = 25.0
+
+
+def hero_example() -> dict | None:
+    """Engine estimate for the home page gauge: red tomato at a constant 25 C. None if not seeded."""
+    crop = Crop.objects.filter(slug="tomato-red").first()
+    if crop is None:
+        return None
+    est = estimate(crop_params(crop), [HERO_EXAMPLE_TEMP] * 24, HERO_EXAMPLE_HOURS, 0.0, risk_thresholds())
+    return {
+        "estimate": est,
+        "low_h": round(est.remaining_hours_pessimistic),
+        "high_h": round(est.remaining_hours_optimistic),
+        "hours": HERO_EXAMPLE_HOURS,
+    }
+
+
 @require_GET
 def home(request: HttpRequest) -> HttpResponse:
-    """Public Bangla first home page."""
-    return render(request, "home.html")
+    """Public Bangla first home page: hero with a live gauge, sourced facts, steps, sources."""
+    context = {
+        "example": hero_example(),
+        "crop_count": Crop.objects.count(),
+        "district_count": District.objects.count(),
+    }
+    return render(request, "home.html", context)
 
 
 @require_POST

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "quick_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "quick_title" as title %}{% t "quick_intro" as intro %}
+{% include "components/page_header.html" with title=title subtitle=intro %}
+{% include "lots/_quick_panel.html" %}
+{% endblock %}

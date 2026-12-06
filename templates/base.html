@@ -12,18 +12,33 @@
 <body class="flex min-h-screen flex-col" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   <a href="#main" class="btn-primary sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50">{% t "skip_to_content" %}</a>
   {% include "components/nav.html" %}
-  <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6">
+  <main id="main" tabindex="-1" class="{% block main_class %}mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6{% endblock %}">
     {% if messages %}
-      <div class="mb-4 space-y-2">
+      <div class="{% block messages_class %}mb-4{% endblock %} space-y-2">
         {% for message in messages %}{% include "components/alert.html" with kind=message.tags text=message.message %}{% endfor %}
       </div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="border-t border-line bg-surface">
-    <div class="mx-auto max-w-5xl px-4 py-4 text-sm text-muted sm:px-6">
-      <p class="font-semibold text-ink">{% t "site_name" %}</p>
-      <p>{% t "footer_for" %}</p>
+  <footer class="border-t-2 border-ink bg-surface">
+    <div class="mx-auto grid max-w-5xl gap-8 px-4 py-8 text-sm sm:px-6 md:grid-cols-3">
+      <div class="space-y-2">
+        <p class="text-base font-bold">{% t "site_name" %}</p>
+        <p class="text-muted">{% t "footer_for" %}</p>
+        {% include "components/lang_toggle.html" %}
+      </div>
+      <div class="space-y-2">
+        <p class="font-semibold">{% t "footer_sources" %}</p>
+        <ul class="space-y-1">
+          <li><a href="{{ sources.fao_151 }}" rel="noopener">{% t "source_fao_151" %}</a></li>
+          <li><a href="{{ sources.fao_152 }}" rel="noopener">{% t "source_fao_152" %}</a></li>
+          <li><a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a> (<a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_licence" %}</a>)</li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-muted">
+        <p>{% t "disclaimer" %}</p>
+        <p>{% t "footer_licence" %} {% t "footer_noncommercial" %}</p>
+      </div>
     </div>
   </footer>
 </body>

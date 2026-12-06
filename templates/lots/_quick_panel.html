@@ -1,0 +1,96 @@
+{% load ui %}
+{% comment %}
+Quick check form plus result. HTMX swaps this whole panel so inline errors
+show next to their fields; without JavaScript the form does a normal GET.
+{% endcomment %}
+<div id="quick-panel" class="fade-swap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+  <form method="get" action="{% url 'quick' %}" class="quick-form min-w-0 space-y-5" novalidate
+        hx-get="{% url 'quick' %}" hx-target="#quick-panel" hx-swap="outerHTML">
+    <fieldset class="min-w-0 space-y-2">
+      <legend class="font-semibold">{{ form.crop.label }} <span aria-hidden="true" class="text-unsafe-deep">*</span></legend>
+      <div class="flex flex-wrap gap-2">
+        {% for radio in form.crop %}
+          <label for="{{ radio.id_for_label }}" class="relative flex min-h-tap shrink-0 cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+            <span class="sr-only">{{ radio.tag }}</span>{{ radio.choice_label }}
+          </label>
+        {% endfor %}
+      </div>
+      {% if form.crop.errors %}<p class="text-sm font-semibold text-unsafe-deep">{{ form.crop.errors|join:" " }}</p>{% endif %}
+    </fieldset>
+
+    <div class="maturity-field">{% include "components/field.html" with field=form.maturity %}</div>
+    {% include "components/field.html" with field=form.hours %}
+    {% include "components/field.html" with field=form.district %}
+    {% include "components/field.html" with field=form.storage %}
+
+    {% t "quick_submit" as submit %}
+    {% include "components/button.html" with label=submit type="submit" icon_name="timer" %}
+  </form>
+
+  <section aria-live="polite"{% if result %} aria-labelledby="quick-result-heading"{% endif %} class="min-w-0 space-y-4">
+    {% if result %}
+      <h2 id="quick-result-heading" class="text-lg font-bold">{% t "quick_result_title" crop=crop|local_name:lang district=district|local_name:lang %}</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        {% risk_badge result.estimate.band %}
+        {% include "components/countdown_badge.html" with low=shown.low_h high=shown.high_h %}
+      </div>
+      {% if shown.spoiled %}
+        {% t "quick_spoiled" as spoiled %}{% include "components/alert.html" with kind="error" text=spoiled %}
+      {% else %}
+        <p class="text-lg">{% t "quick_remaining" low=shown.low_h high=shown.high_h low_days=shown.low_days high_days=shown.high_days %}</p>
+      {% endif %}
+      <div class="rounded border border-line bg-surface p-4">
+        {% shelf_gauge result.estimate.elapsed_hours result.estimate.remaining_hours_pessimistic result.estimate.remaining_hours_optimistic result.estimate.band %}
+      </div>
+      {% if crop_note %}
+        {% t crop_note as note %}{% include "components/alert.html" with kind="warning" text=note %}
+      {% endif %}
+      {% if result.estimate.chilling %}
+        {% t "warn_chilling" min=crop.min_safe_temp|floatformat:"-1" as chill %}{% include "components/alert.html" with kind="warning" text=chill %}
+      {% endif %}
+      {% if result.estimate.clamped %}
+        {% t "warn_clamped" as clamp %}{% include "components/alert.html" with kind="info" text=clamp %}
+      {% endif %}
+
+      <dl class="space-y-3 border-y border-line py-4">
+        <div>
+          <dt class="font-semibold">{% t "weather_label" %}</dt>
+          <dd>
+            {% if result.weather_source == "forecast" %}
+              {% t "weather_forecast" district=district|local_name:lang past=shown.past_days days=shown.forecast_days %}
+            {% else %}
+              <span class="inline-flex items-center gap-1 font-semibold text-amber-deep">{% icon "triangle-alert" "h-4 w-4" %}{% t "div_"|add:district.division as division %}{% t "weather_fallback" division=division %}</span>
+            {% endif %}
+          </dd>
+          <dd class="text-sm text-muted">
+            <a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a>,
+            <a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_licence" %}</a>.
+            {% if result.weather_source != "forecast" %}{% t "attribution_seasonal" %}{% endif %}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold">{% t "field_storage" %}</dt>
+          <dd>{% t "storage_assumption" offset=shown.offset %}</dd>
+        </div>
+      </dl>
+
+      <details class="rounded border border-line bg-surface">
+        <summary class="flex min-h-tap cursor-pointer items-center gap-2 px-4 font-semibold">{% icon "info" %}{% t "method_title" %}</summary>
+        <div class="space-y-2 px-4 pb-4">
+          <p>{% t "method_rate" %}</p>
+          <p>{% t "method_crop" ref_low=crop.ref_temp_low|floatformat:"-1" ref_high=crop.ref_temp_high|floatformat:"-1" life_low=crop.life_days_low life_high=crop.life_days_high %}</p>
+          <p>{% t "method_risk" tight=shown.tight_pct unsafe=shown.unsafe_pct %}</p>
+          <p>{% t "method_offsets" shade=shown.offsets.shade sun=shown.offsets.open_sun vehicle=shown.offsets.closed_vehicle %}</p>
+          <p>{% t "method_limits" %}</p>
+          <p class="font-semibold">{% t "method_sources" %}</p>
+          <ul class="list-disc space-y-1 pl-5">
+            <li><a href="{{ crop.source_url }}" rel="noopener">{% t "source_fao_151" %}</a></li>
+            <li><a href="{{ sources.fao_152 }}" rel="noopener">{% t "source_fao_152" %}</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="flex items-start gap-2 text-sm text-muted">{% icon "circle-alert" "mt-0.5 h-4 w-4" %}<span>{% t "disclaimer" %}</span></p>
+    {% endif %}
+  </section>
+</div>

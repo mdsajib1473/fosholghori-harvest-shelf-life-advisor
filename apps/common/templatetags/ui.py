@@ -27,6 +27,15 @@ def digits(value: object, lang: str) -> str:
     return to_lang_digits(value, lang)
 
 
+@register.filter
+def local_name(obj: object, lang: str) -> str:
+    """Bangla or English name of a Crop or District (English crop names include the maturity)."""
+    if lang == "bn":
+        return obj.name_bn
+    maturity = getattr(obj, "maturity", "")
+    return f"{obj.name_en} ({maturity})" if maturity else obj.name_en
+
+
 @lru_cache(maxsize=64)
 def _icon_markup(name: str) -> str:
     """Read a vendored Lucide SVG once. Names are limited to files in templates/icons."""
