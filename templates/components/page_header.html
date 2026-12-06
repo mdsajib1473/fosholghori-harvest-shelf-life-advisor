@@ -1,0 +1,11 @@
+{% comment %}
+Page header with the page's only h1. Params: title, subtitle (optional),
+action_label, action_href and action_icon (optional, the primary action).
+{% endcomment %}
+<header class="mb-6 flex flex-col gap-3 border-b border-ink pb-4 sm:flex-row sm:items-end sm:justify-between">
+  <div class="space-y-1">
+    <h1 class="text-xl font-bold">{{ title }}</h1>
+    {% if subtitle %}<p class="text-muted">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if action_label %}{% include "components/button.html" with label=action_label href=action_href icon_name=action_icon %}{% endif %}
+</header>

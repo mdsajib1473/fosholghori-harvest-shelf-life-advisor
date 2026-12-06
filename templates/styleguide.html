@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "sg_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "sg_title" as title %}{% t "sg_intro" as intro %}
+{% include "components/page_header.html" with title=title subtitle=intro %}
+
+{% for section in sections %}
+{% with lang=section.lang %}
+<section lang="{{ lang }}" aria-labelledby="sg-{{ lang }}" class="mb-12 space-y-8 border-t border-ink pt-6">
+  <h2 id="sg-{{ lang }}" class="text-xl font-bold">{% if lang == "bn" %}বাংলা{% else %}English{% endif %}</h2>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_header" %}</h3>
+    <div class="rounded border border-line bg-paper p-4">
+      {% t "ph_title" as ph_title %}{% t "ph_subtitle" as ph_sub %}{% t "ph_action" as ph_action %}
+      {% include "components/page_header.html" with title=ph_title subtitle=ph_sub action_label=ph_action action_href="#" action_icon="sprout" %}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_buttons" %}</h3>
+    <div class="flex flex-wrap gap-3">
+      {% t "btn_save" as l1 %}{% t "btn_cancel" as l2 %}{% t "btn_delete" as l3 %}
+      {% include "components/button.html" with label=l1 variant="primary" %}
+      {% include "components/button.html" with label=l2 variant="secondary" %}
+      {% include "components/button.html" with label=l3 variant="danger" %}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_forms" %}</h3>
+    <div class="max-w-md space-y-4">
+      {% include "components/field.html" with field=section.form.crop %}
+      {% include "components/field.html" with field=section.form.quantity %}
+      {% include "components/field.html" with field=section.form.phone %}
+      {% t "field_crop" as select_label %}
+      {% include "components/select.html" with id="sg-select-"|add:lang name="crop_filter" label=select_label options=section.crop_options selected="brinjal" %}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_alerts" %}</h3>
+    <div class="max-w-2xl space-y-2">
+      {% t "alert_info_sample" as a1 %}{% t "alert_success_sample" as a2 %}{% t "alert_warning_sample" as a3 %}{% t "alert_error_sample" as a4 %}
+      {% include "components/alert.html" with kind="info" text=a1 %}
+      {% include "components/alert.html" with kind="success" text=a2 %}
+      {% include "components/alert.html" with kind="warning" text=a3 %}
+      {% include "components/alert.html" with kind="error" text=a4 %}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_badges" %}</h3>
+    <div class="flex flex-wrap gap-2">
+      {% risk_badge "safe" %}{% risk_badge "tight" %}{% risk_badge "unsafe" %}
+      {% include "components/countdown_badge.html" with low=43 high=55 %}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_gauge" %}</h3>
+    <div class="max-w-2xl space-y-6 rounded border border-line bg-surface p-4">
+      <div class="space-y-2">
+        <p class="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span class="rounded border border-muted px-2 font-semibold text-ink">{% t "sample" %}</span>{% t "gauge_sample_caption" %}
+        </p>
+        <div class="flex flex-wrap gap-2">{% include "components/countdown_badge.html" with low=43 high=55 %}{% risk_badge "safe" %}</div>
+        {% shelf_gauge 6 42.7 54.7 "safe" %}
+      </div>
+      <div class="space-y-2">
+        <p class="flex items-center gap-2 text-sm text-muted"><span class="rounded border border-muted px-2 font-semibold text-ink">{% t "sample" %}</span> {% risk_badge "tight" %}</p>
+        {% shelf_gauge 30 8 20 "tight" %}
+      </div>
+      <div class="space-y-2">
+        <p class="flex items-center gap-2 text-sm text-muted"><span class="rounded border border-muted px-2 font-semibold text-ink">{% t "sample" %}</span> {% risk_badge "unsafe" %}</p>
+        {% shelf_gauge 50 1 6 "unsafe" %}
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_table" %}</h3>
+    {% t "table_caption_sample" as caption %}
+    {% data_table caption section.table_headers section.table_rows %}
+  </div>
+
+  <div class="space-y-3">
+    <h3 class="text-lg font-semibold">{% t "sg_empty" %}</h3>
+    {% t "empty_title" as e_title %}{% t "empty_text" as e_text %}{% t "ph_action" as e_action %}
+    {% include "components/empty_state.html" with title=e_title text=e_text action_label=e_action action_href="#" %}
+  </div>
+</section>
+{% endwith %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load ui %}
+{% comment %}
+Form field with label, help text and inline error. Param: field (a bound field).
+Radio choices render as a fieldset; selects get a chevron.
+{% endcomment %}
+{% if field.widget_type == "radioselect" %}
+<fieldset class="space-y-1"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+  <legend class="font-semibold">{{ field.label }}{% if field.field.required %} <span aria-hidden="true" class="text-unsafe-deep">*</span>{% endif %}</legend>
+  <div class="flex flex-wrap gap-2">
+    {% for radio in field %}
+      <label for="{{ radio.id_for_label }}" class="flex min-h-tap cursor-pointer items-center gap-2 rounded border border-muted bg-surface px-4 has-[:checked]:border-2 has-[:checked]:border-ink has-[:checked]:bg-amber-tint">
+        {{ radio.tag }}<span>{{ radio.choice_label }}</span>
+      </label>
+    {% endfor %}
+  </div>
+  {% if field.errors %}<p id="{{ field.auto_id }}_error" class="flex items-start gap-1 text-sm font-semibold text-unsafe-deep">{% icon "circle-alert" "mt-0.5 h-4 w-4" %}<span>{{ field.errors|join:" " }}</span></p>{% endif %}
+</fieldset>
+{% else %}
+<div class="space-y-1">
+  <label for="{{ field.id_for_label }}" class="block font-semibold">{{ field.label }}{% if field.field.required %} <span aria-hidden="true" class="text-unsafe-deep">*</span>{% endif %}</label>
+  {% if field.help_text %}<p id="{{ field.auto_id }}_help" class="text-sm text-muted">{{ field.help_text }}</p>{% endif %}
+  {% if field.widget_type == "select" %}
+    <div class="relative">{% widget field %}{% icon "chevron-down" "pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" %}</div>
+  {% else %}
+    {% widget field %}
+  {% endif %}
+  {% if field.errors %}<p id="{{ field.auto_id }}_error" class="flex items-start gap-1 text-sm font-semibold text-unsafe-deep">{% icon "circle-alert" "mt-0.5 h-4 w-4" %}<span>{{ field.errors|join:" " }}</span></p>{% endif %}
+</div>
+{% endif %}

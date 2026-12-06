@@ -1,0 +1,126 @@
+/* FosholGhori styles. Tokens live in tailwind.config.js. */
+
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-bengali-400-normal.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-bengali-600-normal.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-bengali-700-normal.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Sans Bengali";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/fonts/noto-sans-bengali-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-paper text-ink font-sans text-base antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid theme("colors.ink");
+    outline-offset: 2px;
+  }
+  a {
+    @apply underline underline-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-tap items-center justify-center gap-2 rounded border px-4 py-2 text-base font-semibold no-underline;
+  }
+  .btn-primary {
+    @apply btn border-ink bg-ink text-white hover:bg-ink/90;
+  }
+  .btn-secondary {
+    @apply btn border-ink bg-surface text-ink hover:bg-paper;
+  }
+  .btn-danger {
+    @apply btn border-unsafe bg-unsafe text-white hover:bg-unsafe-deep;
+  }
+
+  .field-input {
+    @apply block min-h-tap w-full rounded border border-muted bg-surface px-3 py-2 text-base text-ink;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-2 border-unsafe;
+  }
+
+  /* Likely spoilage window on the shelf life gauge: stripes in the risk color. */
+  .gauge-window {
+    background: repeating-linear-gradient(135deg, currentColor 0 6px, transparent 6px 10px);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Data table: stacked labelled rows below 640 px, a normal table above. */
+  .data-table td::before {
+    content: attr(data-label);
+    @apply font-semibold text-muted;
+  }
+  @media (min-width: 640px) {
+    .data-table td::before {
+      content: none;
+    }
+  }
+}
+
+/* Root elements of HTMX partials carry .fade-swap and fade in over 150 ms. */
+.fade-swap {
+  transition: opacity 150ms ease-out;
+}
+.fade-swap.htmx-added {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

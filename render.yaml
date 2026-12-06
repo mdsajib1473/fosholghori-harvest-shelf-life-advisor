@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: fosholghori
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: HF_TOKEN
+        sync: false
+      - key: HF_SPACE_ID
+        sync: false
+      - key: PROVIDER_ORDER
+        value: groq,space
+      - key: DEMO_MODE
+        value: "false"
+      - key: RATE_LIMIT_ADVICE_PER_HOUR
+        value: "20"
+      - key: RETRIEVAL_THRESHOLD
+        value: "0.80"

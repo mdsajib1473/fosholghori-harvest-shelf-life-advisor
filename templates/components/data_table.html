@@ -1,0 +1,23 @@
+{% comment %}
+Data table rendered by the data_table tag. Below 640 px each row stacks into
+label and value pairs. Numeric columns are right aligned and tabular.
+{% endcomment %}
+<div class="overflow-hidden rounded border border-line bg-surface">
+  <table class="data-table w-full border-collapse text-left">
+    <caption class="border-b border-line px-4 py-3 text-left font-semibold">{{ caption }}</caption>
+    <thead class="hidden bg-paper sm:table-header-group">
+      <tr>
+        {% for h in headers %}<th scope="col" class="px-4 py-2 text-sm font-semibold text-muted{% if h.numeric %} text-right{% endif %}">{{ h.label }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr class="block border-t border-line px-4 py-2 first:border-t-0 sm:table-row sm:border-t sm:p-0">
+          {% for cell in row %}
+            <td data-label="{{ cell.label }}" class="flex justify-between gap-4 py-1 sm:table-cell sm:px-4 sm:py-2{% if cell.numeric %} num sm:text-right{% endif %}">{{ cell.value }}</td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

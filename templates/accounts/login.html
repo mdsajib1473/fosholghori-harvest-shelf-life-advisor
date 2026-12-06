@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "login_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+<div class="max-w-md">
+  {% t "login_title" as title %}{% t "login_intro" as intro %}
+  {% include "components/page_header.html" with title=title subtitle=intro %}
+  <form method="post" class="space-y-4" novalidate>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}{% include "components/alert.html" with kind="error" text=error %}{% endfor %}
+    {% include "components/field.html" with field=form.username %}
+    {% include "components/field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% t "login_submit" as submit %}
+    {% include "components/button.html" with label=submit type="submit" icon_name="log-in" %}
+  </form>
+  <p class="mt-6"><a href="{% url 'accounts:register' %}">{% t "login_no_account" %}</a></p>
+</div>
+{% endblock %}

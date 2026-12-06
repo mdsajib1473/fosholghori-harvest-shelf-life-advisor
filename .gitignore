@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Source documents are never committed (data/sources.csv is)
+data/sources/
+
+# Node
+node_modules/
+
+# Static build output
+static/build/
+staticfiles/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+.coverage
+htmlcov/

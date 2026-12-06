@@ -1,0 +1,15 @@
+{% load ui %}
+{% url 'home' as home_url %}
+<li><a href="{{ home_url }}" class="flex min-h-tap items-center rounded px-3 no-underline hover:bg-paper"{% if request.path == home_url %} aria-current="page"{% endif %}>{% t "nav_home" %}</a></li>
+{% if user.is_authenticated %}
+  <li class="flex min-h-tap items-center px-3 text-sm text-muted">{% t "signed_in_as" name=user.username %}</li>
+  <li>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="flex min-h-tap w-full items-center gap-2 rounded px-3 font-semibold hover:bg-paper">{% icon "log-out" %}{% t "nav_logout" %}</button>
+    </form>
+  </li>
+{% else %}
+  <li><a href="{% url 'accounts:login' %}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper">{% icon "log-in" %}{% t "nav_login" %}</a></li>
+  <li><a href="{% url 'accounts:register' %}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper">{% icon "user-plus" %}{% t "nav_register" %}</a></li>
+{% endif %}

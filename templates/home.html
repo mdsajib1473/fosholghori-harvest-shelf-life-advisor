@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block content %}
+{% t "home_title" as title %}{% t "home_intro" as intro %}
+{% include "components/page_header.html" with title=title subtitle=intro %}
+
+<div class="grid gap-8 md:grid-cols-[2fr_1fr]">
+  <section aria-labelledby="how-heading" class="space-y-4">
+    <h2 id="how-heading" class="text-lg font-bold">{% t "home_how" %}</h2>
+    <ol class="divide-y divide-line border-y border-line">
+      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 1|digits:lang }}</span><span>{% t "home_step1" %}</span></li>
+      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 2|digits:lang }}</span><span>{% t "home_step2" %}</span></li>
+      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 3|digits:lang }}</span><span>{% t "home_step3" %}</span></li>
+      <li class="flex gap-4 py-3"><span class="num w-6 shrink-0 font-bold text-amber-deep">{{ 4|digits:lang }}</span><span>{% t "home_step4" %}</span></li>
+    </ol>
+    {% t "home_status_note" as note %}
+    {% include "components/alert.html" with kind="info" text=note %}
+  </section>
+
+  <aside class="space-y-4">
+    {% if user.is_authenticated %}
+      <p class="text-lg font-semibold">{% t "home_welcome" name=user.username %}</p>
+    {% else %}
+      {% url 'accounts:register' as register_url %}{% t "home_cta_register" as register_label %}
+      {% include "components/button.html" with label=register_label href=register_url icon_name="user-plus" %}
+      <p><a href="{% url 'accounts:login' %}">{% t "home_cta_login" %}</a></p>
+    {% endif %}
+    <div class="rounded border border-line bg-surface px-4 py-3">
+      <h2 class="font-semibold">{% t "home_crops_title" %}</h2>
+      <p class="text-muted">{% t "home_crops_list" %}</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

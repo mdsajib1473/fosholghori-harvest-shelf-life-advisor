@@ -1,0 +1,33 @@
+{% load static ui %}
+{% comment %}Site navigation. Links fold into a disclosure menu below 640 px.{% endcomment %}
+<header class="border-b border-line bg-surface">
+  <nav aria-label="{% t 'nav_main' %}" class="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-2 sm:px-6">
+    <a href="{% url 'home' %}" class="mr-auto flex min-h-tap items-center gap-2 text-lg font-bold no-underline">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+      <span>{% t "site_name" %}</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 sm:flex">
+      {% include "components/nav_links.html" %}
+    </ul>
+
+    <form method="post" action="{% url 'set_language' %}">
+      {% csrf_token %}
+      <input type="hidden" name="lang" value="{{ other_lang }}">
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" class="btn-secondary px-3">
+        {% icon "languages" %}<span lang="{{ other_lang }}">{% t "lang_switch_to" %}</span>
+      </button>
+    </form>
+
+    <details class="group relative sm:hidden">
+      <summary class="btn-secondary min-w-tap list-none px-3 [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">{% icon "menu" %}</span><span class="hidden group-open:inline">{% icon "x" %}</span>
+        <span class="sr-only">{% t "nav_menu" %}</span>
+      </summary>
+      <ul class="absolute right-0 z-40 mt-2 w-56 space-y-1 rounded border border-line bg-surface p-2 shadow-dropdown">
+        {% include "components/nav_links.html" %}
+      </ul>
+    </details>
+  </nav>
+</header>

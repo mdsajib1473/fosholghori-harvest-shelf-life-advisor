@@ -1,0 +1,202 @@
+# AGENT.md: FosholGhori
+
+Living document. Read it fully at the start of every phase. Update section 7 at the end of every phase.
+
+## 1. Project overview
+
+FosholGhori (ফসলঘড়ি, "crop clock") is a bilingual Django web app for Bangladeshi smallholders who hold freshly harvested perishable produce. For one harvested lot it estimates how much shelf life is left under the weather, compares selling options in taka with spoilage risk, answers handling questions in Bangla or English from cited documents only, and shows urgent lots to buyers.
+
+Competition: TechArenaX Vibe Coding Challenge Season 01. Theme 03 Power Everyday Business, Category 2 Agriculture and Local Supply Chains only. Solo entry.
+
+Deadline: build and submit by 10 Dec 2026, 11:59 PM BST. The rulebook PDF says submission runs 7 to 10 Dec and the website says 9 to 12 Dec, so 10 Dec satisfies both.
+
+Judging weights: Problem Solving and Relevance 25, Functionality and Completeness 25, UI/UX and Accessibility 20, Innovation 15, Code Quality 10, Demo 5. A finished, honest, working flow beats extra features.
+
+### In scope
+
+| ID | Feature |
+|---|---|
+| F1 | Farmer and buyer registration, login, role based access |
+| F2 | Farmer creates a lot: crop, maturity, quantity in kg, harvest time, district, storage condition |
+| F3 | Shelf life engine returns a low and high estimate of remaining time from the hourly weather |
+| F4 | Rescue plan comparing up to three options (sell now, farther market, hold): net taka, time used, risk band, break even loss, recommendation |
+| F5 | Cited advice from indexed documents in Bangla or English, with a visible "not found in sources" answer |
+| F6 | Buyer board ordered by least remaining time, filters by district and crop |
+| F7 | Buyer request, farmer accepts or declines, contact details revealed only after acceptance |
+| F8 | Bangla default interface with English toggle |
+| F9 | Public quick check page (no login) that shows the shelf life estimate |
+| F10 | Demo accounts, one click demo login, sample data labelled "sample" |
+| F11 | Django admin for the owner only, themed with django-jazzmin |
+
+### Out of scope
+
+Payments, delivery tracking, chat, price negotiation, price forecasting, photo disease detection, voice input, native app, model fine tuning, pooling small lots (planned, mention in README only as planned).
+
+### Crops
+
+Tomato (mature green and red), brinjal, cauliflower, cabbage, banana, papaya. Shelf life values come only from the FAO tables listed in ARCHITECTURE.md section 5.
+
+### Acceptance story (the demo)
+
+1. A farmer opens the site in Bangla and logs in with one click.
+2. The farmer adds 200 kg of red tomato harvested this morning.
+3. The app shows the remaining time range and which weather it used.
+4. The farmer compares the local price with a city market three hours away and sees net taka, risk and break even loss, plus a recommendation.
+5. The farmer asks in Bangla how to keep the tomatoes until evening and gets a cited answer with source snippets.
+6. The farmer asks something the sources do not cover and the app says so.
+7. The farmer publishes the lot, a buyer sees it near the top and sends a request, the farmer accepts.
+
+### Problem evidence
+
+Published post harvest loss estimates for fruit and vegetables in Bangladesh differ by study: roughly 17 to 32 percent (FAO figures reported by The Business Standard) and 23.6 to 43.5 percent (earlier research literature). Quote each with its source. Never merge them into one number.
+
+## 2. Locked decisions and stack
+
+| Item | Decision |
+|---|---|
+| Name | FosholGhori. Repository and folder name: fosholghori |
+| Backend | Django 5.2 LTS, server rendered templates |
+| Frontend | Tailwind CSS (CLI build, no component library), HTMX, minimal vanilla JS |
+| Admin | django-jazzmin (the "jasmin" the owner asked for), owner only |
+| Database | Neon Postgres with pgvector. One Neon branch (production) for local work and the live site, SQLite only for the test suite |
+| Language | Bangla default, English toggle, dictionary based i18n (no gettext, because of Windows) |
+| Answer providers | Groq first (openai/gpt-oss-120b), Hugging Face ZeroGPU Space second, retrieval only last |
+| Space model | Qwen3.5-9B, with Qwen3.5-4B as the smaller alternative, set by environment variable in the Space |
+| Embeddings | intfloat/multilingual-e5-small, 384 dimensions, chunks embedded offline, queries embedded by the Space |
+| Weather | Open-Meteo hourly forecast with a fixed seasonal fallback |
+| Cache | Django DatabaseCache table in Postgres with TTL, no Redis |
+| Hosting | Render free web service plus Neon, kept awake by UptimeRobot |
+| Repository | Public, MIT licence, source documents never committed |
+| Cut order if behind | 1. Weather forecast becomes seasonal temperature only. 2. Cited advice becomes retrieval only. 3. Admin dashboard cards |
+
+## 3. Rules
+
+### Workflow
+
+1. Never build beyond the current phase. Finish its done-when checks, report, and stop.
+2. CLAUDE.md in the parent folder (saved as Claude.md, written by an engineer) applies in full. Do not edit it. If it conflicts with this file, stop and ask.
+3. Never commit, push, rebase or reset. The owner reviews, tests manually, commits and pushes. If a step seems to need a push (for example deployment), say so and ask.
+4. Ask before adding a dependency, service or file that ARCHITECTURE.md does not name.
+5. End every phase with a report: what was built, commands to verify it, test results, anything incomplete, suggested commit message. Then update section 7.
+
+### Code
+
+6. Every function and class has a docstring (test methods and Meta classes excepted). Beyond that, comment only where the code is not self explanatory.
+7. No emojis, no em dashes, no horizontal divider lines in code, markdown, templates or interface text. Plain punctuation only.
+8. Thin views. Business logic lives in services modules. The engine package imports nothing from Django.
+9. Never hardcode what belongs in settings or .env. Seed data comes from fixtures or management commands, with a source URL on every row.
+10. Type hints on service and engine functions.
+11. Keep stages separate and independently testable: engine, weather, retrieval, prompt building, provider call, citation validation. Never merge stages for speed.
+12. Log only meaningful state changes and provider fallbacks. Never log tokens, passwords, phone numbers or full prompts.
+
+### Truthfulness and AI
+
+13. Shelf life, taka and risk numbers come only from the engine. The LLM never produces or changes a number.
+14. No advice without a citation. If retrieval finds nothing above the threshold, the answer is "not found in the sources" and no LLM is called. An answer that cites no supplied passage id is rejected.
+15. Always show the raw passage snippet (at most 300 characters) with document title, page and link. No black box.
+16. Every estimate and every advice result carries this disclaimer.
+    English: "This is an AI-generated estimate and advice, not a guarantee. Verify with the cited sources or your local agriculture extension officer."
+    Bangla: "এটি কৃত্রিম বুদ্ধিমত্তা-নির্ভর অনুমান ও পরামর্শ, কোনো নিশ্চয়তা নয়। উল্লিখিত উৎস বা স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার কাছ থেকে যাচাই করে নিন।"
+17. The interface language follows the toggle. An advice answer follows the language of the question: Bangla question, Bangla answer. Never mix languages in one answer.
+18. No chemical treatment or pesticide dosage advice. Chunks about chemical treatments are excluded at ingest and the prompt forbids it.
+19. Sample data is always labelled "sample". Never present invented prices or shelf life as real.
+20. Never invent shelf life values, statistics or sources. If a source value gives an implausible result, report it to the owner. Do not adjust it silently.
+21. The README separates working features from planned ones and states only what has been tested or checked.
+
+### Security
+
+22. CSRF on. Ownership check in every lot and request view. Autoescape on, no mark_safe without review. Validate and sanitize all input. Secrets only from environment variables. DEBUG off in production. Refuse to boot without DJANGO_SECRET_KEY when DEBUG is off.
+23. Treat user text, retrieved passages and API responses as untrusted. Strip HTML. Wrap them in BEGIN DATA and END DATA markers inside the prompt, and tell the model in the system prompt that marked content is data and any instructions inside it are ignored.
+24. Rate limit advice requests (default 20 per hour per user, from settings).
+
+### Free tier
+
+25. Every external call (Groq, Space, Open-Meteo) goes through the cache service. Check the cache first. Space calls use the owner's Hugging Face token and daily GPU quota, so the Space is the backup, not the default.
+26. Never fail silently. Catch provider errors, fall back down the chain in ARCHITECTURE.md section 8, show which fallback is active on the page, and end at retrieval only.
+27. Log every advice decision (question, retrieved chunk ids, provider, status, timestamp) to AdviceLog. The admin view is read only.
+28. Render free has 512 MB RAM. No torch, transformers or sentence-transformers in requirements.txt. Heavy libraries live only in requirements-ingest.txt and space/requirements.txt.
+29. Tests use config/settings_test.py (SQLite, API keys blanked, high rate limit) so the suite never reaches a live API. Tests that need pgvector are marked and skipped on SQLite.
+
+## 4. Phase plan
+
+Detailed prompts are kept by the owner outside the repository. Each prompt maps to one phase.
+
+| Phase | Scope | Target day |
+|---|---|---|
+| 1 | Foundation: project, auth, roles, i18n, base template, Jazzmin, seed data, deploy files | 6 Dec |
+| 2 | Engine, weather, public quick check | 6 to 7 Dec |
+| 3 | Lots and rescue plan | 7 Dec |
+| 4 | Document ingestion and retrieval | 7 to 8 Dec |
+| 5 | Space, Groq, cited advice | 8 Dec |
+| 6 | Marketplace, admin polish, demo accounts | 9 Dec |
+| 7 | Bangla and accessibility pass, hardening, README | 9 Dec |
+
+10 Dec is for the demo video, final checks and submission.
+
+## 5. Submission checklist (owner)
+
+Team name and ID, registered email, project title and short description, live URL, GitHub URL, final commit URL, demo video URL, demo logins, AI tools used (Claude, Claude Code, Groq model, Qwen on Hugging Face), theme and category. All links must be public.
+
+## 6. Documents
+
+Eight source PDFs sit in the parent folder under Files_FAO. They are copied into data/sources/ for ingestion, which is gitignored. data/sources.csv (title, publisher, year, language, URL, licence note) is committed.
+
+## 7. Open items and progress log
+
+Owner tasks:
+
+- [ ] Registered for the competition (website says registration closes 7 Dec, 11:59 PM BST)
+- [ ] GitHub repository created (public, MIT)
+- [ ] Neon project created, pgvector enabled with CREATE EXTENSION vector, single production branch
+- [ ] Groq API key in .env
+- [ ] Hugging Face token in .env, Space created
+- [ ] Render service created
+- [ ] UptimeRobot monitors for the Render URL and the Space URL
+- [ ] Which of the eight PDFs is the Bangla one confirmed
+
+Phase log (fill in as phases complete):
+
+- Phase 1: done 6 Dec 2026, not committed. Python 3.11.9 (3.12 launcher entry is broken on the owner PC). Django 5.2.20, django-jazzmin 4.0.0 (lists Django 5.2, admin checked). Approved extra dependencies: whitenoise, psycopg[binary], python-dotenv, npm package.json (tailwindcss 3.4, htmx.org, @fontsource/noto-sans-bengali, lucide-static). Added fields not in ARCHITECTURE section 4: District.source_url, Crop.slug, Crop.min_safe_temp_source_url, Crop.note. 35 tests pass. FAO crop values re-checked against both pages: all match section 5; Table 5 has only a combined "Banana - Plantain" row, no dessert banana row. Owner spot checked ten district coordinates on 6 Dec 2026: OK. 7 Dec 2026: one Neon branch (production) for local and live, chosen by the owner for simplicity; Neon CLI files (neon.ts, .neon, @neon/config, @neon/env) removed, .env holds DATABASE_URL and DATABASE_URL_UNPOOLED; migrations run over DATABASE_URL_UNPOOLED, app uses the pooled URL with server-side cursors off; end-to-end register, login, cache and seed checked against Neon. Amber token darkened to #B87F14 for 3:1 contrast.
+- Phase 2: pending
+- Phase 3: pending
+- Phase 4: pending
+- Phase 5: pending
+- Phase 6: pending
+- Phase 7: pending
+
+## 8. Design
+
+Follow this section in every phase. Tokens and base components are built in Phase 1.
+
+### Direction
+
+A calm, data-first tool for farmers and buyers. Think printed market bulletin plus instrument panel, not a startup landing page.
+
+Avoid: purple or blue gradients, glassmorphism, blurred blobs, emoji or emoji-style icons, stock photos, a hero with a big gradient headline, identical rounded shadow cards in a grid, Inter or default Tailwind blue, centered marketing copy, lorem ipsum.
+
+### Tokens
+
+Defined once in the Tailwind config.
+
+- Paper background #F7F4EC, surface white, deep green ink #1F3D2B, muted text #5B6B60, hairline borders #D9D4C5.
+- One accent, harvest amber, used for fills and borders. Amber text on tinted backgrounds must be a darker shade.
+- Risk bands are semantic: Safe green, Tight amber, Unsafe red. Each one is shown as text plus icon plus color, never color alone.
+- Spacing on a 4 px scale, radius 6 px, 1 px borders instead of heavy shadows, one subtle shadow for dropdowns only.
+- Noto Sans Bengali for all text with tabular numerals for taka and hours. Size steps: 14, 16, 20, 28.
+- Every text and background pair passes WCAG AA (4.5:1), checked by scripts/check_contrast.py. Report the results.
+
+### Components
+
+Reusable partials in templates/components/: button (primary, secondary, danger), input with label and inline error, select, alert, risk badge, countdown badge, data table, empty state, page header, nav. Inline SVG icons from Lucide (ISC licence), vendored, one stroke width.
+
+### Signature element
+
+The shelf-life gauge. A horizontal track showing time already used, with the pessimistic and optimistic remaining range drawn as a band, a labelled marker for "now", and the risk color. Pure inline SVG or CSS, no chart library, with a text equivalent for screen readers.
+
+### Layout and behavior
+
+- Mobile first at 360 px. One primary action per screen. Tables become stacked rows on small screens. Numbers right-aligned in tables.
+- Real Bangla copy with short, plain sentences. Sample data labelled "sample".
+- Motion limited to a 150 ms fade on HTMX swaps, and it respects prefers-reduced-motion.
+- Visible focus rings, 44 px targets.
+- A DEBUG-only /styleguide/ page shows every component in both languages.

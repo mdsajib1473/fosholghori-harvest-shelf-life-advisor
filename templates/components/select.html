@@ -1,0 +1,14 @@
+{% load ui %}
+{% comment %}
+Standalone select, for filters outside a Django form.
+Params: id, name, label, options (list of (value, text)), selected.
+{% endcomment %}
+<div class="space-y-1">
+  <label for="{{ id }}" class="block font-semibold">{{ label }}</label>
+  <div class="relative">
+    <select id="{{ id }}" name="{{ name }}" class="field-input appearance-none pr-10">
+      {% for value, text in options %}<option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select>
+    {% icon "chevron-down" "pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" %}
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{% load ui %}
+{% comment %}
+Shelf life gauge, rendered by the shelf_gauge tag. The visual track is hidden
+from screen readers; sr_text says the same thing in words.
+Track: time used since harvest, then time surely left, then the striped
+window in which spoilage is likely (pessimistic to optimistic end).
+{% endcomment %}
+<div class="space-y-2">
+  <p class="sr-only">{{ sr_text }}</p>
+  <div aria-hidden="true" class="{% if band == 'safe' %}text-safe{% elif band == 'tight' %}text-amber{% else %}text-unsafe{% endif %}">
+    <div class="relative pt-7">
+      <div class="absolute top-0 -translate-x-1/2 whitespace-nowrap text-sm font-semibold text-ink" style="left: {{ now_pct|stringformat:'.2f' }}%">{{ now_label }}</div>
+      <div class="relative h-8 w-full overflow-hidden rounded border border-muted bg-surface">
+        <div class="absolute inset-y-0 left-0 bg-line" style="width: {{ now_pct|stringformat:'.2f' }}%"></div>
+        <div class="absolute inset-y-0 {% if band == 'safe' %}bg-safe-tint{% elif band == 'tight' %}bg-amber-tint{% else %}bg-unsafe-tint{% endif %}" style="left: {{ now_pct|stringformat:'.2f' }}%; width: {{ left_pct|stringformat:'.2f' }}%"></div>
+        <div class="gauge-window absolute inset-y-0" style="left: {{ low_pct|stringformat:'.2f' }}%; width: {{ band_pct|stringformat:'.2f' }}%"></div>
+      </div>
+      <div class="absolute bottom-0 top-6 w-0.5 -translate-x-1/2 bg-ink" style="left: {{ now_pct|stringformat:'.2f' }}%"></div>
+    </div>
+    <div class="num mt-1 flex justify-between text-sm text-muted">
+      <span>{{ start_label }}</span><span>{{ end_label }}</span>
+    </div>
+    <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink">
+      <li class="flex items-center gap-2"><span class="inline-block h-3 w-5 rounded border border-muted bg-line"></span>{% t "gauge_used" %}</li>
+      <li class="flex items-center gap-2"><span class="inline-block h-3 w-5 rounded border border-muted {% if band == 'safe' %}bg-safe-tint{% elif band == 'tight' %}bg-amber-tint{% else %}bg-unsafe-tint{% endif %}"></span>{% t "gauge_left" %}</li>
+      <li class="flex items-center gap-2"><span class="gauge-window inline-block h-3 w-5 rounded border border-muted {% if band == 'safe' %}text-safe{% elif band == 'tight' %}text-amber{% else %}text-unsafe{% endif %}"></span>{% t "gauge_range" %}</li>
+    </ul>
+  </div>
+</div>
