@@ -1,0 +1,9 @@
+# Offline ingestion and retrieval evaluation on the owner's PC only.
+# Never installed on Render (512 MB): the web app uses requirements.txt.
+# Install: pip install -r requirements-ingest.txt
+-r requirements.txt
+pypdf==7.3.0
+sentence-transformers==6.3.0
+# CPU only torch wheel (no CUDA download).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0

@@ -158,7 +158,7 @@ HF_SPACE_ID = os.environ.get("HF_SPACE_ID", "")
 PROVIDER_ORDER = env_list("PROVIDER_ORDER", "groq,space")
 DEMO_MODE = env_bool("DEMO_MODE")
 RATE_LIMIT_ADVICE_PER_HOUR = int(os.environ.get("RATE_LIMIT_ADVICE_PER_HOUR", "20"))
-RETRIEVAL_THRESHOLD = float(os.environ.get("RETRIEVAL_THRESHOLD", "0.80"))
+RETRIEVAL_THRESHOLD = float(os.environ.get("RETRIEVAL_THRESHOLD", "0.84"))
 
 # Shelf life engine. Storage offsets (C added to air temperature) are design
 # assumptions, not sourced values, and the interface labels them as such.
@@ -201,6 +201,54 @@ SOURCE_LINKS = {
     "openmeteo": "https://open-meteo.com/",
     "openmeteo_licence": "https://open-meteo.com/en/licence",
 }
+
+# Knowledge: ingestion and retrieval (ARCHITECTURE section 7).
+SOURCES_CSV = BASE_DIR / "data" / "sources.csv"
+SOURCES_DIR = BASE_DIR / "data" / "sources"
+EVAL_QUESTIONS_CSV = BASE_DIR / "data" / "eval" / "questions.csv"
+EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
+CHUNK_WORDS = 350
+CHUNK_OVERLAP_WORDS = 60
+RETRIEVAL_TOP_K = 4
+SNIPPET_CHARS = 300
+# Documents with this licence note keep only a SNIPPET_CHARS snippet per chunk in the
+# database (the embedding is still computed from the whole chunk).
+SNIPPET_ONLY_LICENCE_NOTE = "licence not stated; short cited snippets with link to original only"
+# Crop keys (matching Crop names in lower case) and the words that tag a chunk.
+# Mango is tagged only so mango-only passages are kept out of other crops' results.
+CROP_KEYWORDS = {
+    "tomato": ["tomato", "tomatoes", "টমেটো"],
+    "brinjal": ["brinjal", "eggplant", "aubergine", "বেগুন"],
+    "cauliflower": ["cauliflower", "ফুলকপি"],
+    "cabbage": ["cabbage", "বাঁধাকপি"],
+    "banana": ["banana", "bananas", "plantain", "কলা"],
+    "papaya": ["papaya", "papayas", "pawpaw", "পেঁপে"],
+    "mango": ["mango", "mangoes", "আম"],
+}
+# Topics in English and Bangla. Used to tag chunks and, in the lexical
+# fallback, to turn a Bangla question into English search words.
+TOPIC_KEYWORDS = {
+    "harvest": ["harvest", "harvesting", "maturity", "mature", "picking", "ফসল তোলা", "সংগ্রহ", "পরিপক্ব"],
+    "handling": ["handling", "bruise", "bruising", "damage", "injury", "drop", "নাড়াচাড়া", "আঘাত", "থেঁতলে"],
+    "cooling": ["cooling", "precooling", "pre-cooling", "cool", "shade", "evaporative", "ঠান্ডা", "ছায়া"],
+    "storage": ["storage", "store", "stored", "shelf life", "keeping quality", "সংরক্ষণ", "রাখা", "রাখব", "রাখবো", "রাখতে"],
+    "temperature": ["temperature", "heat", "hot", "chilling", "তাপমাত্রা", "গরম", "রোদ"],
+    "packaging": ["packaging", "package", "crate", "crates", "carton", "box", "sack", "basket", "প্যাকেট", "ঝুড়ি", "বস্তা", "ক্রেট"],
+    "transport": ["transport", "transportation", "vehicle", "truck", "loading", "market", "পরিবহন", "গাড়ি", "বাজার"],
+    "ripening": ["ripening", "ripen", "ripe", "ethylene", "পাকা", "পাকানো", "পাকে"],
+    "hygiene": ["wash", "washing", "clean", "hygiene", "sanitation", "ধোয়া", "পরিষ্কার"],
+    "sorting": ["sort", "sorting", "grade", "grading", "cull", "বাছাই"],
+    "humidity": ["humidity", "moisture", "water loss", "shrivel", "wilting", "আর্দ্রতা", "শুকিয়ে"],
+    "processing": ["drying", "dried", "pickle", "jam", "processing", "শুকানো", "আচার"],
+}
+# A chunk mentioning any of these is about chemical treatment and is not ingested (rule 18).
+CHEMICAL_EXCLUDE_KEYWORDS = [
+    "fungicide", "fungicides", "pesticide", "pesticides", "insecticide", "insecticides",
+    "chlorine", "hypochlorite", "bleach", "ppm", "carbide", "ethephon", "ethrel",
+    "benomyl", "thiabendazole", "imazalil", "carbendazim", "prochloraz", "sulphur dioxide",
+    "sulfur dioxide", "fumigat", "formalin", "formaldehyde", "1-mcp", "methylcyclopropene",
+    "কীটনাশক", "ছত্রাকনাশক", "কার্বাইড", "ফরমালিন", "রাসায়নিক",
+]
 
 LOGGING = {
     "version": 1,

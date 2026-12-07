@@ -49,6 +49,7 @@ fosholghori/
   apps/
     accounts/                   user, role, profile
     lots/                       District, Crop, Lot, SaleOption, views, forms, services.py, urls.py
+                                test_lots.py
     engine/                     shelf_life.py, rescue.py (no Django imports)
     weather/                    client.py, seasonal.py,
                                 management/commands/build_seasonal_table.py
@@ -57,7 +58,8 @@ fosholghori/
                                 management/commands/ingest_sources.py, eval_retrieval.py
     market/                     BuyRequest, board views
     common/                     cache_service.py, i18n.py, templatetags, throttle.py, sanitize.py
-  templates/                    lots/ (quick check), components/ (including stat, step, lang_toggle)
+  templates/                    lots/ (quick check, _shelf_life.html, dashboard.html, lot_form.html,
+                                lot_detail.html, _plan_panel.html), components/ (including stat, step, lang_toggle)
   static/
   space/                        app.py, requirements.txt (the Hugging Face Space)
   data/
