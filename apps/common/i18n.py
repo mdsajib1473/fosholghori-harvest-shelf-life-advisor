@@ -86,6 +86,10 @@ STRINGS: dict[str, dict[str, str]] = {
         "bn": "আরও {low} থেকে {high} ঘণ্টা ভালো থাকতে পারে (প্রায় {low_days} থেকে {high_days} দিন)।",
         "en": "It may stay good for {low} to {high} more hours (about {low_days} to {high_days} days).",
     },
+    "quick_remaining_single": {
+        "bn": "আরও প্রায় {n} ঘণ্টা ভালো থাকতে পারে (প্রায় {days} দিন)।",
+        "en": "It may stay good for about {n} more hours (about {days} days).",
+    },
     "quick_spoiled": {
         "bn": "এই হিসাবে ফসলের ভালো থাকার সময় শেষ। বিক্রি বা খাওয়ার আগে নিজে দেখে নিন।",
         "en": "By this estimate the produce has reached the end of its life. Check it yourself before selling or eating.",
@@ -163,6 +167,97 @@ STRINGS: dict[str, dict[str, str]] = {
     "div_Rajshahi": {"bn": "রাজশাহী", "en": "Rajshahi"},
     "div_Rangpur": {"bn": "রংপুর", "en": "Rangpur"},
     "div_Sylhet": {"bn": "সিলেট", "en": "Sylhet"},
+    # Lots
+    "nav_lots": {"bn": "আমার লট", "en": "My lots"},
+    "lots_title": {"bn": "আমার লট", "en": "My lots"},
+    "lots_subtitle": {"bn": "যে লট সবচেয়ে আগে নষ্ট হতে পারে, সেটি সবার উপরে।", "en": "The lot that may spoil first is at the top."},
+    "lots_new": {"bn": "নতুন লট", "en": "New lot"},
+    "lots_empty_title": {"bn": "এখনো কোনো লট নেই", "en": "No lots yet"},
+    "lots_empty_text": {"bn": "তোলা ফসলের একটি লট যোগ করুন। বাকি সময় আর বিক্রির হিসাব এখানে দেখা যাবে।", "en": "Add a lot of harvested produce. Its time left and selling plan will show here."},
+    "lots_closed_title": {"bn": "বন্ধ করা লট", "en": "Closed lots"},
+    "lot_summary": {"bn": "{qty} কেজি, {district}", "en": "{qty} kg, {district}"},
+    "lot_harvested_ago": {"bn": "তোলার পর {n} ঘণ্টা", "en": "{n} hours since harvest"},
+    "lot_open": {"bn": "লট দেখুন", "en": "Open lot"},
+    "lot_create_title": {"bn": "নতুন লট", "en": "New lot"},
+    "lot_create_intro": {"bn": "তোলা ফসলের তথ্য দিন। পরে বদলাতে পারবেন।", "en": "Enter the harvested produce. You can change it later."},
+    "lot_edit_title": {"bn": "লট বদলান", "en": "Edit lot"},
+    "lot_save": {"bn": "লট সংরক্ষণ করুন", "en": "Save lot"},
+    "lot_edit": {"bn": "বদলান", "en": "Edit"},
+    "lot_close": {"bn": "লট বন্ধ করুন", "en": "Close lot"},
+    "lot_close_help": {"bn": "বিক্রি শেষ হলে বা আর দরকার না থাকলে লটটি বন্ধ করুন।", "en": "Close the lot when it is sold or no longer needed."},
+    "lot_detail_title": {"bn": "{crop}, {qty} কেজি", "en": "{crop}, {qty} kg"},
+    "lot_detail_subtitle": {"bn": "{district} জেলা। তোলার পর {age} ঘণ্টা।", "en": "{district} district. {age} hours since harvest."},
+    "lot_shelf_title": {"bn": "আর কত সময় ভালো থাকবে", "en": "Time left"},
+    "lot_status": {"bn": "অবস্থা", "en": "Status"},
+    "status_draft": {"bn": "খসড়া", "en": "Draft"},
+    "status_listed": {"bn": "তালিকায়", "en": "Listed"},
+    "status_reserved": {"bn": "সংরক্ষিত", "en": "Reserved"},
+    "status_closed": {"bn": "বন্ধ", "en": "Closed"},
+    "msg_lot_saved": {"bn": "লট সংরক্ষণ হয়েছে।", "en": "Lot saved."},
+    "msg_lot_closed": {"bn": "লট বন্ধ করা হয়েছে।", "en": "Lot closed."},
+    "msg_lot_is_closed": {"bn": "বন্ধ করা লট বদলানো যায় না।", "en": "A closed lot cannot be changed."},
+    "msg_farmers_only": {"bn": "এই পাতা শুধু কৃষকদের জন্য।", "en": "This page is for farmers only."},
+    "field_harvested_at": {"bn": "কখন তোলা হয়েছে", "en": "Harvest time"},
+    "help_harvested_at": {"bn": "গত {max} ঘণ্টার মধ্যে, ভবিষ্যতের সময় নয়।", "en": "Within the last {max} hours, not in the future."},
+    "err_harvest_future": {"bn": "তোলার সময় ভবিষ্যতে হতে পারে না।", "en": "The harvest time cannot be in the future."},
+    "err_harvest_old": {"bn": "গত {max} ঘণ্টার মধ্যে তোলা ফসলের হিসাবই করা যায়।", "en": "Only produce harvested within the last {max} hours can be estimated."},
+    "help_quantity": {"bn": "০ এর বেশি, {max} কেজি পর্যন্ত।", "en": "More than 0, up to {max} kg."},
+    "err_quantity": {"bn": "০ এর বেশি এবং {max} কেজি পর্যন্ত একটি সংখ্যা দিন।", "en": "Enter a number above 0 and up to {max} kg."},
+    "err_number": {"bn": "একটি সংখ্যা দিন।", "en": "Enter a number."},
+    "choose_crop": {"bn": "ফসল বেছে নিন", "en": "Choose a crop"},
+    # Rescue plan
+    "plan_title": {"bn": "বিক্রির হিসাব", "en": "Selling plan"},
+    "plan_intro": {
+        "bn": "এখনই বিক্রি, দূরের বাজার আর রেখে পরে বিক্রি, তিনটি মিলিয়ে দেখুন। দাম ও খরচ টাকায় দিন।",
+        "en": "Compare selling now, a farther market and holding to sell later. Enter prices and costs in taka.",
+    },
+    "plan_sample_note": {
+        "bn": "ঘরে নমুনা মান বসানো আছে। নিজের দাম আর খরচ দিয়ে বদলে নিন।",
+        "en": "The fields hold sample values. Replace them with your own prices and costs.",
+    },
+    "plan_submit": {"bn": "হিসাব করুন", "en": "Calculate"},
+    "working": {"bn": "হিসাব হচ্ছে, একটু অপেক্ষা করুন।", "en": "Calculating, please wait."},
+    "plan_table_caption": {"bn": "বিকল্পগুলোর তুলনা", "en": "Options compared"},
+    "plan_table_caption_sample": {"bn": "বিকল্পগুলোর তুলনা (নমুনা মান)", "en": "Options compared (sample values)"},
+    "option_now": {"bn": "এখনই বিক্রি (কাছের বাজার)", "en": "Sell now (nearby market)"},
+    "option_market": {"bn": "দূরের বাজারে বিক্রি", "en": "Sell at a farther market"},
+    "option_hold": {"bn": "রেখে পরে বিক্রি", "en": "Hold and sell later"},
+    "option_optional": {"bn": "ঐচ্ছিক। দাম খালি রাখলে এই বিকল্প বাদ যাবে।", "en": "Optional. Leave the price empty to skip this option."},
+    "field_price_per_kg": {"bn": "দাম (টাকা প্রতি কেজি)", "en": "Price (taka per kg)"},
+    "field_transport_cost": {"bn": "পরিবহন খরচ (টাকা)", "en": "Transport cost (taka)"},
+    "field_other_cost": {"bn": "অন্যান্য খরচ (টাকা)", "en": "Other cost (taka)"},
+    "field_travel_hours": {"bn": "যেতে কত ঘণ্টা", "en": "Travel hours"},
+    "field_hold_hours": {"bn": "কত ঘণ্টা রাখবেন", "en": "Hours to hold"},
+    "field_condition": {"bn": "এই সময়ে কোথায় থাকবে", "en": "Kept where during this time"},
+    "err_price": {"bn": "{min} থেকে {max} টাকার মধ্যে দাম দিন।", "en": "Enter a price from {min} to {max} taka."},
+    "err_cost": {"bn": "০ থেকে {max} টাকার মধ্যে দিন।", "en": "Enter an amount from 0 to {max} taka."},
+    "err_option_hours": {"bn": "০ থেকে {max} ঘণ্টার মধ্যে দিন।", "en": "Enter hours from 0 to {max}."},
+    "col_option": {"bn": "বিকল্প", "en": "Option"},
+    "col_net_taka": {"bn": "নিট আয় (টাকা)", "en": "Net (taka)"},
+    "col_time_used": {"bn": "আয়ু খরচ", "en": "Life used"},
+    "col_remaining_after": {"bn": "পরে বাকি থাকবে", "en": "Left afterwards"},
+    "col_risk": {"bn": "ঝুঁকি", "en": "Risk"},
+    "col_break_even": {"bn": "সমান-লাভের সীমা", "en": "Break even loss"},
+    "pct_range": {"bn": "{low}% থেকে {high}%", "en": "{low}% to {high}%"},
+    "pct_single": {"bn": "প্রায় {n}%", "en": "About {n}%"},
+    "hours_range": {"bn": "{low} থেকে {high} ঘণ্টা", "en": "{low} to {high} hours"},
+    "hours_about": {"bn": "প্রায় {n} ঘণ্টা", "en": "About {n} hours"},
+    "break_even_value": {"bn": "{pct}% পর্যন্ত নষ্ট হলেও এখনকার চেয়ে বেশি", "en": "Beats selling now unless over {pct}% is lost"},
+    "break_even_never": {"bn": "এখন বিক্রির চেয়ে কখনো বেশি নয়", "en": "Never beats selling now"},
+    "break_even_na": {"bn": "প্রযোজ্য নয়", "en": "Not applicable"},
+    "recommended": {"bn": "সুপারিশ", "en": "Recommended"},
+    "rec_normal": {
+        "bn": "সুপারিশ: {option}। ঝুঁকিপূর্ণ নয় এমন বিকল্পগুলোর মধ্যে এতে নিট আয় সবচেয়ে বেশি, {net} টাকা।",
+        "en": "Recommended: {option}. It has the highest net, {net} taka, among the options that are not Unsafe.",
+    },
+    "rec_all_unsafe": {
+        "bn": "সব বিকল্পই ঝুঁকিপূর্ণ। যত দ্রুত সম্ভব বিক্রি করুন, কারণ পরে বিক্রি করতে গেলে ফসল নষ্ট হয়ে যেতে পারে।",
+        "en": "Every option is Unsafe. Sell as soon as possible, because the produce may spoil before a later sale.",
+    },
+    "plan_method": {
+        "bn": "নিট আয় = দাম x পরিমাণ, তা থেকে পরিবহন ও অন্যান্য খরচ বাদ। আয়ু খরচ ও ঝুঁকি ইঞ্জিনের হিসাব, কম আয়ু ধরে। সমান-লাভের সীমা হলো কতটা ফসল নষ্ট হলে এই বিকল্প আর এখন বিক্রির চেয়ে লাভজনক থাকে না।",
+        "en": "Net = price x quantity, minus transport and other costs. Life used and risk come from the engine, using the shorter life. Break even loss is how much of the produce can be lost before this option stops beating selling now.",
+    },
     # Footer
     "footer_sources": {"bn": "উৎস", "en": "Sources"},
     "footer_licence": {"bn": "সোর্স কোড MIT লাইসেন্সে।", "en": "Source code under the MIT licence."},
@@ -210,6 +305,11 @@ STRINGS: dict[str, dict[str, str]] = {
     "risk_tight": {"bn": "সময় কম", "en": "Tight"},
     "risk_unsafe": {"bn": "ঝুঁকিপূর্ণ", "en": "Unsafe"},
     "countdown_hours": {"bn": "{low} থেকে {high} ঘণ্টা বাকি", "en": "{low} to {high} hours left"},
+    "countdown_about": {"bn": "প্রায় {n} ঘণ্টা বাকি", "en": "About {n} hours left"},
+    "gauge_sr_single": {
+        "bn": "তোলার পর {elapsed} ঘণ্টা পার হয়েছে। আরও প্রায় {n} ঘণ্টা ভালো থাকতে পারে। ঝুঁকি: {risk}।",
+        "en": "{elapsed} hours have passed since harvest. It may stay good for about {n} more hours. Risk: {risk}.",
+    },
     "hours_short": {"bn": "{n} ঘণ্টা", "en": "{n} h"},
     "gauge_used": {"bn": "পার হয়েছে", "en": "Used"},
     "gauge_now": {"bn": "এখন", "en": "Now"},
@@ -277,6 +377,14 @@ def to_lang_digits(value: object, lang: str) -> str:
     """Render a value as text, with Bangla digits when the language is bn."""
     text = str(value)
     return text.translate(BN_DIGITS) if lang == "bn" else text
+
+
+ASCII_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+def from_lang_digits(value: object) -> object:
+    """Turn Bangla digits typed into a form into ASCII digits. Non text values pass through."""
+    return value.translate(ASCII_DIGITS) if isinstance(value, str) else value
 
 
 def translate(key: str, lang: str, **params: object) -> str:

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ lot.crop|local_name:lang }} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "lot_detail_title" crop=lot.crop|local_name:lang qty=lot.quantity_kg|floatformat:"-1" as title %}
+{% t "lot_detail_subtitle" district=lot.district|local_name:lang age=age as subtitle %}
+{% include "components/page_header.html" with title=title subtitle=subtitle %}
+
+<div class="mb-8 flex flex-wrap items-center gap-3">
+  <span class="inline-flex min-h-8 items-center rounded border border-muted bg-surface px-2 text-sm font-semibold">{% t "lot_status" %}: {% t "status_"|add:lot.status %}</span>
+  {% if lot.status != "closed" %}
+    {% url 'lot_edit' lot.pk as edit_url %}{% t "lot_edit" as edit_label %}
+    {% include "components/button.html" with label=edit_label href=edit_url variant="secondary" %}
+  {% endif %}
+</div>
+
+<div class="space-y-10">
+  <section aria-labelledby="shelf-heading" class="max-w-2xl space-y-4">
+    <h2 id="shelf-heading" class="text-lg font-bold">{% t "lot_shelf_title" %}</h2>
+    {% include "lots/_shelf_life.html" %}
+  </section>
+
+  <section aria-labelledby="plan-heading" class="min-w-0 space-y-4">
+    <h2 id="plan-heading" class="text-lg font-bold">{% t "plan_title" %}</h2>
+    {% if lot.status != "closed" %}
+      {% include "lots/_plan_panel.html" %}
+    {% else %}
+      {% t "msg_lot_is_closed" as closed_text %}{% include "components/alert.html" with kind="info" text=closed_text %}
+    {% endif %}
+  </section>
+</div>
+
+{% if lot.status != "closed" %}
+  <form method="post" action="{% url 'lot_close' lot.pk %}" class="mt-10 space-y-2 border-t border-line pt-6">
+    {% csrf_token %}
+    <p class="text-muted">{% t "lot_close_help" %}</p>
+    {% t "lot_close" as close_label %}
+    {% include "components/button.html" with label=close_label type="submit" variant="danger" icon_name="x" %}
+  </form>
+{% endif %}
+{% endblock %}

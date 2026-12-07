@@ -1,8 +1,8 @@
-"""Admin for districts and crops."""
+"""Admin for districts, crops, lots and sale options."""
 
 from django.contrib import admin
 
-from .models import Crop, District
+from .models import Crop, District, Lot, SaleOption
 
 
 @admin.register(District)
@@ -29,3 +29,21 @@ class CropAdmin(admin.ModelAdmin):
         "min_safe_temp",
     )
     search_fields = ("name_en", "name_bn", "slug")
+
+
+class SaleOptionInline(admin.TabularInline):
+    """Sale options edited on the lot page."""
+
+    model = SaleOption
+    extra = 0
+
+
+@admin.register(Lot)
+class LotAdmin(admin.ModelAdmin):
+    """Lots with status, crop and district filters."""
+
+    list_display = ("crop", "quantity_kg", "farmer", "district", "harvested_at", "status", "is_sample")
+    list_filter = ("status", "crop", "district__division", "is_sample")
+    search_fields = ("farmer__username", "district__name_en", "district__name_bn")
+    autocomplete_fields = ("farmer", "district")
+    inlines = [SaleOptionInline]

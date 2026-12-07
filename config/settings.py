@@ -167,6 +167,19 @@ STORAGE_CONDITION_OFFSETS = {"shade": 0.0, "open_sun": 5.0, "closed_vehicle": 8.
 RISK_TIGHT_FROM = 0.6
 RISK_UNSAFE_ABOVE = 0.9
 QUICK_MAX_HOURS_SINCE_HARVEST = 72
+# Lot and rescue plan input bounds.
+LOT_MAX_QUANTITY_KG = 50000
+LOT_MAX_HOURS_SINCE_HARVEST = 72
+PRICE_PER_KG_MIN = 1
+PRICE_PER_KG_MAX = 1000
+OPTION_COST_MAX = 200000
+OPTION_MAX_HOURS = 72
+# Prefilled rescue plan values, always labelled "sample" in the interface.
+SAMPLE_SALE_OPTIONS = {
+    "now": {"price_per_kg": 18, "transport_cost": 0, "other_cost": 0, "hours": 0, "condition": "shade"},
+    "market": {"price_per_kg": 26, "transport_cost": 1200, "other_cost": 200, "hours": 3, "condition": "closed_vehicle"},
+    "hold": {"price_per_kg": 22, "transport_cost": 0, "other_cost": 0, "hours": 12, "condition": "shade"},
+}
 # Crop slug to an i18n key shown as a caution with that crop's estimate.
 CROP_RESULT_NOTES = {"cabbage": "note_cabbage"}
 

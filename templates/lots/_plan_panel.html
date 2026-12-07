@@ -1,0 +1,78 @@
+{% load ui %}
+{% comment %}
+Rescue plan: three option forms, then the engine's comparison and recommendation.
+HTMX swaps this whole panel; without JavaScript the form posts and the page reloads.
+{% endcomment %}
+<div id="plan-panel" class="fade-swap space-y-6">
+  <p class="text-muted">{% t "plan_intro" %}</p>
+  {% if plan_is_sample %}
+    <p class="flex items-start gap-2 rounded border border-line bg-surface px-4 py-3">
+      <span class="shrink-0 rounded border border-muted px-2 text-sm font-semibold">{% t "sample" %}</span>
+      <span>{% t "plan_sample_note" %}</span>
+    </p>
+  {% endif %}
+
+  <form method="post" action="{% url 'lot_plan' lot.pk %}" class="space-y-6" novalidate
+        hx-post="{% url 'lot_plan' lot.pk %}" hx-target="#plan-panel" hx-swap="outerHTML"
+        hx-disabled-elt="find button[type=submit]" hx-indicator="#plan-working">
+    {% csrf_token %}
+    {% for form in option_forms %}
+      <fieldset class="min-w-0 space-y-3 rounded border border-line bg-surface p-4">
+        <legend class="px-1 font-bold">{{ form.title }}</legend>
+        {% if form.optional %}<p class="text-sm text-muted">{% t "option_optional" %}</p>{% endif %}
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {% include "components/field.html" with field=form.price_per_kg %}
+          {% include "components/field.html" with field=form.hours %}
+          {% include "components/field.html" with field=form.transport_cost %}
+          {% include "components/field.html" with field=form.other_cost %}
+        </div>
+        {% include "components/field.html" with field=form.condition %}
+      </fieldset>
+    {% endfor %}
+    <div class="flex flex-wrap items-center gap-3">
+      {% t "plan_submit" as submit %}
+      {% include "components/button.html" with label=submit type="submit" icon_name="timer" %}
+      <span id="plan-working" class="htmx-indicator text-muted" role="status">{% t "working" %}</span>
+    </div>
+  </form>
+
+  <div aria-live="polite" class="space-y-4">
+    {% if plan %}
+      {% include "components/alert.html" with kind=plan.all_unsafe|yesno:"error,success" text=plan.reason %}
+      <div class="overflow-hidden rounded border border-line bg-surface">
+        <table class="data-table w-full border-collapse text-left">
+          <caption class="border-b border-line px-4 py-3 text-left font-semibold">
+            {% if plan_is_sample %}{% t "plan_table_caption_sample" %}{% else %}{% t "plan_table_caption" %}{% endif %}
+          </caption>
+          <thead class="hidden bg-paper sm:table-header-group">
+            <tr>
+              <th scope="col" class="px-4 py-2 text-sm font-semibold text-muted">{% t "col_option" %}</th>
+              <th scope="col" class="px-4 py-2 text-right text-sm font-semibold text-muted">{% t "col_net_taka" %}</th>
+              <th scope="col" class="px-4 py-2 text-right text-sm font-semibold text-muted">{% t "col_time_used" %}</th>
+              <th scope="col" class="px-4 py-2 text-right text-sm font-semibold text-muted">{% t "col_remaining_after" %}</th>
+              <th scope="col" class="px-4 py-2 text-sm font-semibold text-muted">{% t "col_risk" %}</th>
+              <th scope="col" class="px-4 py-2 text-sm font-semibold text-muted">{% t "col_break_even" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in plan.rows %}
+              <tr class="block border-t border-line px-4 py-2 first:border-t-0 sm:table-row sm:border-t sm:p-0{% if row.recommended %} bg-paper{% endif %}">
+                <th scope="row" class="block py-1 text-left font-bold sm:table-cell sm:px-4 sm:py-2">
+                  {{ row.title }}{% if row.recommended %} <span class="ml-1 inline-flex items-center gap-1 rounded border border-ink px-1 text-sm">{% icon "circle-check" "h-4 w-4" %}{% t "recommended" %}</span>{% endif %}
+                </th>
+                {% t "col_net_taka" as l_net %}{% t "col_time_used" as l_used %}{% t "col_remaining_after" as l_left %}{% t "col_risk" as l_risk %}{% t "col_break_even" as l_be %}
+                <td data-label="{{ l_net }}" class="num flex justify-between gap-4 py-1 sm:table-cell sm:px-4 sm:py-2 sm:text-right">{{ row.net }}</td>
+                <td data-label="{{ l_used }}" class="num flex justify-between gap-4 py-1 sm:table-cell sm:px-4 sm:py-2 sm:text-right">{{ row.used }}</td>
+                <td data-label="{{ l_left }}" class="num flex justify-between gap-4 py-1 sm:table-cell sm:px-4 sm:py-2 sm:text-right">{{ row.left }}</td>
+                <td data-label="{{ l_risk }}" class="flex items-center justify-between gap-4 py-1 sm:table-cell sm:px-4 sm:py-2">{% risk_badge row.band %}</td>
+                <td data-label="{{ l_be }}" class="flex justify-between gap-4 py-1 text-right sm:table-cell sm:px-4 sm:py-2 sm:text-left">{{ row.break_even }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-muted">{% t "plan_method" %}</p>
+      <p class="flex items-start gap-2 text-sm text-muted">{% icon "circle-alert" "mt-0.5 h-4 w-4" %}<span>{% t "disclaimer" %}</span></p>
+    {% endif %}
+  </div>
+</div>

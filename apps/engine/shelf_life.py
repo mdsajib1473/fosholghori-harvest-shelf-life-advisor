@@ -200,3 +200,14 @@ def life_used_during(
 ) -> tuple[float, float]:
     """Life used (pessimistic, optimistic) over `hours` hours from index `start` under one offset."""
     return _Walker(crop, temps, offset).used_between(start, hours)
+
+
+def remaining_from(
+    crop: CropParams, temps: Sequence[float], start: int, used: tuple[float, float], offset: float
+) -> tuple[float, float]:
+    """Hours left (pessimistic, optimistic) from index `start`, given life already used, under one offset."""
+    walker = _Walker(crop, temps, offset)
+    return (
+        walker.hours_until_spoiled(start, used[0], pessimistic=True),
+        walker.hours_until_spoiled(start, used[1], pessimistic=False),
+    )

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "lots_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "lots_title" as title %}{% t "lots_subtitle" as subtitle %}{% t "lots_new" as new_label %}{% url 'lot_create' as new_url %}
+{% include "components/page_header.html" with title=title subtitle=subtitle action_label=new_label action_href=new_url action_icon="sprout" %}
+
+{% if entries %}
+  <ol class="divide-y divide-line rounded border border-line bg-surface">
+    {% for entry in entries %}
+      <li class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+          <a href="{% url 'lot_detail' entry.lot.pk %}" class="text-lg font-bold">{{ entry.lot.crop|local_name:lang }}</a>
+          <p class="num flex flex-wrap gap-x-4 text-muted">
+            <span>{% t "lot_summary" qty=entry.lot.quantity_kg|floatformat:"-1" district=entry.lot.district|local_name:lang %}</span>
+            <span>{% t "lot_harvested_ago" n=entry.age %}</span>
+            <span>{% t "lot_status" %}: {% t "status_"|add:entry.lot.status %}</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:justify-end">
+          {% risk_badge entry.result.estimate.band %}
+          {% include "components/countdown_badge.html" with low=entry.shown.low_h high=entry.shown.high_h %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  {% t "lots_empty_title" as e_title %}{% t "lots_empty_text" as e_text %}
+  {% include "components/empty_state.html" with title=e_title text=e_text action_label=new_label action_href=new_url %}
+{% endif %}
+
+{% if closed %}
+  <section aria-labelledby="closed-heading" class="mt-10 space-y-3">
+    <h2 id="closed-heading" class="text-lg font-bold">{% t "lots_closed_title" %}</h2>
+    <ul class="divide-y divide-line border-y border-line">
+      {% for lot in closed %}
+        <li class="py-2"><a href="{% url 'lot_detail' lot.pk %}" class="inline-flex min-h-tap items-center">{{ lot.crop|local_name:lang }}</a> <span class="num text-muted">{% t "lot_summary" qty=lot.quantity_kg|floatformat:"-1" district=lot.district|local_name:lang %}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% endblock %}

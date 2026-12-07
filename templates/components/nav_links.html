@@ -4,6 +4,10 @@
 {% url 'quick' as quick_url %}
 <li><a href="{{ quick_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == quick_url %} aria-current="page"{% endif %}>{% icon "timer" %}{% t "nav_quick" %}</a></li>
 {% if user.is_authenticated %}
+  {% if user.role == "farmer" %}
+    {% url 'lot_dashboard' as lots_url %}
+    <li><a href="{{ lots_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == lots_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_lots" %}</a></li>
+  {% endif %}
   <li class="flex min-h-tap items-center px-3 text-sm text-muted">{% t "signed_in_as" name=user.username %}</li>
   <li>
     <form method="post" action="{% url 'accounts:logout' %}">

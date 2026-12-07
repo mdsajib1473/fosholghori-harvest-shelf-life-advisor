@@ -93,6 +93,7 @@ def shelf_gauge(context: template.Context, elapsed_h: float, low_h: float, high_
 
     The track runs from harvest (0) to the optimistic end of life. The band
     from now + low to now + high is the window in which spoilage is likely.
+    When low and high round to the same hour there is no window (single).
     """
     lang = context.get("lang", settings.FG_DEFAULT_LANG)
     total = max(elapsed_h + high_h, 1)
@@ -100,6 +101,11 @@ def shelf_gauge(context: template.Context, elapsed_h: float, low_h: float, high_
     low_pct = round(100 * (elapsed_h + low_h) / total, 2)
     elapsed, low, high = round(elapsed_h), round(low_h), round(high_h)
     risk_label = translate(f"risk_{band}", lang)
+    single = low == high
+    if single:
+        sr_text = translate("gauge_sr_single", lang, elapsed=elapsed, n=low, risk=risk_label)
+    else:
+        sr_text = translate("gauge_sr", lang, elapsed=elapsed, low=low, high=high, risk=risk_label)
     return {
         "lang": lang,
         "band": band,
@@ -110,7 +116,8 @@ def shelf_gauge(context: template.Context, elapsed_h: float, low_h: float, high_
         "now_label": translate("gauge_now", lang),
         "start_label": translate("hours_short", lang, n=0),
         "end_label": translate("hours_short", lang, n=round(elapsed_h + high_h)),
-        "sr_text": translate("gauge_sr", lang, elapsed=elapsed, low=low, high=high, risk=risk_label),
+        "sr_text": sr_text,
+        "single": single,
     }
 
 

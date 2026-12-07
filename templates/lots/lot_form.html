@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t title_key %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+<div class="max-w-md">
+  {% t title_key as title %}{% t "lot_create_intro" as intro %}
+  {% include "components/page_header.html" with title=title subtitle=intro %}
+  <form method="post" class="space-y-4" novalidate>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}{% include "components/alert.html" with kind="error" text=error %}{% endfor %}
+    {% include "components/field.html" with field=form.crop %}
+    {% include "components/field.html" with field=form.quantity_kg %}
+    {% include "components/field.html" with field=form.harvested_at %}
+    {% include "components/field.html" with field=form.district %}
+    {% include "components/field.html" with field=form.storage_condition %}
+    {% t "lot_save" as save %}
+    {% include "components/button.html" with label=save type="submit" icon_name="circle-check" %}
+  </form>
+  {% if lot %}<p class="mt-6"><a href="{% url 'lot_detail' lot.pk %}">{% t "btn_cancel" %}</a></p>{% endif %}
+</div>
+{% endblock %}

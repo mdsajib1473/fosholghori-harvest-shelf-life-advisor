@@ -1,4 +1,4 @@
-"""Reference data for lots: districts and crops."""
+"""Reference data (districts, crops) and farmer lots with their sale options."""
 
 from django.db import models
 
@@ -55,3 +55,72 @@ class Crop(models.Model):
     def __str__(self) -> str:
         """Return the English name with maturity, used by the admin."""
         return f"{self.name_en} ({self.maturity})" if self.maturity else self.name_en
+
+
+class StorageCondition(models.TextChoices):
+    """Where produce is kept. Offsets per condition live in settings.STORAGE_CONDITION_OFFSETS."""
+
+    SHADE = "shade", "Shade"
+    OPEN_SUN = "open_sun", "Open sun"
+    CLOSED_VEHICLE = "closed_vehicle", "Closed vehicle"
+
+
+class Lot(models.Model):
+    """One harvested lot owned by a farmer."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        LISTED = "listed", "Listed"
+        RESERVED = "reserved", "Reserved"
+        CLOSED = "closed", "Closed"
+
+    farmer = models.ForeignKey("accounts.User", on_delete=models.CASCADE, related_name="lots")
+    crop = models.ForeignKey(Crop, on_delete=models.PROTECT, related_name="lots")
+    quantity_kg = models.DecimalField(max_digits=9, decimal_places=1)
+    harvested_at = models.DateTimeField()
+    district = models.ForeignKey(District, on_delete=models.PROTECT, related_name="lots")
+    storage_condition = models.CharField(max_length=20, choices=StorageCondition.choices, default=StorageCondition.SHADE)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
+    is_sample = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-harvested_at"]
+
+    def __str__(self) -> str:
+        """Crop, quantity and owner, used by the admin."""
+        return f"{self.crop} {self.quantity_kg} kg ({self.farmer})"
+
+
+class SaleOption(models.Model):
+    """One way to sell a lot: now, a farther market, or hold. At most one of each kind per lot."""
+
+    class Kind(models.TextChoices):
+        NOW = "now", "Sell now"
+        MARKET = "market", "Farther market"
+        HOLD = "hold", "Hold"
+
+    lot = models.ForeignKey(Lot, on_delete=models.CASCADE, related_name="sale_options")
+    kind = models.CharField(max_length=10, choices=Kind.choices)
+    label = models.CharField(max_length=80, blank=True)
+    price_per_kg = models.DecimalField(max_digits=8, decimal_places=2)
+    transport_cost = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    other_cost = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    travel_hours = models.PositiveSmallIntegerField(default=0)
+    hold_hours = models.PositiveSmallIntegerField(default=0)
+    condition = models.CharField(max_length=20, choices=StorageCondition.choices, default=StorageCondition.SHADE)
+    is_sample = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["lot", "kind"]
+        constraints = [models.UniqueConstraint(fields=["lot", "kind"], name="one_option_per_kind")]
+
+    def __str__(self) -> str:
+        """Kind and price, used by the admin."""
+        return f"{self.get_kind_display()} {self.price_per_kg}/kg"
+
+    @property
+    def hours(self) -> int:
+        """Travel hours for a market, hold hours for holding, else travel hours."""
+        return self.hold_hours if self.kind == self.Kind.HOLD else self.travel_hours

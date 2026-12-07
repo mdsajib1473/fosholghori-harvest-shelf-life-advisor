@@ -1,5 +1,5 @@
 {% load ui %}
-{% comment %}Remaining time range. Params: low, high (whole hours).{% endcomment %}
+{% comment %}Remaining time range. Params: low, high (whole hours). Equal values show one figure.{% endcomment %}
 <span class="num inline-flex min-h-8 items-center gap-1 rounded border border-ink bg-surface px-2 text-sm font-semibold text-ink">
-  {% icon "timer" "h-4 w-4" %}<span>{% t "countdown_hours" low=low high=high %}</span>
+  {% icon "timer" "h-4 w-4" %}<span>{% if low == high %}{% t "countdown_about" n=low %}{% else %}{% t "countdown_hours" low=low high=high %}{% endif %}</span>
 </span>

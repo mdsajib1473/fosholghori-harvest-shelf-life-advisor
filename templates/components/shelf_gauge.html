@@ -13,7 +13,7 @@ window in which spoilage is likely (pessimistic to optimistic end).
       <div class="relative h-8 w-full overflow-hidden rounded border border-muted bg-surface">
         <div class="absolute inset-y-0 left-0 bg-line" style="width: {{ now_pct|stringformat:'.2f' }}%"></div>
         <div class="absolute inset-y-0 {% if band == 'safe' %}bg-safe-tint{% elif band == 'tight' %}bg-amber-tint{% else %}bg-unsafe-tint{% endif %}" style="left: {{ now_pct|stringformat:'.2f' }}%; width: {{ left_pct|stringformat:'.2f' }}%"></div>
-        <div class="gauge-window absolute inset-y-0" style="left: {{ low_pct|stringformat:'.2f' }}%; width: {{ band_pct|stringformat:'.2f' }}%"></div>
+        {% if not single %}<div class="gauge-window absolute inset-y-0" style="left: {{ low_pct|stringformat:'.2f' }}%; width: {{ band_pct|stringformat:'.2f' }}%"></div>{% endif %}
       </div>
       <div class="absolute bottom-0 top-6 w-0.5 -translate-x-1/2 bg-ink" style="left: {{ now_pct|stringformat:'.2f' }}%"></div>
     </div>
@@ -23,7 +23,7 @@ window in which spoilage is likely (pessimistic to optimistic end).
     <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink">
       <li class="flex items-center gap-2"><span class="inline-block h-3 w-5 rounded border border-muted bg-line"></span>{% t "gauge_used" %}</li>
       <li class="flex items-center gap-2"><span class="inline-block h-3 w-5 rounded border border-muted {% if band == 'safe' %}bg-safe-tint{% elif band == 'tight' %}bg-amber-tint{% else %}bg-unsafe-tint{% endif %}"></span>{% t "gauge_left" %}</li>
-      <li class="flex items-center gap-2"><span class="gauge-window inline-block h-3 w-5 rounded border border-muted {% if band == 'safe' %}text-safe{% elif band == 'tight' %}text-amber{% else %}text-unsafe{% endif %}"></span>{% t "gauge_range" %}</li>
+      {% if not single %}<li class="flex items-center gap-2"><span class="gauge-window inline-block h-3 w-5 rounded border border-muted {% if band == 'safe' %}text-safe{% elif band == 'tight' %}text-amber{% else %}text-unsafe{% endif %}"></span>{% t "gauge_range" %}</li>{% endif %}
     </ul>
   </div>
 </div>
