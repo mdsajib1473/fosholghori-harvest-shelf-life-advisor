@@ -73,9 +73,33 @@ class LocalEmbedder:
         return [v.tolist() for v in vectors]
 
 
+class SpaceEmbedder:
+    """The Space /embed endpoint (CPU on the Space, no ZeroGPU quota). Used in production."""
+
+    def __init__(self, model_name: str | None = None) -> None:
+        """The Space runs the same e5 model as ingest; the name keys the cache."""
+        self.name = model_name or settings.EMBEDDING_MODEL
+
+    def embed(self, texts: Sequence[str], mode: str) -> list[list[float]]:
+        """One call per text; any Space failure becomes EmbedderUnavailable (lexical fallback)."""
+        from .providers.base import ProviderError
+        from .providers.space import call_space
+
+        vectors = []
+        for text in texts:
+            try:
+                vector = call_space("/embed", text, mode)
+            except ProviderError as exc:
+                raise EmbedderUnavailable(str(exc)) from exc
+            if not isinstance(vector, list) or len(vector) != 384:
+                raise EmbedderUnavailable("Space /embed returned an unexpected vector")
+            vectors.append([float(x) for x in vector])
+        return vectors
+
+
 def default_embedder() -> Embedder:
-    """The embedder for this environment. Phase 5 adds the Space; until then the local model."""
-    return LocalEmbedder()
+    """The Space in production (EMBEDDER=space), sentence-transformers locally (EMBEDDER=local)."""
+    return SpaceEmbedder() if settings.EMBEDDER == "space" else LocalEmbedder()
 
 
 @dataclass(frozen=True)

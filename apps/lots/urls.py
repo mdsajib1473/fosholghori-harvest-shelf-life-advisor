@@ -12,4 +12,5 @@ urlpatterns = [
     path("lots/<int:pk>/edit/", views.lot_edit, name="lot_edit"),
     path("lots/<int:pk>/close/", views.lot_close, name="lot_close"),
     path("lots/<int:pk>/plan/", views.lot_plan, name="lot_plan"),
+    path("lots/<int:pk>/advice/", views.lot_advice, name="lot_advice"),
 ]

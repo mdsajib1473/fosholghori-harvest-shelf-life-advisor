@@ -282,3 +282,26 @@ def option_forms(lang: str, data: dict | None = None, initial: dict | None = Non
     """The three option forms, bound to POST data or filled with initial values per kind."""
     initial = initial or {}
     return [SaleOptionForm(data, kind=kind, lang=lang, initial=initial.get(kind)) for kind in OPTION_KINDS]
+
+
+class AdviceForm(forms.Form):
+    """One handling question about the lot, up to QUESTION_MAX_CHARS characters."""
+
+    question = forms.CharField(max_length=settings.QUESTION_MAX_CHARS, widget=forms.Textarea(attrs={"rows": 3}))
+
+    def __init__(self, *args, lang: str = "bn", **kwargs):
+        """Label, help text and errors in the interface language."""
+        super().__init__(*args, **kwargs)
+        field = self.fields["question"]
+        field.label = translate("field_question", lang)
+        field.help_text = translate("help_question", lang)
+        field.error_messages.update({"required": translate("err_required", lang), "max_length": translate("err_question", lang)})
+
+    def clean_question(self) -> str:
+        """Strip HTML and control characters; empty after cleaning counts as missing."""
+        from apps.common.sanitize import clean_text
+
+        value = clean_text(self.cleaned_data["question"], max_length=settings.QUESTION_MAX_CHARS)
+        if not value:
+            raise forms.ValidationError(self.fields["question"].error_messages["required"])
+        return value

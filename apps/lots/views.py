@@ -17,7 +17,7 @@ from apps.accounts.models import User
 from apps.common.i18n import get_lang, to_lang_digits, translate
 from apps.engine.rescue import NOW
 
-from .forms import LotForm, QuickCheckForm, option_forms
+from .forms import AdviceForm, LotForm, QuickCheckForm, option_forms
 from .models import Lot, SaleOption
 from .services import OptionInput, RescuePlan, ShelfLifeResult, hours_since, lot_shelf_life, rescue_plan, shelf_life
 
@@ -262,7 +262,15 @@ def detail_context(request: HttpRequest, lot: Lot, forms: list | None = None, va
         values, sample = option_initial(lot)
     if forms is None:
         forms = option_forms(lang, initial=values)
-    context = {"lot": lot, "option_forms": forms, "plan_is_sample": sample, "age": hours_since(lot.harvested_at, now)}
+    context = {
+        "lot": lot,
+        "option_forms": forms,
+        "plan_is_sample": sample,
+        "age": hours_since(lot.harvested_at, now),
+        "advice_form": AdviceForm(lang=lang),
+        "groq_model": settings.GROQ_MODEL,
+        "rate_limit": settings.RATE_LIMIT_ADVICE_PER_HOUR,
+    }
     if lot.status != Lot.Status.CLOSED and NOW in values:
         plan = rescue_plan(lot, inputs_from(values), now)
         context.update(shelf_context(lot, plan.shelf_life), plan=plan_display(plan, lang))
@@ -297,3 +305,20 @@ def lot_plan(request: HttpRequest, pk: int) -> HttpResponse:
         context["plan_invalid"] = True
     template = "lots/_plan_panel.html" if request.headers.get("HX-Request") else "lots/lot_detail.html"
     return render(request, template, context)
+
+
+@farmer_required
+@require_POST
+def lot_advice(request: HttpRequest, pk: int) -> HttpResponse:
+    """Answer a handling question for this lot's crop from the indexed documents (HTMX panel)."""
+    from apps.knowledge.answer import advise
+
+    lot = owned_lot(request, pk)
+    lang = get_lang(request)
+    form = AdviceForm(request.POST, lang=lang)
+    context = {"lot": lot, "advice_form": form, "groq_model": settings.GROQ_MODEL, "rate_limit": settings.RATE_LIMIT_ADVICE_PER_HOUR}
+    if form.is_valid():
+        context["advice"] = advise(form.cleaned_data["question"], lot.crop.name_en.lower(), user=request.user, lot=lot)
+    if request.headers.get("HX-Request"):
+        return render(request, "lots/_advice_panel.html", context)
+    return render(request, "lots/lot_detail.html", {**detail_context(request, lot), **context})

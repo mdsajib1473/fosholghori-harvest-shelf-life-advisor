@@ -21,7 +21,7 @@ class SourcesCsvTests(SimpleTestCase):
             self.assertTrue(row.file_name.endswith(".pdf"))
 
     def test_unstated_licences_use_the_snippet_note(self):
-        unstated = sorted(r.file_name[:5] for r in ingest.read_sources(settings.SOURCES_CSV) if r.licence_note == settings.SNIPPET_ONLY_LICENCE_NOTE)
+        unstated = sorted(r.file_name[:5] for r in ingest.read_sources(settings.SOURCES_CSV) if r.licence_note == settings.PARAPHRASE_ONLY_LICENCE_NOTE)
         self.assertEqual(unstated, ["BARI ", "HANDL", "Papay", "Post "])
 
 
@@ -59,6 +59,18 @@ class FilterAndTagTests(SimpleTestCase):
         self.assertTrue(ingest.is_chemical("Fumigation with sulphur", words))
         self.assertTrue(ingest.is_chemical("কার্বাইড দিয়ে পাকানো", words))
         self.assertFalse(ingest.is_chemical("Keep the crates in shade and handle gently", words))
+
+    def test_chemical_sentences_removed_not_whole_chunk(self):
+        text = "Plastic crates are highly recommended for tomatoes. ✦ Sanitizer such as sodium hypochlorite reduces microbial load. Handle crates with care."
+        cleaned, share = ingest.remove_chemical_sentences(text, settings.CHEMICAL_EXCLUDE_KEYWORDS)
+        self.assertIn("Plastic crates are highly recommended", cleaned)
+        self.assertIn("Handle crates with care", cleaned)
+        self.assertNotIn("hypochlorite", cleaned)
+        self.assertGreater(share, 0)
+
+    def test_dose_wash_is_chemical(self):
+        sentence = "Washed in clean water mixed with calcinated calcium powder at the rate of 0.1% for 5 minutes."
+        self.assertTrue(ingest.is_chemical(sentence, settings.CHEMICAL_EXCLUDE_KEYWORDS))
 
     def test_contact_details(self):
         self.assertTrue(ingest.has_contact_details("Email: someone@example.org"))

@@ -36,4 +36,4 @@ services:
       - key: RATE_LIMIT_ADVICE_PER_HOUR
         value: "20"
       - key: RETRIEVAL_THRESHOLD
-        value: "0.84"
+        value: "0.855"

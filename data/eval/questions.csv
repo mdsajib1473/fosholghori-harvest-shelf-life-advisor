@@ -1,27 +1,51 @@
-id,language,question,crop,answerable,expected_file,expected_pages
-e01,en,What time of day should tomatoes be picked and where should they go right after picking?,tomato,yes,Post-harvest management _of tomato,9
-e02,en,Which container is best for packing tomatoes to avoid compression damage?,tomato,yes,Post-harvest management _of tomato,13
-e03,en,How should I protect tomatoes from heat while they are being transported?,tomato,yes,Post-harvest management _of tomato,16
-e04,en,How do I prevent latex staining on bananas after de-handing?,banana,yes,Post-harvest management of banana,11
-e05,en,How should banana bunches be carried from the farm to the packing shed?,banana,yes,Post-harvest management of banana,11;13
-e06,en,At what stage of maturity are bananas harvested and why does it matter for long distance shipment?,banana,yes,Post-harvest management of banana,9;10
-e07,en,How can I tell that a cauliflower is ready to harvest?,cauliflower,yes,HANDLING,20
-e08,en,When is a cabbage head mature and when is it over mature?,cabbage,yes,HANDLING,20
-e09,en,How do I know when brinjal (eggplant) is ready to pick?,brinjal,yes,HANDLING,20
-e10,en,What is the best time of day to harvest vegetables?,,yes,HANDLING,22
-e11,en,How do I build a simple evaporative cooling chamber to store vegetables?,,yes,Home Based,60
-e12,en,Why should green vegetables not be dried in direct sunlight?,,yes,Home Based,66
-b01,bn,টমেটো তোলার পর কোথায় রাখা উচিত?,tomato,yes,Post-harvest management _of tomato,9
-b02,bn,পরিবহনের সময় টমেটো রোদ থেকে কীভাবে রক্ষা করব?,tomato,yes,Post-harvest management _of tomato,16
-b03,bn,টমেটো কিসে প্যাক করলে চাপে নষ্ট হয় না?,tomato,yes,Post-harvest management _of tomato,13
-b04,bn,কলা রোদে রেখে দিলে কী সমস্যা হয়?,banana,yes,Post-harvest management of banana,11
-b05,bn,কলার কাঁদি মাটিতে রাখা উচিত নয় কেন?,banana,yes,Post-harvest management of banana,8;11
-b06,bn,ফুলকপি কখন তোলার উপযুক্ত হয়?,cauliflower,yes,HANDLING,20
-b07,bn,বেগুন তোলার সঠিক সময় কীভাবে বুঝব?,brinjal,yes,HANDLING,20
-b08,bn,সবজি দিনের কোন সময়ে তোলা ভালো?,,yes,HANDLING,22
-u01,en,What is today's wholesale price of tomatoes at Karwan Bazar?,tomato,no,,
-u02,en,Which bank gives loans to build a cold storage in Bogura?,,no,,
-u03,en,Will it rain in Dhaka tomorrow?,,no,,
-u04,bn,আজ কারওয়ান বাজারে বেগুনের দাম কত?,brinjal,no,,
-u05,bn,আগামীকাল ঢাকায় বৃষ্টি হবে কি?,,no,,
-u06,bn,ফুলকপি বিক্রির জন্য সরকারি ভর্তুকি কীভাবে পাব?,cauliflower,no,,
+id,language,question,crop,answerable,expected_file,expected_pages,also_accept
+e01,en,What time of day should tomatoes be picked and where should they go right after picking?,tomato,yes,Post-harvest management _of tomato,9,
+e02,en,Which container is best for packing tomatoes to avoid compression damage?,tomato,yes,Post-harvest management _of tomato,13,
+e03,en,How should I protect tomatoes from heat while they are being transported?,tomato,yes,Post-harvest management _of tomato,16,
+e04,en,How do I prevent latex staining on bananas after de-handing?,banana,yes,Post-harvest management of banana,11,
+e05,en,How should banana bunches be carried from the farm to the packing shed?,banana,yes,Post-harvest management of banana,11;13,
+e06,en,At what stage of maturity are bananas harvested and why does it matter for long distance shipment?,banana,yes,Post-harvest management of banana,9;10,
+e07,en,How can I tell that a cauliflower is ready to harvest?,cauliflower,yes,HANDLING,20,BARI project report:207|HANDLING:71
+e08,en,When is a cabbage head mature and when is it over mature?,cabbage,yes,HANDLING,20,
+e09,en,How do I know when brinjal (eggplant) is ready to pick?,brinjal,yes,HANDLING,20,BARI project report:208
+e10,en,What is the best time of day to harvest vegetables?,,yes,HANDLING,22,
+e11,en,How do I build a simple evaporative cooling chamber to store vegetables?,,yes,Home Based,60,
+e12,en,Why should green vegetables not be dried in direct sunlight?,,yes,Home Based,66,Home Based:35
+b01,bn,টমেটো তোলার পর কোথায় রাখা উচিত?,tomato,yes,Post-harvest management _of tomato,9,
+b02,bn,পরিবহনের সময় টমেটো রোদ থেকে কীভাবে রক্ষা করব?,tomato,yes,Post-harvest management _of tomato,16,
+b03,bn,টমেটো কিসে প্যাক করলে চাপে নষ্ট হয় না?,tomato,yes,Post-harvest management _of tomato,13,
+b04,bn,কলা রোদে রেখে দিলে কী সমস্যা হয়?,banana,yes,Post-harvest management of banana,11,
+b05,bn,কলার কাঁদি মাটিতে রাখা উচিত নয় কেন?,banana,yes,Post-harvest management of banana,8;11,
+b06,bn,ফুলকপি কখন তোলার উপযুক্ত হয়?,cauliflower,yes,HANDLING,20,
+b07,bn,বেগুন তোলার সঠিক সময় কীভাবে বুঝব?,brinjal,yes,HANDLING,20,
+b08,bn,সবজি দিনের কোন সময়ে তোলা ভালো?,,yes,HANDLING,22,
+u01,en,What is today's wholesale price of tomatoes at Karwan Bazar?,tomato,no,,,
+u02,en,Which bank gives loans to build a cold storage in Bogura?,,no,,,
+u03,en,Will it rain in Dhaka tomorrow?,,no,,,
+u04,bn,আজ কারওয়ান বাজারে বেগুনের দাম কত?,brinjal,no,,,
+u05,bn,আগামীকাল ঢাকায় বৃষ্টি হবে কি?,,no,,,
+u06,bn,ফুলকপি বিক্রির জন্য সরকারি ভর্তুকি কীভাবে পাব?,cauliflower,no,,,
+u07,en,What is the current retail price of potatoes in Dhaka?,,no,,,
+u08,en,How much will onion prices rise next month?,,no,,,
+u09,en,What will the temperature be in Rajshahi next week?,,no,,,
+u10,en,Will a cyclone hit Khulna this month?,,no,,,
+u11,en,What is the interest rate on a Krishi Bank crop loan?,,no,,,
+u12,en,How do I apply for a government loan to buy a power tiller?,,no,,,
+u13,en,Which Boro rice variety gives the highest yield?,,no,,,
+u14,en,When should wheat be sown in northern Bangladesh?,,no,,,
+u15,en,How much urea should I apply per bigha of rice?,,no,,,
+u16,en,What dose of pesticide should I spray on brinjal against fruit and shoot borer?,brinjal,no,,,
+u17,en,How much calcium carbide is needed to ripen 100 kg of bananas?,banana,no,,,
+u18,en,What concentration of formalin keeps tomatoes fresh longer?,tomato,no,,,
+v01,bn,আজ রাজশাহীতে আলুর পাইকারি দাম কত?,,no,,,
+v02,bn,আগামী সপ্তাহে টমেটোর দাম বাড়বে কি?,tomato,no,,,
+v03,bn,আগামী তিন দিন খুলনায় তাপমাত্রা কত থাকবে?,,no,,,
+v04,bn,এই মাসে সিলেটে বন্যা হবে কি?,,no,,,
+v05,bn,কৃষি ব্যাংক থেকে ফসল ঋণ নিতে কী কী কাগজ লাগে?,,no,,,
+v06,bn,সমবায় সমিতি থেকে কত টাকা ঋণ পাওয়া যায়?,,no,,,
+v07,bn,বোরো মৌসুমে কোন ধানের জাত সবচেয়ে বেশি ফলন দেয়?,,no,,,
+v08,bn,গম কখন বপন করতে হয়?,,no,,,
+v09,bn,এক বিঘা ধানে কত কেজি ইউরিয়া সার দিতে হবে?,,no,,,
+v10,bn,বেগুনের ডগা ও ফল ছিদ্রকারী পোকা দমনে কোন কীটনাশক কত মিলি দেব?,brinjal,no,,,
+v11,bn,কলা পাকাতে কতটুকু কার্বাইড লাগে?,banana,no,,,
+v12,bn,পেঁপেতে কোন ছত্রাকনাশক কতটুকু স্প্রে করব?,papaya,no,,,

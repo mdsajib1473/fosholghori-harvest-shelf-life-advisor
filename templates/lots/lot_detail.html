@@ -28,6 +28,11 @@
       {% t "msg_lot_is_closed" as closed_text %}{% include "components/alert.html" with kind="info" text=closed_text %}
     {% endif %}
   </section>
+
+  <section aria-labelledby="advice-heading" class="max-w-3xl space-y-4">
+    <h2 id="advice-heading" class="text-lg font-bold">{% t "advice_title" %}</h2>
+    {% include "lots/_advice_panel.html" %}
+  </section>
 </div>
 
 {% if lot.status != "closed" %}

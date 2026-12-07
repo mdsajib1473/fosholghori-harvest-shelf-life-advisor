@@ -36,3 +36,7 @@ PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 OPEN_METEO_FORECAST_URL = "http://127.0.0.1:9/forecast"
 OPEN_METEO_ARCHIVE_URL = "http://127.0.0.1:9/archive"
 OPEN_METEO_TIMEOUT = 0.5
+
+# Never reach Groq or the Space from tests.
+GROQ_URL = "http://127.0.0.1:9/groq"
+EMBEDDER = "local"

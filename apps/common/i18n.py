@@ -258,6 +258,51 @@ STRINGS: dict[str, dict[str, str]] = {
         "bn": "নিট আয় = দাম x পরিমাণ, তা থেকে পরিবহন ও অন্যান্য খরচ বাদ। আয়ু খরচ ও ঝুঁকি ইঞ্জিনের হিসাব, কম আয়ু ধরে। সমান-লাভের সীমা হলো কতটা ফসল নষ্ট হলে এই বিকল্প আর এখন বিক্রির চেয়ে লাভজনক থাকে না।",
         "en": "Net = price x quantity, minus transport and other costs. Life used and risk come from the engine, using the shorter life. Break even loss is how much of the produce can be lost before this option stops beating selling now.",
     },
+    # Advice
+    "advice_title": {"bn": "ফসল রাখা নিয়ে প্রশ্ন করুন", "en": "Ask about handling"},
+    "advice_intro": {
+        "bn": "উত্তর আসে শুধু আমাদের উৎস নথি থেকে, উৎসের নামসহ। বাংলায় প্রশ্ন করলে বাংলায় উত্তর পাবেন।",
+        "en": "Answers come only from our source documents, with the sources named. Ask in English for an English answer.",
+    },
+    "field_question": {"bn": "আপনার প্রশ্ন", "en": "Your question"},
+    "help_question": {"bn": "যেমন: সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব?", "en": "For example: how do I keep the tomatoes good until evening?"},
+    "err_question": {"bn": "৫০০ অক্ষরের মধ্যে একটি প্রশ্ন লিখুন।", "en": "Write a question of up to 500 characters."},
+    "advice_submit": {"bn": "উত্তর খুঁজুন", "en": "Find the answer"},
+    "advice_waking": {
+        "bn": "উত্তর খোঁজা হচ্ছে। বিনামূল্যের সার্ভার বা মডেল ঘুম থেকে জাগলে এক মিনিট পর্যন্ত লাগতে পারে।",
+        "en": "Looking for the answer. If the free server or model is waking up, this can take up to a minute.",
+    },
+    "advice_answer_title": {"bn": "উত্তর", "en": "Answer"},
+    "advice_sources": {"bn": "উৎস থেকে নেওয়া অংশ", "en": "From the sources"},
+    "advice_page": {"bn": "পৃষ্ঠা {page}", "en": "page {page}"},
+    "advice_open_source": {"bn": "মূল নথি খুলুন", "en": "Open the original"},
+    "advice_provider": {"bn": "উত্তর লিখেছে: {provider}", "en": "Written by: {provider}"},
+    "provider_groq": {"bn": "Groq ({model})", "en": "Groq ({model})"},
+    "provider_space": {"bn": "হাগিং ফেস-এ ফসলঘড়ির মডেল (Qwen3.5)", "en": "FosholGhori model on Hugging Face (Qwen3.5)"},
+    "advice_cached": {"bn": "আগের একই প্রশ্নের উত্তর থেকে।", "en": "From an earlier answer to the same question."},
+    "advice_translated": {
+        "bn": "ইংরেজি নথিতে খোঁজার জন্য প্রশ্নটি ইংরেজিতে অনুবাদ করা হয়েছে।",
+        "en": "Your question was translated to search the English documents.",
+    },
+    "advice_not_found_title": {"bn": "উৎসে পাওয়া যায়নি", "en": "Not found in the sources"},
+    "advice_not_found": {
+        "bn": "এই প্রশ্নের উত্তর আমাদের উৎস নথিতে নেই। স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার কাছে জিজ্ঞেস করুন।",
+        "en": "Our source documents do not cover this question. Please ask your local agriculture extension officer.",
+    },
+    "advice_retrieval_only_title": {"bn": "শুধু উৎসের অংশ", "en": "Retrieval only"},
+    "advice_retrieval_only": {
+        "bn": "এখন উত্তর লেখা গেল না। নিচে উৎস থেকে সবচেয়ে কাছের অংশগুলো দেওয়া হলো, নিজে পড়ে দেখুন।",
+        "en": "An answer could not be written right now. These are the closest passages from the sources; please read them yourself.",
+    },
+    "advice_lexical_title": {"bn": "অর্থভিত্তিক খোঁজ বন্ধ", "en": "Meaning based search is off"},
+    "advice_lexical": {
+        "bn": "এখন শব্দ মিলিয়ে খোঁজা হয়েছে, তাই ফল কম নির্ভুল হতে পারে।",
+        "en": "A keyword search was used instead, so the results may be less accurate.",
+    },
+    "advice_rate_limited": {
+        "bn": "এক ঘণ্টায় {limit}টির বেশি প্রশ্ন করা যায় না। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+        "en": "You can ask up to {limit} questions an hour. Please try again later.",
+    },
     # Footer
     "footer_sources": {"bn": "উৎস", "en": "Sources"},
     "footer_licence": {"bn": "সোর্স কোড MIT লাইসেন্সে।", "en": "Source code under the MIT licence."},

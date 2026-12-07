@@ -1,0 +1,69 @@
+{% load ui %}
+{% comment %}
+Advice panel: a question form, then the cited answer (or "not found", or the
+retrieved passages only). HTMX swaps the whole panel; without JavaScript the
+form posts and the lot page reloads. The answer block carries the language
+of the question, which can differ from the interface language.
+{% endcomment %}
+<div id="advice-panel" class="fade-swap space-y-4">
+  <p class="text-muted">{% t "advice_intro" %}</p>
+  <form method="post" action="{% url 'lot_advice' lot.pk %}" class="space-y-3" novalidate
+        hx-post="{% url 'lot_advice' lot.pk %}" hx-target="#advice-panel" hx-swap="outerHTML"
+        hx-disabled-elt="find button[type=submit]" hx-indicator="#advice-working">
+    {% csrf_token %}
+    {% include "components/field.html" with field=advice_form.question %}
+    <div class="flex flex-wrap items-center gap-3">
+      {% t "advice_submit" as submit %}
+      {% include "components/button.html" with label=submit type="submit" icon_name="info" %}
+    </div>
+    <p id="advice-working" class="htmx-indicator text-muted" role="status">{% t "advice_waking" %}</p>
+  </form>
+
+  <div aria-live="polite" class="space-y-4">
+    {% if advice %}
+      {% if advice.status == "rate_limited" %}
+        {% t "advice_rate_limited" limit=rate_limit as limited %}{% include "components/alert.html" with kind="error" text=limited %}
+      {% else %}
+        {% if advice.mode == "lexical" %}
+          {% t "advice_lexical_title" as lex_title %}{% t "advice_lexical" as lex_text %}
+          {% include "components/alert.html" with kind="warning" heading=lex_title text=lex_text %}
+        {% endif %}
+
+        {% if advice.status == "answered" %}
+          <article class="space-y-3 rounded border border-line bg-surface p-4" lang="{{ advice.language }}">
+            <h3 class="font-bold">{% t "advice_answer_title" %}</h3>
+            <p class="whitespace-pre-line">{{ advice.answer }}</p>
+          </article>
+        {% elif advice.status == "not_found" %}
+          {% t "advice_not_found_title" as nf_title %}{% t "advice_not_found" as nf_text %}
+          {% include "components/alert.html" with kind="info" heading=nf_title text=nf_text %}
+        {% elif advice.status == "retrieval_only" %}
+          {% t "advice_retrieval_only_title" as ro_title %}{% t "advice_retrieval_only" as ro_text %}
+          {% include "components/alert.html" with kind="warning" heading=ro_title text=ro_text %}
+        {% endif %}
+
+        {% if advice.sources %}
+          <section aria-labelledby="advice-sources-heading" class="space-y-2">
+            <h3 id="advice-sources-heading" class="font-semibold">{% t "advice_sources" %}</h3>
+            <ol class="space-y-3">
+              {% for source in advice.sources %}
+                <li class="space-y-1 border-l-4 border-line pl-4">
+                  <p class="text-sm font-semibold"><span class="num">[{{ source.pid }}]</span> {{ source.title }}, {% t "advice_page" page=source.page %}</p>
+                  <blockquote class="text-sm text-muted" lang="en">{{ source.snippet }}</blockquote>
+                  {% if source.url %}<p class="text-sm"><a href="{{ source.url }}" rel="noopener" class="inline-flex min-h-tap items-center">{% t "advice_open_source" %}</a></p>{% endif %}
+                </li>
+              {% endfor %}
+            </ol>
+          </section>
+        {% endif %}
+
+        <div class="space-y-1 text-sm text-muted">
+          {% if advice.provider %}<p>{% t "provider_"|add:advice.provider model=groq_model as provider_name %}{% t "advice_provider" provider=provider_name %}</p>{% endif %}
+          {% if advice.translated %}<p>{% t "advice_translated" %}</p>{% endif %}
+          {% if advice.cached %}<p>{% t "advice_cached" %}</p>{% endif %}
+        </div>
+        <p class="flex items-start gap-2 text-sm text-muted">{% icon "circle-alert" "mt-0.5 h-4 w-4" %}<span>{% t "disclaimer" %}</span></p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

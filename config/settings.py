@@ -158,7 +158,17 @@ HF_SPACE_ID = os.environ.get("HF_SPACE_ID", "")
 PROVIDER_ORDER = env_list("PROVIDER_ORDER", "groq,space")
 DEMO_MODE = env_bool("DEMO_MODE")
 RATE_LIMIT_ADVICE_PER_HOUR = int(os.environ.get("RATE_LIMIT_ADVICE_PER_HOUR", "20"))
-RETRIEVAL_THRESHOLD = float(os.environ.get("RETRIEVAL_THRESHOLD", "0.84"))
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_TIMEOUT = float(os.environ.get("GROQ_TIMEOUT", "20"))
+GROQ_MAX_TOKENS = 1024
+SPACE_TIMEOUT = float(os.environ.get("SPACE_TIMEOUT", "90"))
+# "space" embeds queries through the Space /embed endpoint (production);
+# "local" uses sentence-transformers on this machine (development, ingest).
+EMBEDDER = os.environ.get("EMBEDDER", "space" if HF_SPACE_ID else "local")
+QUESTION_MAX_CHARS = 500
+ADVICE_CACHE_TTL = 7 * 24 * 60 * 60
+TRANSLATION_CACHE_TTL = 30 * 24 * 60 * 60
+RETRIEVAL_THRESHOLD = float(os.environ.get("RETRIEVAL_THRESHOLD", "0.855"))
 
 # Shelf life engine. Storage offsets (C added to air temperature) are design
 # assumptions, not sourced values, and the interface labels them as such.
@@ -210,10 +220,17 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
 CHUNK_WORDS = 350
 CHUNK_OVERLAP_WORDS = 60
 RETRIEVAL_TOP_K = 4
+# Every source is displayed as a snippet of at most this many characters (rule 15).
 SNIPPET_CHARS = 300
-# Documents with this licence note keep only a SNIPPET_CHARS snippet per chunk in the
-# database (the embedding is still computed from the whole chunk).
-SNIPPET_ONLY_LICENCE_NOTE = "licence not stated; short cited snippets with link to original only"
+# Sources with this licence note: full text is stored for retrieval and the model,
+# but the model must paraphrase them, quoting no more than PARAPHRASE_MAX_QUOTE_WORDS.
+PARAPHRASE_ONLY_LICENCE_NOTE = "licence not stated; short cited snippets with link to original only"
+PARAPHRASE_MAX_QUOTE_WORDS = 25
+# Chemical filter: sentences naming a chemical treatment are removed; a chunk is
+# dropped when they were more than this share of its words, or it falls below
+# CHUNK_MIN_WORDS after removal.
+CHEMICAL_MAX_SHARE = 0.3
+CHUNK_MIN_WORDS = 60
 # Crop keys (matching Crop names in lower case) and the words that tag a chunk.
 # Mango is tagged only so mango-only passages are kept out of other crops' results.
 CROP_KEYWORDS = {
@@ -247,6 +264,10 @@ CHEMICAL_EXCLUDE_KEYWORDS = [
     "chlorine", "hypochlorite", "bleach", "ppm", "carbide", "ethephon", "ethrel",
     "benomyl", "thiabendazole", "imazalil", "carbendazim", "prochloraz", "sulphur dioxide",
     "sulfur dioxide", "fumigat", "formalin", "formaldehyde", "1-mcp", "methylcyclopropene",
+    "calcium", "cca", "sanitiz", "sanitis", "disinfect", "permanganate", "kmno4", "peroxide",
+    "sodium", "potassium", "salicylic", "chitosan", "gibberellic", "ga3", "alum", "acid",
+    "preservative", "sorbate", "benzoate", "metabisulphite", "metabisulfite", "sulphite", "sulfite",
+    "chemical", "chemicals",
     "কীটনাশক", "ছত্রাকনাশক", "কার্বাইড", "ফরমালিন", "রাসায়নিক",
 ]
 

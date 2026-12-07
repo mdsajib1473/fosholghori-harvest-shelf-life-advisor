@@ -62,13 +62,24 @@ class Command(BaseCommand):
 
         drafts = ingest.chunk_pages(usable, settings.CHUNK_WORDS, settings.CHUNK_OVERLAP_WORDS)
         contact = [d for d in drafts if ingest.has_contact_details(d.text)]
-        chemical = [d for d in drafts if d not in contact and ingest.is_chemical(d.text, settings.CHEMICAL_EXCLUDE_KEYWORDS)]
-        kept = [d for d in drafts if d not in contact and d not in chemical]
+        chemical, cleaned, kept = [], 0, []
+        for draft in drafts:
+            if draft in contact:
+                continue
+            text, share = ingest.remove_chemical_sentences(draft.text, settings.CHEMICAL_EXCLUDE_KEYWORDS)
+            if share > settings.CHEMICAL_MAX_SHARE or len(text.split()) < settings.CHUNK_MIN_WORDS:
+                chemical.append(draft)
+                continue
+            if share > 0:
+                cleaned += 1
+                draft = ingest.ChunkDraft(page=draft.page, position=draft.position, text=text)
+            kept.append(draft)
         doc_crops = [c.strip() for c in row.crops.split(",") if c.strip()]
-        snippet_only = row.licence_note == settings.SNIPPET_ONLY_LICENCE_NOTE
+        paraphrase_only = row.licence_note == settings.PARAPHRASE_ONLY_LICENCE_NOTE
         summary = (
             f"{row.file_name}: pages={len(pages)} garbled_bangla_pages={len(garbled)} chunks={len(drafts)} "
-            f"dropped_contact={len(contact)} dropped_chemical={len(chemical)} kept={len(kept)} snippet_only={snippet_only}"
+            f"dropped_contact={len(contact)} dropped_chemical={len(chemical)} chemical_sentences_removed_in={cleaned} "
+            f"kept={len(kept)} paraphrase_only={paraphrase_only}"
         )
         if dry_run:
             self.stdout.write(f"DRY RUN {summary}")
@@ -84,9 +95,8 @@ class Command(BaseCommand):
         for draft, vector in zip(kept, vectors):
             crops = list(dict.fromkeys(doc_crops + ingest.matching_keys(draft.text, settings.CROP_KEYWORDS)))
             topics = ingest.matching_keys(draft.text, settings.TOPIC_KEYWORDS)
-            text = ingest.snippet(draft.text, settings.SNIPPET_CHARS) if snippet_only else draft.text
             chunks.append(
-                Chunk(page=draft.page, position=draft.position, text=text, crop_tags=",".join(crops), topic_tags=",".join(topics), embedding=vector)
+                Chunk(page=draft.page, position=draft.position, text=draft.text, crop_tags=",".join(crops), topic_tags=",".join(topics), embedding=vector)
             )
 
         with transaction.atomic():

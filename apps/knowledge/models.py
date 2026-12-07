@@ -47,3 +47,32 @@ class Chunk(models.Model):
     def __str__(self) -> str:
         """Document and page, used by the admin."""
         return f"{self.document} p.{self.page} #{self.position}"
+
+
+class AdviceLog(models.Model):
+    """One advice decision (rule 27). No prompts, tokens or phone numbers are stored."""
+
+    class Status(models.TextChoices):
+        ANSWERED = "answered", "Answered"
+        NOT_FOUND = "not_found", "Not found in the sources"
+        RETRIEVAL_ONLY = "retrieval_only", "Retrieval only"
+        RATE_LIMITED = "rate_limited", "Rate limited"
+
+    user = models.ForeignKey("accounts.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="advice_logs")
+    lot = models.ForeignKey("lots.Lot", on_delete=models.SET_NULL, null=True, blank=True, related_name="advice_logs")
+    question = models.TextField()
+    language = models.CharField(max_length=5)
+    retrieved_chunk_ids = models.CharField(max_length=200, blank=True)
+    cited_chunk_ids = models.CharField(max_length=200, blank=True)
+    retrieval_mode = models.CharField(max_length=20, blank=True)
+    translated = models.BooleanField(default=False)
+    provider = models.CharField(max_length=40, blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        """Status and time, used by the admin."""
+        return f"{self.status} {self.created_at:%Y-%m-%d %H:%M}"

@@ -128,6 +128,23 @@ def is_chemical(text: str, keywords: Iterable[str]) -> bool:
     return any(keyword_pattern(w).search(lowered) for w in keywords)
 
 
+SENTENCE_BREAK = re.compile(r"(?<=[.!?।])\s+|\s*[✦•●]\s*")
+
+
+def remove_chemical_sentences(text: str, keywords: Iterable[str]) -> tuple[str, float]:
+    """
+    Drop the sentences (and bullet items) that mention a chemical treatment.
+
+    Returns the cleaned text and the share of words removed, so the caller can
+    drop a chunk that is mostly about chemical treatment (rule 18).
+    """
+    parts = [p for p in SENTENCE_BREAK.split(text) if p and p.strip()]
+    kept = [p for p in parts if not is_chemical(p, keywords)]
+    total = sum(len(p.split()) for p in parts) or 1
+    removed = total - sum(len(p.split()) for p in kept)
+    return " ".join(p.strip() for p in kept), removed / total
+
+
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 BD_PHONE = re.compile(r"(?:\+?88[\s-]?)?\b01[3-9]\d{2}[\s-]?\d{6}\b")
 

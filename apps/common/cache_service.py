@@ -38,3 +38,14 @@ def get_or_compute(namespace: str, parts: Iterable[Any], ttl_seconds: int, compu
     if value is not None:
         cache.set(key, value, ttl_seconds)
     return value
+
+
+def get_cached(namespace: str, parts: Iterable[Any]) -> Any:
+    """The cached value for the key, or None."""
+    return cache.get(make_key(namespace, parts))
+
+
+def set_cached(namespace: str, parts: Iterable[Any], ttl_seconds: int, value: Any) -> None:
+    """Store a value under the key (None is never stored)."""
+    if value is not None:
+        cache.set(make_key(namespace, parts), value, ttl_seconds)
