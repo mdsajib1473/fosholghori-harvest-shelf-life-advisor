@@ -161,6 +161,12 @@ RATE_LIMIT_ADVICE_PER_HOUR = int(os.environ.get("RATE_LIMIT_ADVICE_PER_HOUR", "2
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_TIMEOUT = float(os.environ.get("GROQ_TIMEOUT", "20"))
 GROQ_MAX_TOKENS = 1024
+# Smaller, faster Groq model used only to translate Bangla questions for retrieval.
+GROQ_TRANSLATE_MODEL = os.environ.get("GROQ_TRANSLATE_MODEL", "openai/gpt-oss-20b")
+# On HTTP 429, wait Retry-After (default 2 s) and retry once, but only if the wait is at most this long.
+GROQ_RETRY_MAX_WAIT = 20.0
+# Each passage sent to a model is cut to about this many characters at a sentence boundary.
+PROMPT_PASSAGE_CHARS = 1500
 SPACE_TIMEOUT = float(os.environ.get("SPACE_TIMEOUT", "90"))
 # "space" embeds queries through the Space /embed endpoint (production);
 # "local" uses sentence-transformers on this machine (development, ingest).

@@ -12,7 +12,7 @@ from apps.common import cache_service
 
 from .ingest import bangla_ratio
 from .prompts import translation_messages
-from .providers.base import AllProvidersFailed, Provider, ProviderError, run_chain
+from .providers.base import AllProvidersFailed, Provider, ProviderError, providers_in_order, run_chain
 
 
 def _validate(reply: dict) -> dict:
@@ -31,9 +31,11 @@ def translate_to_english(question: str, providers: Sequence[Provider] | None = N
     def compute() -> str | None:
         """Ask the chain; None on total failure so the next request retries."""
         try:
-            reply, _ = run_chain(translation_messages(question), "en", _validate, providers)
+            chain = providers if providers is not None else providers_in_order(groq_model=settings.GROQ_TRANSLATE_MODEL)
+            reply, _ = run_chain(translation_messages(question), "en", _validate, chain)
         except AllProvidersFailed:
             return None
         return reply["english"]
 
-    return cache_service.get_or_compute("translate", [question], settings.TRANSLATION_CACHE_TTL, compute)
+    # The model is part of the key, so changing GROQ_TRANSLATE_MODEL does not reuse old translations.
+    return cache_service.get_or_compute("translate", [settings.GROQ_TRANSLATE_MODEL, question], settings.TRANSLATION_CACHE_TTL, compute)

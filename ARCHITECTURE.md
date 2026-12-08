@@ -53,20 +53,20 @@ fosholghori/
     engine/                     shelf_life.py, rescue.py (no Django imports)
     weather/                    client.py, seasonal.py,
                                 management/commands/build_seasonal_table.py
-    knowledge/                  models, retrieval.py, prompts.py, answer.py,
+    knowledge/                  models, retrieval.py, prompts.py, answer.py, translation.py, test_answer.py,
                                 providers/ (base.py, groq.py, space.py),
                                 management/commands/ingest_sources.py, eval_retrieval.py
     market/                     BuyRequest, board views
     common/                     cache_service.py, i18n.py, templatetags, throttle.py, sanitize.py
   templates/                    lots/ (quick check, _shelf_life.html, dashboard.html, lot_form.html,
-                                lot_detail.html, _plan_panel.html), components/ (including stat, step, lang_toggle)
+                                lot_detail.html, _plan_panel.html, _advice_panel.html), components/ (including stat, step, lang_toggle)
   static/
   space/                        app.py, requirements.txt (the Hugging Face Space)
   data/
     sources.csv                 committed metadata
     seasonal_temperature.json   seasonal fallback, built by build_seasonal_table
     sources/                    PDFs, gitignored
-    eval/questions.csv          retrieval evaluation set
+    eval/questions.csv          retrieval evaluation set (also_accept column: other file:page pairs that answer a question)
   AGENT.md
   ARCHITECTURE.md
 ```

@@ -16,8 +16,8 @@ b02,bn,পরিবহনের সময় টমেটো রোদ থেক
 b03,bn,টমেটো কিসে প্যাক করলে চাপে নষ্ট হয় না?,tomato,yes,Post-harvest management _of tomato,13,
 b04,bn,কলা রোদে রেখে দিলে কী সমস্যা হয়?,banana,yes,Post-harvest management of banana,11,
 b05,bn,কলার কাঁদি মাটিতে রাখা উচিত নয় কেন?,banana,yes,Post-harvest management of banana,8;11,
-b06,bn,ফুলকপি কখন তোলার উপযুক্ত হয়?,cauliflower,yes,HANDLING,20,
-b07,bn,বেগুন তোলার সঠিক সময় কীভাবে বুঝব?,brinjal,yes,HANDLING,20,
+b06,bn,ফুলকপি কখন তোলার উপযুক্ত হয়?,cauliflower,yes,HANDLING,20,BARI project report:207|HANDLING:71
+b07,bn,বেগুন তোলার সঠিক সময় কীভাবে বুঝব?,brinjal,yes,HANDLING,20,HANDLING:68
 b08,bn,সবজি দিনের কোন সময়ে তোলা ভালো?,,yes,HANDLING,22,
 u01,en,What is today's wholesale price of tomatoes at Karwan Bazar?,tomato,no,,,
 u02,en,Which bank gives loans to build a cold storage in Bogura?,,no,,,

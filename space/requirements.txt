@@ -1,5 +1,7 @@
 transformers==5.27.0
 accelerate
 sentence-transformers==6.3.0
-torch==2.13.0
-torchvision
+# ZeroGPU installs torch<=2.13.0; 2.13 is built for CUDA 13 and failed with
+# "No CUDA GPUs are available". 2.10.0 is built for CUDA 12.8.
+torch==2.10.0
+torchvision==0.25.0

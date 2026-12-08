@@ -52,12 +52,12 @@ def parse_json_object(text: str) -> dict:
     return value
 
 
-def providers_in_order() -> list[Provider]:
-    """Providers named in PROVIDER_ORDER, unknown names skipped."""
+def providers_in_order(groq_model: str | None = None) -> list[Provider]:
+    """Providers named in PROVIDER_ORDER, unknown names skipped. groq_model overrides GROQ_MODEL."""
     from .groq import GroqProvider
     from .space import SpaceProvider
 
-    known = {"groq": GroqProvider, "space": SpaceProvider}
+    known = {"groq": lambda: GroqProvider(groq_model), "space": SpaceProvider}
     return [known[name]() for name in settings.PROVIDER_ORDER if name in known]
 
 

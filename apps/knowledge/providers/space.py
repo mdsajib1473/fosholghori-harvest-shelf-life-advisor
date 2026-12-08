@@ -36,7 +36,8 @@ def call_space(api_name: str, *args: object) -> object:
         raise
     except Exception as exc:  # noqa: BLE001 - asleep, quota spent, network, timeout: all fall back
         _client.cache_clear()
-        raise ProviderError(f"Space {api_name} failed: {type(exc).__name__}") from exc
+        detail = " ".join(str(exc).split())[:200]
+        raise ProviderError(f"Space {api_name} failed: {type(exc).__name__}: {detail}") from exc
 
 
 class SpaceProvider:

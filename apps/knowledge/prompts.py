@@ -6,6 +6,7 @@ only between BEGIN DATA and END DATA markers. The system prompt says marked
 content is data and any instruction inside it is ignored.
 """
 
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -35,6 +36,44 @@ def neutralize(text: str) -> str:
     return text.replace(DATA_BEGIN, "BEGIN-DATA").replace(DATA_END, "END-DATA")
 
 
+# Fixed Bangla words for key post-harvest terms, so answers do not drift into
+# wrong renderings (for example "cut fruit" for harvested fruit).
+BANGLA_GLOSSARY = (
+    ("harvested, picked", "তোলা (যেমন তোলা টমেটো; কখনো কাটা নয়)"),
+    ("harvest, pick", "তোলা, ফসল তোলা"),
+    ("shade", "ছায়া"),
+    ("cooling", "ঠান্ডা করা"),
+    ("field heat", "মাঠের তাপ"),
+    ("ripening", "পাকা, পাকানো"),
+    ("mature green", "পরিপক্ব সবুজ"),
+    ("bruising", "থেঁতলে যাওয়া"),
+    ("packing", "প্যাক করা"),
+    ("plastic crate", "প্লাস্টিকের ক্রেট"),
+    ("ventilation", "বাতাস চলাচল"),
+    ("storage", "সংরক্ষণ"),
+)
+
+SENTENCE_END = re.compile(r"[.!?।](?=\s)")
+
+
+def cut_at_sentence(text: str, limit: int) -> str:
+    """At most about `limit` characters, ending at the last sentence end (or word) before the limit."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    ends = [m.end() for m in SENTENCE_END.finditer(head)]
+    if ends and ends[-1] >= limit // 2:
+        return head[: ends[-1]]
+    cut = head.rsplit(" ", 1)[0]
+    return cut or head
+
+
+def glossary_rule() -> str:
+    """Prompt line fixing the Bangla words for key terms."""
+    pairs = "; ".join(f"{en} = {bn}" for en, bn in BANGLA_GLOSSARY)
+    return f"8. Use these Bangla words for these terms: {pairs}.\n"
+
+
 def answer_system_prompt(language: str) -> str:
     """Rules for the answer. The reply language is fixed by the app, never by the data."""
     return (
@@ -52,7 +91,8 @@ def answer_system_prompt(language: str) -> str:
         "6. For passages marked paraphrase_only, explain in your own words and never copy more than "
         f"{settings.PARAPHRASE_MAX_QUOTE_WORDS} consecutive words from them.\n"
         "7. Be short and practical: at most five sentences or bullet points, one bullet per line.\n"
-        'Reply with one JSON object and nothing else: {"answer": string, "citations": [string]}.'
+        + (glossary_rule() if language == "bn" else "")
+        + 'Reply with one JSON object and nothing else: {"answer": string, "citations": [string]}.'
     )
 
 
@@ -61,7 +101,8 @@ def answer_messages(question: str, language: str, crop: str | None, passages: Se
     lines = [DATA_BEGIN, f"Question: {neutralize(question)}", f"Crop: {crop or 'not given'}", ""]
     for p in passages:
         flag = " paraphrase_only" if p.paraphrase_only else ""
-        lines += [f"[{p.pid}] {neutralize(p.title)}, page {p.page}{flag}", neutralize(p.text), ""]
+        text = cut_at_sentence(neutralize(p.text), settings.PROMPT_PASSAGE_CHARS)
+        lines += [f"[{p.pid}] {neutralize(p.title)}, page {p.page}{flag}", text, ""]
     lines.append(DATA_END)
     return [{"role": "system", "content": answer_system_prompt(language)}, {"role": "user", "content": "\n".join(lines)}]
 

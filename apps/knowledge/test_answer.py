@@ -320,3 +320,108 @@ class AdvicePanelViewTests(TestCase):
         response, advise_mock = self.post(self.farmer, None, question="   ")
         self.assertContains(response, 'aria-invalid="true"')
         advise_mock.assert_not_called()
+
+
+def http_429(retry_after=None):
+    """An HTTPError 429 with an optional Retry-After header."""
+    import email.message
+    import urllib.error
+
+    headers = email.message.Message()
+    if retry_after is not None:
+        headers["Retry-After"] = str(retry_after)
+    return urllib.error.HTTPError("https://api.groq.com", 429, "Too Many Requests", headers, None)
+
+
+def groq_ok(content):
+    """A urlopen result whose body is a Groq chat completion with this content."""
+    reply = mock.MagicMock()
+    reply.__enter__.return_value.read.return_value = json.dumps({"choices": [{"message": {"content": json.dumps(content)}}]}).encode()
+    return reply
+
+
+class GroqRateLimitTests(AdviceTestCase):
+    def groq(self):
+        provider = GroqProvider()
+        provider.api_key = "test-key"
+        return provider
+
+    def test_429_retries_once_after_retry_after(self):
+        from apps.knowledge.providers import groq as groq_module
+
+        with mock.patch("urllib.request.urlopen", side_effect=[http_429(3), groq_ok(GOOD_EN)]) as urlopen, mock.patch.object(groq_module, "sleep") as sleep:
+            reply = self.groq().complete_json([], "en")
+        self.assertEqual(reply, GOOD_EN)
+        sleep.assert_called_once_with(3.0)
+        self.assertEqual(urlopen.call_count, 2)
+
+    def test_retry_after_too_long_falls_through_without_waiting(self):
+        from apps.knowledge.providers import groq as groq_module
+
+        with mock.patch("urllib.request.urlopen", side_effect=[http_429(60)]) as urlopen, mock.patch.object(groq_module, "sleep") as sleep, mock.patch(
+            "apps.knowledge.providers.space.call_space", return_value=json.dumps(GOOD_EN)
+        ):
+            advice, _ = self.run_advise(providers=[self.groq(), SpaceProvider()])
+        sleep.assert_not_called()
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertEqual(advice.provider, "space")
+
+    def test_second_429_falls_through_to_space(self):
+        from apps.knowledge.providers import groq as groq_module
+
+        with mock.patch("urllib.request.urlopen", side_effect=[http_429(), http_429()]) as urlopen, mock.patch.object(groq_module, "sleep") as sleep, mock.patch(
+            "apps.knowledge.providers.space.call_space", return_value=json.dumps(GOOD_EN)
+        ):
+            advice, _ = self.run_advise(providers=[self.groq(), SpaceProvider()])
+        sleep.assert_called_once_with(2.0)
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertEqual(advice.provider, "space")
+
+    def test_other_http_errors_are_not_retried(self):
+        import urllib.error
+
+        error = urllib.error.HTTPError("https://api.groq.com", 500, "Server Error", None, None)
+        with mock.patch("urllib.request.urlopen", side_effect=[error]) as urlopen:
+            with self.assertRaises(ProviderError):
+                self.groq().complete_json([], "en")
+        self.assertEqual(urlopen.call_count, 1)
+
+    def test_translation_uses_the_translate_model(self):
+        from apps.knowledge.providers.base import providers_in_order
+
+        with self.settings(PROVIDER_ORDER=["groq", "space"], GROQ_TRANSLATE_MODEL="small-model", GROQ_MODEL="big-model"):
+            self.assertEqual(providers_in_order(groq_model="small-model")[0].model, "small-model")
+            self.assertEqual(providers_in_order()[0].model, "big-model")
+            with mock.patch("apps.knowledge.translation.run_chain", return_value=({"english": "x"}, None)) as chain:
+                from apps.knowledge import translation
+
+                translation.translate_to_english("টমেটো কোথায় রাখব?")
+            self.assertEqual(chain.call_args.args[3][0].model, "small-model")
+
+
+class PromptSizeTests(AdviceTestCase):
+    def test_cut_at_sentence(self):
+        text = "First sentence here. " * 100
+        cut = prompts.cut_at_sentence(text, 1500)
+        self.assertLessEqual(len(cut), 1500)
+        self.assertTrue(cut.endswith("."))
+        self.assertEqual(prompts.cut_at_sentence("short.", 1500), "short.")
+
+    def test_cut_without_sentence_end_uses_a_word_boundary(self):
+        cut = prompts.cut_at_sentence("word " * 600, 1500)
+        self.assertLessEqual(len(cut), 1500)
+        self.assertTrue(cut.endswith("word"))
+
+    def test_long_passages_are_cut_in_the_prompt(self):
+        long_text = "Keep the crates in shade. " * 300
+        passages = [prompts.PromptPassage(f"P{i}", "Guide", i, long_text, False) for i in range(1, 5)]
+        user = prompts.answer_messages("How?", "en", "tomato", passages)[1]["content"]
+        bodies = [block.split("\n", 1)[1] for block in user.split("\n\n[")[1:]]
+        self.assertTrue(all(len(b.strip()) <= 1500 for b in bodies))
+        self.assertLess(len(user), 4 * 1500 + 500)
+
+    def test_glossary_only_for_bangla_answers(self):
+        bn = prompts.answer_system_prompt("bn")
+        self.assertIn("তোলা", bn)
+        self.assertIn("কখনো কাটা নয়", bn)
+        self.assertNotIn("তোলা", prompts.answer_system_prompt("en"))

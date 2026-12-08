@@ -123,4 +123,4 @@ class Command(BaseCommand):
                     f"{label:>3} {name:>11} t={t:.3f}: answerable={r['n_answerable']} hit@4={r['hit_at_4']:.0%} "
                     f"answered_correct={r['answered_correct']:.0%} | unanswerable={r['n_unanswerable']} false_answer={r['false_answer']:.0%}"
                 )
-        self.stdout.write(self.style.SUCCESS(f"Recommended RETRIEVAL_THRESHOLD={recommended:.3f} (current {current:.2f})"))
+        self.stdout.write(self.style.SUCCESS(f"Recommended RETRIEVAL_THRESHOLD={recommended:.3f} (current {current:.3f})"))
