@@ -30,10 +30,16 @@ module.exports = {
       base: ["16px", { lineHeight: "1.6" }],
       lg: ["20px", { lineHeight: "1.4" }],
       xl: ["28px", { lineHeight: "1.25" }],
+      // Display steps, home page only.
+      "2xl": ["32px", { lineHeight: "1.2" }],
+      "3xl": ["44px", { lineHeight: "1.15" }],
+      "4xl": ["56px", { lineHeight: "1.1" }],
     },
     borderRadius: {
       none: "0",
       DEFAULT: "6px",
+      // Photos only.
+      photo: "12px",
       full: "9999px",
     },
     boxShadow: {

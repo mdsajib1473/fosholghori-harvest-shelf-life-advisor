@@ -34,6 +34,10 @@ TEXT_PAIRS = [
     ("ink", "amber-tint", "selected radio option"),
     ("ink", "line", "text over the used part of the gauge"),
     ("muted", "amber-tint", "muted text on amber tint"),
+    ("paper", "ink", "text and links on home deep green bands, outline light button"),
+    ("line", "ink", "secondary text on home deep green bands"),
+    ("ink", "paper", "light button on deep green bands"),
+    ("white", "ink", "selected tab chip"),
 ]
 NON_TEXT_PAIRS = [
     ("muted", "surface", "input border"),
@@ -46,6 +50,7 @@ NON_TEXT_PAIRS = [
     ("amber", "amber-tint", "tight badge and warning alert border"),
     ("amber", "paper", "amber border on page"),
     ("amber", "surface", "stat accent border, step number border"),
+    ("paper", "ink", "focus ring and outline button border on deep green bands"),
 ]
 
 

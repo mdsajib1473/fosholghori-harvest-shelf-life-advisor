@@ -2,13 +2,14 @@
 
 Every Bangla text the interface shows, with the English for context. Generated on 9 Dec 2026 from apps/common/i18n.py, the seed data and the answer prompt glossary. Text in braces, such as {low}, is filled in by the app; keep it unchanged. Send corrections by key.
 
-## Interface strings (321 keys, apps/common/i18n.py)
+## Interface strings (375 keys, apps/common/i18n.py)
 
 | Key | Bangla | English |
 |---|---|---|
 | site_name | ফসলঘড়ি | FosholGhori |
 | site_tagline | তোলা ফসল কত সময় ভালো থাকবে, তা জানুন। | Know how long your harvested produce will stay good. |
 | skip_to_content | মূল অংশে যান | Skip to main content |
+| logo_alt | ফসলঘড়ি লোগো, সবুজ পাতা | FosholGhori logo, a green leaf |
 | nav_main | প্রধান মেনু | Main menu |
 | nav_menu | মেনু | Menu |
 | nav_home | হোম | Home |
@@ -42,10 +43,62 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | home_step2 | জেলার প্রতি ঘণ্টার তাপমাত্রা আর FAO-র সংরক্ষণ তালিকা দিয়ে হিসাব হয়। | The district's hourly temperature and the FAO storage tables drive the calculation. |
 | home_step3_title | বাকি সময় দেখুন | See the time left |
 | home_step3 | কম থেকে বেশি একটি সময়সীমা আর ঝুঁকি দেখুন, তারপর বিক্রির সিদ্ধান্ত নিন। | See a low to high range and the risk, then decide when to sell. |
-| home_trust_title | যেসব উৎস ব্যবহার করি | Sources we use |
-| trust_fao | সংরক্ষণ তাপমাত্রা ও আয়ুর তালিকা | Storage temperature and life tables |
-| trust_openmeteo | জেলার প্রতি ঘণ্টার আবহাওয়া | Hourly weather per district |
-| trust_bari | ফসল-পরবর্তী প্রযুক্তির প্রতিবেদন, উৎসসহ পরামর্শের জন্য (আসছে) | Post-harvest technology report, for cited advice (coming) |
+| stat_bau_value | ২৩.৬ থেকে ৪৩.৫% | 23.6 to 43.5% |
+| stat_bau_label | ১৩টি ফল ও সবজির ফসল-পরবর্তী ক্ষতি, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের গবেষণা | Post-harvest loss of 13 fruits and vegetables, Bangladesh Agricultural University study |
+| stat_bau_source | উৎস: UNB-র প্রতিবেদন, The Financial Express-এ প্রকাশিত | Source: UNB report in The Financial Express |
+| stat_ranges_note | ক্ষতির দুটি হিসাব আলাদা গবেষণা থেকে এসেছে, তাই আলাদা দেখানো হয়েছে, একসাথে মেলানো হয়নি। | The two loss ranges come from different studies, so they are shown separately and never combined. |
+| tabs_title | ফসলঘড়িতে যা করা যায় | What you can do with FosholGhori |
+| tabs_intro | প্রতিটি উদাহরণ নমুনা তথ্য দিয়ে আসল হিসাব-ইঞ্জিনে তৈরি। | Each preview uses sample data and the real calculation engine. |
+| tab_shelf | বাকি সময় | Shelf life |
+| tab_plan | বিক্রির হিসাব | Selling plan |
+| tab_board | ক্রেতাদের লট তালিকা | Buyer board |
+| tab_advice | উৎসসহ পরামর্শ | Cited advice |
+| tab_shelf_text | ফসল, জেলা আর তোলার পর কত ঘণ্টা হলো, তা দিন। আবহাওয়া মিলিয়ে ফসলঘড়ি দেখায় আর কত সময় ভালো থাকবে এবং ঝুঁকি কতটা। | Give the crop, the district and the hours since harvest. FosholGhori applies the weather and shows the time left and the risk. |
+| tab_plan_text | এখনই বিক্রি, দূরের বাজারে নেওয়া, নাকি কিছুক্ষণ রেখে দেওয়া: প্রতিটির নিট আয় আর ঝুঁকি পাশাপাশি দেখুন। | Sell now, take it to a farther market, or hold it: see the net income and the risk of each side by side. |
+| tab_board_text | তালিকায় দেওয়া লট ক্রেতারা বাকি সময়সহ দেখেন। কৃষক অনুরোধ গ্রহণ করলে তবেই দুজনের ফোন নম্বর দেখা যায়। | Buyers see listed lots with the time left. Phone numbers are shown only after the farmer accepts a request. |
+| tab_advice_text | ফসল রাখা নিয়ে প্রশ্ন করুন। উত্তর আসে কেবল সূচিভুক্ত নথি থেকে, প্রতিটি উৎসের নাম আর পাতার নম্বরসহ। | Ask how to keep your produce. Answers come only from the indexed documents, with each source and page number. |
+| tab_register_cta | নিবন্ধন করে ব্যবহার করুন | Register to use it |
+| preview_plan_caption | {qty} কেজি লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস, নমুনা দাম ও খরচ। | {qty} kg red tomato, {hours} hours after harvest, a constant 25 C, sample prices and costs. |
+| preview_plan_net | নিট {net} টাকা | Net Tk {net} |
+| preview_board_note | নমুনা লট, সারাক্ষণ ২৮ ডিগ্রি সেলসিয়াস ধরে হিসাব। আসল তালিকায় প্রতিটি জেলার আবহাওয়া ব্যবহার হয়। | A sample lot, calculated at a constant 28 C. The real board uses each district's weather. |
+| preview_advice_docs | উত্তর আসে {n}টি সূচিভুক্ত নথি থেকে, যেমন: | Answers come from {n} indexed documents, such as: |
+| preview_advice_not_found | নথিতে উত্তর না থাকলে ফসলঘড়ি সরাসরি তা জানায়, অনুমান করে উত্তর বানায় না। | If the documents do not cover a question, FosholGhori says so instead of guessing. |
+| aud_title | কার জন্য | Who it is for |
+| aud_farmer_title | কৃষকের জন্য | For farmers |
+| aud_farmer_1 | তোলা ফসল আর কত ঘণ্টা ভালো থাকবে, জেলার আবহাওয়া মিলিয়ে জানুন। | Know how many hours your harvest will stay good, using your district's weather. |
+| aud_farmer_2 | কোথায় আর কখন বিক্রি করলে লাভ বেশি, ঝুঁকিসহ তুলনা করুন। | Compare where and when to sell, with the risk of each option. |
+| aud_farmer_3 | লট তালিকায় দিন, কোন ক্রেতার অনুরোধ নেবেন তা নিজে ঠিক করুন। | List a lot and choose which buyer request to accept. |
+| aud_buyer_title | ক্রেতার জন্য | For buyers |
+| aud_buyer_1 | কোন লট আগে নষ্ট হতে পারে, বাকি সময় দেখে বুঝুন। | See from the time left which lots need to move first. |
+| aud_buyer_2 | ফসল আর জেলা দিয়ে লট খুঁজুন। | Filter lots by crop and district. |
+| aud_buyer_3 | পরিমাণ আর দাম জানিয়ে অনুরোধ পাঠান। | Send a request with the quantity and your price. |
+| evidence_title | প্রতিটি সংখ্যার পেছনে উৎস | A source behind every number |
+| evidence_intro | সংরক্ষণের মান, ক্ষতির হার আর পরামর্শের নথি, সবই প্রকাশিত উৎস থেকে। নিচে প্রতিটির লিংক আছে। | Storage values, loss figures and advice documents all come from published sources, linked below. |
+| evidence_names_label | উৎসের প্রতিষ্ঠান | Source organisations |
+| evidence_figures | সংখ্যা ও মানের উৎস | Sources of figures and values |
+| evidence_bau | বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের ফসল-পরবর্তী ক্ষতির গবেষণা (হাসান, চৌধুরী ও আখতার), UNB-র প্রতিবেদন প্রকাশিত: | Bangladesh Agricultural University post-harvest loss study (Hassan, Chowdhury and Akhter), reported by UNB in |
+| evidence_docs | উৎসসহ পরামর্শের নথি | Documents behind the cited advice |
+| faq_title | সাধারণ প্রশ্ন | Questions |
+| faq_q1 | ফসলঘড়ি কি বিনামূল্যে? | Is FosholGhori free? |
+| faq_a1 | হ্যাঁ। এটি একটি অবাণিজ্যিক প্রতিযোগিতা প্রকল্প, ব্যবহারে কোনো টাকা লাগে না। | Yes. It is a non commercial competition project and costs nothing to use. |
+| faq_q2 | বাকি সময়ের হিসাব কতটা ঠিক? | How accurate is the time left? |
+| faq_a2 | এটি FAO-র প্রকাশিত সংরক্ষণ মান আর আবহাওয়ার পূর্বাভাস থেকে করা অনুমান, তাই একটি সীমা দেখানো হয়। এটি নিশ্চয়তা নয়, ফসল নিজে দেখে মিলিয়ে নিন। | It is an estimate from FAO's published storage values and the weather forecast, so it is shown as a range. It is not a guarantee; check the produce yourself. |
+| faq_q3 | আবহাওয়ার তথ্য কোথা থেকে আসে? | Where does the weather come from? |
+| faq_a3 | Open-Meteo থেকে প্রতিটি জেলার প্রতি ঘণ্টার তাপমাত্রা আসে। তা না পাওয়া গেলে মৌসুমের গড় তাপমাত্রা ব্যবহার হয়, আর পাতায় তা লেখা থাকে। | Hourly temperatures for each district come from Open-Meteo. If they are not available, seasonal averages are used and the page says so. |
+| faq_q4 | আমার ফোন নম্বর কে দেখতে পায়? | Who can see my phone number? |
+| faq_a4 | কৃষক একটি অনুরোধ গ্রহণ না করা পর্যন্ত কেউ না। তখন কেবল সেই কৃষক আর ক্রেতা একে অপরের নম্বর দেখেন। | No one, until a farmer accepts a request. Then only that farmer and that buyer see each other's number. |
+| faq_q5 | প্রশ্নের উত্তর নথিতে না থাকলে কী হয়? | What if the documents do not answer my question? |
+| faq_a5 | ফসলঘড়ি তা সরাসরি জানায় আর স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার কাছে জিজ্ঞেস করতে বলে। উত্তর বানিয়ে দেয় না। | FosholGhori says so and suggests asking your local agriculture extension officer. It does not make up an answer. |
+| cta_title | আজ তোলা ফসলের হিসাব এখনই দেখুন | Check today's harvest now |
+| cta_text | দ্রুত হিসাবের জন্য লগইন লাগে না। লট তালিকায় দিতে বা পরামর্শ পেতে নিবন্ধন করুন। | The quick check needs no login. Register to list lots or to ask for advice. |
+| footer_photos | ছবি | Photos |
+| footer_photo_via | উইকিমিডিয়া কমন্স থেকে | via Wikimedia Commons |
+| photo_tomatoes | স্তূপ করা লাল টমেটো | A pile of red tomatoes |
+| photo_paddy | গ্রামের সবুজ ধানক্ষেতের মাঝ দিয়ে সরু মেঠোপথ | A narrow path through green paddy fields in a village |
+| photo_kanaighat | ওপর থেকে দেখা কানাইঘাটের নদীতীরের সবজির হাট, ঝুড়িভর্তি টমেটো, বেগুন আর নৌকা | Kanaighat riverside vegetable market seen from above, with baskets of tomato and brinjal and boats |
+| photo_brinjal | ঢাকার বাজারে বিক্রির জন্য সাজানো বেগুন | Brinjal on sale at a Dhaka market |
+| photo_gourd | ঢাকার বাজারে দড়িতে বাঁধা লাউ আর শাক | Bottle gourds tied with string and leafy greens at a Dhaka market |
+| photo_harvest_boat | সুরমা নদীতে ফুলকপি আর বাঁধাকপি বোঝাই নৌকা, ওপর থেকে দেখা | A boat loaded with cauliflower and cabbage on the Surma river, seen from above |
 | nav_quick | দ্রুত হিসাব | Quick check |
 | quick_title | ফসল কত সময় ভালো থাকবে? | How long will your produce stay good? |
 | quick_intro | লগইন লাগবে না। ফসল, তোলার পর কত ঘণ্টা, জেলা আর কোথায় রাখছেন, তা দিন। | No login needed. Enter the crop, hours since harvest, district and where it is kept. |
@@ -305,6 +358,7 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | sg_stat | তথ্য ও উৎস | Stat with source |
 | sg_step | ধাপ | Step |
 | sg_chips | ফসল বাছাইয়ের চিপ | Crop chips |
+| sg_home | হোম পাতার উপাদান | Home page parts |
 | sg_lang_toggle | ভাষা বদল | Language toggle |
 | btn_save | সংরক্ষণ করুন | Save |
 | btn_cancel | বাতিল | Cancel |

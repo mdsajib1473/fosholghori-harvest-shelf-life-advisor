@@ -6,7 +6,8 @@
   <title>{% block title %}{% t "site_name" %}{% endblock %}</title>
   <link rel="preload" href="{% static 'vendor/fonts/noto-sans-bengali-bengali-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'build/app.css' %}">
-  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" defer></script>
 </head>
 <body class="flex min-h-screen flex-col" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -23,7 +24,7 @@
   <footer class="border-t-2 border-ink bg-surface">
     <div class="mx-auto grid max-w-5xl gap-8 px-4 py-8 text-sm sm:px-6 md:grid-cols-3">
       <div class="space-y-2">
-        <p class="text-base font-bold">{% t "site_name" %}</p>
+        <p class="flex items-center gap-2 text-base font-bold"><img src="{% static 'img/logo-80.png' %}" alt="" width="40" height="40" class="h-10 w-10 rounded" loading="lazy">{% t "site_name" %}</p>
         <p class="text-muted">{% t "footer_for" %}</p>
         {% include "components/lang_toggle.html" %}
       </div>
@@ -40,6 +41,7 @@
         <p>{% t "footer_licence" %} {% t "footer_noncommercial" %}</p>
       </div>
     </div>
+    {% block footer_extra %}{% endblock %}
   </footer>
   <script>
     /* After an HTMX swap, move focus to the first invalid field or to the new result, so keyboard and screen reader users land on it. */
@@ -66,5 +68,6 @@
       document.addEventListener(name, function (event) { var note = fgErrorNote(event); if (note) note.hidden = false; });
     });
   </script>
+  {% block page_script %}{% endblock %}
 </body>
 </html>

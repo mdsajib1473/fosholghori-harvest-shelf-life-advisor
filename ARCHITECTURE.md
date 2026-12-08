@@ -64,7 +64,7 @@ fosholghori/
                                 management/commands/ingest_sources.py, eval_retrieval.py,
                                 tests.py, test_answer.py
     market/                     BuyRequest, board views, services.py, forms.py, urls.py, tests.py, test_story.py
-    common/                     cache_service.py, i18n.py, templatetags/ui.py, throttle.py, sanitize.py,
+    common/                     cache_service.py, i18n.py, home_media.py (home photos and credits), templatetags/ui.py, throttle.py, sanitize.py,
                                 admin_badges.py, context_processors.py, views.py (home, language, healthz,
                                 styleguide), tests.py, test_language.py, test_hardening.py
   templates/                    base.html, home.html, styleguide.html, 403.html, 404.html, 500.html,
@@ -73,9 +73,9 @@ fosholghori/
                                 lot_form.html, lot_detail.html, _plan_panel.html, _advice_panel.html),
                                 market/ (board.html, _board_results.html, request_form.html, my_requests.html,
                                 _request_status.html, _phone.html), components/, icons/ (Lucide SVGs, ISC)
-  static/                       src/app.css (Tailwind input), vendor/ (htmx, fonts), img/logo.svg;
+  static/                       src/app.css (Tailwind input), vendor/ (htmx, fonts), img/ (home/ with the six home page photos; fosholghori-logo-source.png, the untouched logo source; logo-80.png, favicon.ico, apple-touch-icon.png, icon-192.png and icon-512.png made from it by scripts/make_icons.py; logo.svg, the old placeholder, now unused);
                                 build/ is generated and gitignored
-  scripts/                      check_contrast.py (WCAG AA check of token pairs), vendor.js (copies npm assets)
+  scripts/                      check_contrast.py (WCAG AA check of token pairs), vendor.js (copies npm assets), make_icons.py (nav logo and favicons from the logo source, needs Pillow)
   space/                        app.py, requirements.txt, README.md (the Hugging Face Space)
   data/
     sources.csv                 committed metadata
@@ -248,7 +248,7 @@ django-jazzmin with FosholGhori branding, icons and menu order. List views have 
 
 DJANGO_SECRET_KEY, DEBUG, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, DATABASE_URL, DATABASE_URL_UNPOOLED, GROQ_API_KEY, GROQ_MODEL, GROQ_TRANSLATE_MODEL, HF_TOKEN, HF_SPACE_ID, PROVIDER_ORDER, DEMO_MODE, RATE_LIMIT_ADVICE_PER_HOUR, RETRIEVAL_THRESHOLD.
 
-Optional: GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), EMBEDDER (space when HF_SPACE_ID is set, else local), SECURE_SSL_REDIRECT (on when DEBUG is off). Render sets RENDER_EXTERNAL_HOSTNAME, which is added to ALLOWED_HOSTS and CSRF_TRUSTED_ORIGINS. render.yaml sets PYTHON_VERSION 3.11.9.
+Optional: HOME_MEDIA_CDN (jsDelivr base URL for the home page photos, pinned to a commit; empty serves them from WhiteNoise), GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), EMBEDDER (space when HF_SPACE_ID is set, else local), SECURE_SSL_REDIRECT (on when DEBUG is off). Render sets RENDER_EXTERNAL_HOSTNAME, which is added to ALLOWED_HOSTS and CSRF_TRUSTED_ORIGINS. render.yaml sets PYTHON_VERSION 3.11.9.
 
 The Space has its own variables: MODEL_ID, MAX_NEW_TOKENS, GPU_DURATION.
 

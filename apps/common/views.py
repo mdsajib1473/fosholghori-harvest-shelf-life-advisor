@@ -8,11 +8,15 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST, require_safe
 
+import csv
+from functools import lru_cache
+
 from apps.engine.shelf_life import estimate
 from apps.lots.models import Crop, District
-from apps.lots.services import crop_params, risk_thresholds
+from apps.lots.services import OptionInput, ShelfLifeResult, crop_params, plan_from, risk_thresholds
 
-from .i18n import LANGUAGES, translate
+from .home_media import PHOTOS
+from .i18n import LANGUAGES, get_lang, translate
 
 ONE_YEAR = 365 * 24 * 60 * 60
 
@@ -43,13 +47,63 @@ def hero_example() -> dict | None:
     }
 
 
+# Home page tab previews: sample inputs, every result computed by the engine.
+PREVIEW_PLAN_QUANTITY_KG = 500
+PREVIEW_BOARD = {"crop": "brinjal", "district": "Jashore", "quantity_kg": 300, "hours": 10, "temp": 28.0}
+
+
+def preview_plan(lang: str) -> dict | None:
+    """Rescue plan for the hero sample (red tomato, 6 h, 25 C) with the sample sale options."""
+    crop = Crop.objects.filter(slug="tomato-red").first()
+    if crop is None:
+        return None
+    from apps.lots.views import plan_display
+
+    temps = [HERO_EXAMPLE_TEMP] * 96
+    est = estimate(crop_params(crop), temps, HERO_EXAMPLE_HOURS, 0.0, risk_thresholds())
+    base = ShelfLifeResult(estimate=est, weather_source="sample", offset=0.0, temps=temps)
+    options = [OptionInput(kind=kind, **values) for kind, values in settings.SAMPLE_SALE_OPTIONS.items()]
+    plan = plan_from(crop_params(crop), base, PREVIEW_PLAN_QUANTITY_KG, 0.0, options)
+    return {**plan_display(plan, lang), "quantity": PREVIEW_PLAN_QUANTITY_KG}
+
+
+def preview_board() -> dict | None:
+    """One sample board row: brinjal in Jashore, its time left from the engine at a constant 28 C."""
+    crop = Crop.objects.filter(slug=PREVIEW_BOARD["crop"]).first()
+    district = District.objects.filter(name_en=PREVIEW_BOARD["district"]).first()
+    if crop is None or district is None:
+        return None
+    est = estimate(crop_params(crop), [PREVIEW_BOARD["temp"]] * 96, PREVIEW_BOARD["hours"], 0.0, risk_thresholds())
+    return {
+        "crop": crop,
+        "district": district,
+        "quantity_kg": PREVIEW_BOARD["quantity_kg"],
+        "hours": PREVIEW_BOARD["hours"],
+        "estimate": est,
+        "low_h": round(est.remaining_hours_pessimistic),
+        "high_h": round(est.remaining_hours_optimistic),
+    }
+
+
+@lru_cache(maxsize=1)
+def indexed_documents() -> tuple[dict, ...]:
+    """Title, publisher and year of every document listed in data/sources.csv (the advice index)."""
+    with open(settings.SOURCES_CSV, encoding="utf-8", newline="") as handle:
+        return tuple({"title": r["title"], "publisher": r["publisher"], "year": r["year"]} for r in csv.DictReader(handle))
+
+
 @require_GET
 def home(request: HttpRequest) -> HttpResponse:
-    """Public Bangla first home page: hero with a live gauge, sourced facts, steps, sources."""
+    """Public Bangla first home page: hero with a live gauge, sourced facts, tab previews, sources, FAQ."""
+    lang = get_lang(request)
     context = {
         "example": hero_example(),
         "crop_count": Crop.objects.count(),
         "district_count": District.objects.count(),
+        "preview_plan": preview_plan(lang),
+        "preview_board": preview_board(),
+        "documents": indexed_documents(),
+        "photo_credits": PHOTOS.values(),
     }
     return render(request, "home.html", context)
 

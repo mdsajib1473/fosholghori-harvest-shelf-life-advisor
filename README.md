@@ -148,6 +148,7 @@ The repository contains `render.yaml` (one free web service) and `build.sh`. Not
    | RATE_LIMIT_ADVICE_PER_HOUR | no | 20 |
    | RETRIEVAL_THRESHOLD | no | 0.855 |
    | PYTHON_VERSION | no | 3.11.9 |
+   | HOME_MEDIA_CDN | no | Empty at first. After the home photos are pushed, `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@COMMIT/static/img/home` with the full commit hash, so the photos are served by jsDelivr instead of Render. Each photo falls back to the local copy if the CDN fails |
 
    Optional, not in render.yaml because the defaults suit Render: GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), SECURE_SSL_REDIRECT (on when DEBUG is off). Render itself sets RENDER_EXTERNAL_HOSTNAME.
 4. What build.sh does on every deploy: `pip install -r requirements.txt`, `npm ci`, the Tailwind build, `collectstatic`, then `migrate` and `createcachetable` over `DATABASE_URL_UNPOOLED`, then `seed_reference` (districts and crops, safe to rerun). It never runs `seed_demo`. It needs `npm` in the Render build image; check the first build log for that step.
@@ -181,6 +182,13 @@ Other data and assets:
 
 - Weather data by Open-Meteo.com (https://open-meteo.com/), licensed CC BY 4.0 (https://open-meteo.com/en/licence). Free use is non-commercial. The attribution is shown with every estimate and in the footer.
 - District list and coordinates: Districts of Bangladesh, Wikipedia (https://en.wikipedia.org/wiki/Districts_of_Bangladesh).
+- Home page photos, all from Wikimedia Commons and used exactly as Commons serves them at 1920 px wide (credited on the page footer too):
+  - "Bangladeshi Tomato" by Jubair Bin Iqbal, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg
+  - "Rural Paddy Field Path Bangladesh" by Ramim Hosain, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Rural_Paddy_Field_Path_Bangladesh.jpg
+  - "Kanaighat Vegetable Market" by Ayman Nakib Badhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Kanaighat_Vegetable_Market.jpg
+  - "Brinjal of Bangladesh (1)" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg
+  - "Vegetables market in Dhaka" by NahidSultan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Vegetables_market_in_Dhaka.jpg
+  - "Winter Harvest!" by Ayman Nakib Badhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Winter_Harvest!.jpg
 - Noto Sans Bengali font: SIL Open Font License 1.1. Lucide icons: ISC licence. HTMX: Zero-Clause BSD. Tailwind CSS (build tool): MIT.
 - Code: MIT licence, see LICENSE.
 

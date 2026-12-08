@@ -121,6 +121,32 @@
     <h3 class="text-lg font-semibold">{% t "sg_lang_toggle" %}</h3>
     {% include "components/lang_toggle.html" %}
   </div>
+
+  <div class="space-y-4">
+    <h3 class="text-lg font-semibold">{% t "sg_home" %}</h3>
+    <div class="space-y-2">
+      <p class="text-4xl font-bold">{% t "site_name" %} {{ 56|digits:lang }}</p>
+      <p class="text-3xl font-bold">{% t "site_name" %} {{ 44|digits:lang }}</p>
+      <p class="text-2xl font-bold">{% t "site_name" %} {{ 32|digits:lang }}</p>
+    </div>
+    <div class="dark-band space-y-3 rounded bg-ink p-6 text-paper">
+      <p class="text-lg font-bold">{% t "evidence_title" %}</p>
+      <p class="text-line">{% t "evidence_intro" %}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#" class="btn-light">{% icon "timer" %}{% t "home_cta_quick" %}</a>
+        <a href="#" class="btn-outline-light">{% icon "user-plus" %}{% t "home_cta_register" %}</a>
+      </div>
+    </div>
+    <div class="max-w-xs">{% home_photo "tomatoes" css="aspect-[3/2] h-auto w-full rounded-photo object-cover" %}</div>
+    <div class="flex flex-wrap gap-2">
+      <span class="btn-secondary rounded-full border-ink bg-ink text-white">{% icon "timer" %}{% t "tab_shelf" %}</span>
+      <span class="btn-secondary rounded-full">{% icon "scale" %}{% t "tab_plan" %}</span>
+    </div>
+    <details class="group max-w-md border-y border-line">
+      <summary class="flex min-h-tap cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden"><span>{% t "faq_q1" %}</span>{% icon "chevron-down" "h-5 w-5 shrink-0 transition-transform group-open:rotate-180" %}</summary>
+      <p class="pb-3 text-muted">{% t "faq_a1" %}</p>
+    </details>
+  </div>
 </section>
 {% endwith %}
 {% endfor %}

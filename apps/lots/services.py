@@ -125,15 +125,20 @@ def rescue_plan(lot: Lot, options: Sequence[OptionInput], now: datetime) -> Resc
     A sell now option is required.
     """
     base = lot_shelf_life(lot, now)
-    params = crop_params(lot.crop)
+    lot_offset = settings.STORAGE_CONDITION_OFFSETS[lot.storage_condition]
+    return plan_from(crop_params(lot.crop), base, float(lot.quantity_kg), lot_offset, options)
+
+
+def plan_from(
+    params: CropParams, base: ShelfLifeResult, quantity: float, lot_offset: float, options: Sequence[OptionInput]
+) -> RescuePlan:
+    """Evaluate options against an existing shelf life result (shared by lots and the home page sample)."""
     est = base.estimate
     used_now = (est.used_pessimistic, est.used_optimistic)
-    quantity = float(lot.quantity_kg)
     engine_options = [
         rescue.SaleOption(o.kind, o.price_per_kg, quantity, o.transport_cost, o.other_cost, o.hours) for o in options
     ]
     net_now = next(o.net for o in engine_options if o.kind == rescue.NOW)
-    lot_offset = settings.STORAGE_CONDITION_OFFSETS[lot.storage_condition]
     rows = []
     for entered, option in zip(options, engine_options):
         offset = settings.STORAGE_CONDITION_OFFSETS[entered.condition]

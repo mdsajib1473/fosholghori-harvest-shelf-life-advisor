@@ -216,10 +216,17 @@ SOURCE_LINKS = {
     "fao_151": "https://www.fao.org/4/y4893e/y4893e06.htm",
     "fao_152": "https://www.fao.org/4/y5431e/y5431e04.htm",
     "loss_tbs": "https://www.tbsnews.net/bangladesh/bangladesh-wastes-34-food-annually-experts-1249056",
+    "loss_bau_fe": "https://today.thefinancialexpress.com.bd/print/post-harvest-wastage-costs-country-tk-3442b-a-year",
+    "loss_bau_ds": "https://online91.thedailystar.net/news-detail-205621",
     "districts": "https://en.wikipedia.org/wiki/Districts_of_Bangladesh",
     "openmeteo": "https://open-meteo.com/",
     "openmeteo_licence": "https://open-meteo.com/en/licence",
 }
+
+# Home page photos are served from here when set, for example
+# https://cdn.jsdelivr.net/gh/OWNER/REPO@COMMIT/static/img/home (no trailing slash).
+# Empty: served by WhiteNoise. Each image falls back to the local copy if the CDN fails.
+HOME_MEDIA_CDN = os.environ.get("HOME_MEDIA_CDN", "").rstrip("/")
 
 # Knowledge: ingestion and retrieval (ARCHITECTURE section 7).
 SOURCES_CSV = BASE_DIR / "data" / "sources.csv"
@@ -291,9 +298,10 @@ JAZZMIN_SETTINGS = {
     "site_title": "FosholGhori Admin",
     "site_header": "FosholGhori",
     "site_brand": "FosholGhori",
-    "site_logo": "img/logo.svg",
+    "site_logo": "img/logo-80.png",
     "site_logo_classes": "",
-    "site_icon": "img/logo.svg",
+    "login_logo": "img/logo-80.png",
+    "site_icon": "img/icon-192.png",
     "welcome_sign": "FosholGhori owner admin",
     "copyright": "FosholGhori",
     "search_model": ["lots.Lot", "market.BuyRequest", "accounts.User"],

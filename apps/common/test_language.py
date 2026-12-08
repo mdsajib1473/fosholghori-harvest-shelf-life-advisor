@@ -17,6 +17,7 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from apps.accounts.demo import ensure_demo_data
+from apps.common.home_media import PHOTOS
 from apps.common.i18n import STRINGS
 from apps.engine.shelf_life import SAFE, TIGHT, UNSAFE
 from apps.knowledge import retrieval
@@ -114,6 +115,8 @@ class KeyCoverageTests(TestCase):
         expected += [f"storage_{key}" for key in settings.STORAGE_CONDITION_OFFSETS]
         expected += [f"option_{kind}" for kind in ("now", "market", "hold")]
         expected += [f"provider_{name}" for name in settings.PROVIDER_ORDER]
+        expected += [f"faq_{part}{n}" for part in ("q", "a") for n in range(1, 6)]
+        expected += [photo.alt_key for photo in PHOTOS.values()]
         for path in (ROOT / "templates").rglob("*.html"):
             for prefix in TEMPLATE_PREFIX.findall(path.read_text(encoding="utf-8")):
                 self.assertTrue(any(k.startswith(prefix) for k in STRINGS), prefix)

@@ -42,3 +42,5 @@ services:
         value: "20"
       - key: RETRIEVAL_THRESHOLD
         value: "0.855"
+      - key: HOME_MEDIA_CDN
+        sync: false

@@ -57,6 +57,10 @@
   html {
     @apply bg-paper text-ink font-sans text-base antialiased;
   }
+  /* The hidden attribute always wins over display utilities such as flex or grid. */
+  [hidden] {
+    display: none !important;
+  }
   :focus-visible {
     outline: 3px solid theme("colors.ink");
     outline-offset: 2px;
@@ -75,6 +79,13 @@
   }
   .btn-secondary {
     @apply btn border-ink bg-surface text-ink hover:bg-paper;
+  }
+  /* Buttons on the deep green bands of the home page. */
+  .btn-light {
+    @apply btn border-paper bg-paper text-ink hover:bg-surface;
+  }
+  .btn-outline-light {
+    @apply btn border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
   }
   .btn-danger {
     @apply btn border-unsafe bg-unsafe text-white hover:bg-unsafe-deep;
@@ -128,6 +139,33 @@
 }
 .fade-swap.htmx-added {
   opacity: 0;
+}
+
+/* Focus ring on deep green bands: paper instead of ink. */
+.dark-band :focus-visible {
+  outline-color: theme("colors.paper");
+}
+
+/* Home page scroll-in: only when JavaScript added .js-reveal to <html> and motion is welcome.
+   Without JavaScript, or with reduced motion, everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
+  }
+  .js-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Home page tabs: a scrollable chip row on small screens. */
+.tab-chip[aria-selected="true"] {
+  @apply border-ink bg-ink text-white;
+}
+.tab-row {
+  scrollbar-width: thin;
 }
 
 @media (prefers-reduced-motion: reduce) {

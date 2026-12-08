@@ -17,6 +17,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "site_name": {"bn": "ফসলঘড়ি", "en": "FosholGhori"},
     "site_tagline": {"bn": "তোলা ফসল কত সময় ভালো থাকবে, তা জানুন।", "en": "Know how long your harvested produce will stay good."},
     "skip_to_content": {"bn": "মূল অংশে যান", "en": "Skip to main content"},
+    "logo_alt": {"bn": "ফসলঘড়ি লোগো, সবুজ পাতা", "en": "FosholGhori logo, a green leaf"},
     "nav_main": {"bn": "প্রধান মেনু", "en": "Main menu"},
     "nav_menu": {"bn": "মেনু", "en": "Menu"},
     "nav_home": {"bn": "হোম", "en": "Home"},
@@ -69,10 +70,130 @@ STRINGS: dict[str, dict[str, str]] = {
         "bn": "কম থেকে বেশি একটি সময়সীমা আর ঝুঁকি দেখুন, তারপর বিক্রির সিদ্ধান্ত নিন।",
         "en": "See a low to high range and the risk, then decide when to sell.",
     },
-    "home_trust_title": {"bn": "যেসব উৎস ব্যবহার করি", "en": "Sources we use"},
-    "trust_fao": {"bn": "সংরক্ষণ তাপমাত্রা ও আয়ুর তালিকা", "en": "Storage temperature and life tables"},
-    "trust_openmeteo": {"bn": "জেলার প্রতি ঘণ্টার আবহাওয়া", "en": "Hourly weather per district"},
-    "trust_bari": {"bn": "ফসল-পরবর্তী প্রযুক্তির প্রতিবেদন, উৎসসহ পরামর্শের জন্য (আসছে)", "en": "Post-harvest technology report, for cited advice (coming)"},
+    "stat_bau_value": {"bn": "২৩.৬ থেকে ৪৩.৫%", "en": "23.6 to 43.5%"},
+    "stat_bau_label": {
+        "bn": "১৩টি ফল ও সবজির ফসল-পরবর্তী ক্ষতি, বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের গবেষণা",
+        "en": "Post-harvest loss of 13 fruits and vegetables, Bangladesh Agricultural University study",
+    },
+    "stat_bau_source": {"bn": "উৎস: UNB-র প্রতিবেদন, The Financial Express-এ প্রকাশিত", "en": "Source: UNB report in The Financial Express"},
+    "stat_ranges_note": {
+        "bn": "ক্ষতির দুটি হিসাব আলাদা গবেষণা থেকে এসেছে, তাই আলাদা দেখানো হয়েছে, একসাথে মেলানো হয়নি।",
+        "en": "The two loss ranges come from different studies, so they are shown separately and never combined.",
+    },
+    # Home page tabs, previews built with sample data and the real engine
+    "tabs_title": {"bn": "ফসলঘড়িতে যা করা যায়", "en": "What you can do with FosholGhori"},
+    "tabs_intro": {
+        "bn": "প্রতিটি উদাহরণ নমুনা তথ্য দিয়ে আসল হিসাব-ইঞ্জিনে তৈরি।",
+        "en": "Each preview uses sample data and the real calculation engine.",
+    },
+    "tab_shelf": {"bn": "বাকি সময়", "en": "Shelf life"},
+    "tab_plan": {"bn": "বিক্রির হিসাব", "en": "Selling plan"},
+    "tab_board": {"bn": "ক্রেতাদের লট তালিকা", "en": "Buyer board"},
+    "tab_advice": {"bn": "উৎসসহ পরামর্শ", "en": "Cited advice"},
+    "tab_shelf_text": {
+        "bn": "ফসল, জেলা আর তোলার পর কত ঘণ্টা হলো, তা দিন। আবহাওয়া মিলিয়ে ফসলঘড়ি দেখায় আর কত সময় ভালো থাকবে এবং ঝুঁকি কতটা।",
+        "en": "Give the crop, the district and the hours since harvest. FosholGhori applies the weather and shows the time left and the risk.",
+    },
+    "tab_plan_text": {
+        "bn": "এখনই বিক্রি, দূরের বাজারে নেওয়া, নাকি কিছুক্ষণ রেখে দেওয়া: প্রতিটির নিট আয় আর ঝুঁকি পাশাপাশি দেখুন।",
+        "en": "Sell now, take it to a farther market, or hold it: see the net income and the risk of each side by side.",
+    },
+    "tab_board_text": {
+        "bn": "তালিকায় দেওয়া লট ক্রেতারা বাকি সময়সহ দেখেন। কৃষক অনুরোধ গ্রহণ করলে তবেই দুজনের ফোন নম্বর দেখা যায়।",
+        "en": "Buyers see listed lots with the time left. Phone numbers are shown only after the farmer accepts a request.",
+    },
+    "tab_advice_text": {
+        "bn": "ফসল রাখা নিয়ে প্রশ্ন করুন। উত্তর আসে কেবল সূচিভুক্ত নথি থেকে, প্রতিটি উৎসের নাম আর পাতার নম্বরসহ।",
+        "en": "Ask how to keep your produce. Answers come only from the indexed documents, with each source and page number.",
+    },
+    "tab_register_cta": {"bn": "নিবন্ধন করে ব্যবহার করুন", "en": "Register to use it"},
+    "preview_plan_caption": {
+        "bn": "{qty} কেজি লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস, নমুনা দাম ও খরচ।",
+        "en": "{qty} kg red tomato, {hours} hours after harvest, a constant 25 C, sample prices and costs.",
+    },
+    "preview_plan_net": {"bn": "নিট {net} টাকা", "en": "Net Tk {net}"},
+    "preview_board_note": {
+        "bn": "নমুনা লট, সারাক্ষণ ২৮ ডিগ্রি সেলসিয়াস ধরে হিসাব। আসল তালিকায় প্রতিটি জেলার আবহাওয়া ব্যবহার হয়।",
+        "en": "A sample lot, calculated at a constant 28 C. The real board uses each district's weather.",
+    },
+    "preview_advice_docs": {"bn": "উত্তর আসে {n}টি সূচিভুক্ত নথি থেকে, যেমন:", "en": "Answers come from {n} indexed documents, such as:"},
+    "preview_advice_not_found": {
+        "bn": "নথিতে উত্তর না থাকলে ফসলঘড়ি সরাসরি তা জানায়, অনুমান করে উত্তর বানায় না।",
+        "en": "If the documents do not cover a question, FosholGhori says so instead of guessing.",
+    },
+    # Home page: audience cards
+    "aud_title": {"bn": "কার জন্য", "en": "Who it is for"},
+    "aud_farmer_title": {"bn": "কৃষকের জন্য", "en": "For farmers"},
+    "aud_farmer_1": {
+        "bn": "তোলা ফসল আর কত ঘণ্টা ভালো থাকবে, জেলার আবহাওয়া মিলিয়ে জানুন।",
+        "en": "Know how many hours your harvest will stay good, using your district's weather.",
+    },
+    "aud_farmer_2": {"bn": "কোথায় আর কখন বিক্রি করলে লাভ বেশি, ঝুঁকিসহ তুলনা করুন।", "en": "Compare where and when to sell, with the risk of each option."},
+    "aud_farmer_3": {"bn": "লট তালিকায় দিন, কোন ক্রেতার অনুরোধ নেবেন তা নিজে ঠিক করুন।", "en": "List a lot and choose which buyer request to accept."},
+    "aud_buyer_title": {"bn": "ক্রেতার জন্য", "en": "For buyers"},
+    "aud_buyer_1": {"bn": "কোন লট আগে নষ্ট হতে পারে, বাকি সময় দেখে বুঝুন।", "en": "See from the time left which lots need to move first."},
+    "aud_buyer_2": {"bn": "ফসল আর জেলা দিয়ে লট খুঁজুন।", "en": "Filter lots by crop and district."},
+    "aud_buyer_3": {"bn": "পরিমাণ আর দাম জানিয়ে অনুরোধ পাঠান।", "en": "Send a request with the quantity and your price."},
+    # Home page: evidence band
+    "evidence_title": {"bn": "প্রতিটি সংখ্যার পেছনে উৎস", "en": "A source behind every number"},
+    "evidence_intro": {
+        "bn": "সংরক্ষণের মান, ক্ষতির হার আর পরামর্শের নথি, সবই প্রকাশিত উৎস থেকে। নিচে প্রতিটির লিংক আছে।",
+        "en": "Storage values, loss figures and advice documents all come from published sources, linked below.",
+    },
+    "evidence_names_label": {"bn": "উৎসের প্রতিষ্ঠান", "en": "Source organisations"},
+    "evidence_figures": {"bn": "সংখ্যা ও মানের উৎস", "en": "Sources of figures and values"},
+    "evidence_bau": {
+        "bn": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের ফসল-পরবর্তী ক্ষতির গবেষণা (হাসান, চৌধুরী ও আখতার), UNB-র প্রতিবেদন প্রকাশিত:",
+        "en": "Bangladesh Agricultural University post-harvest loss study (Hassan, Chowdhury and Akhter), reported by UNB in",
+    },
+    "evidence_docs": {"bn": "উৎসসহ পরামর্শের নথি", "en": "Documents behind the cited advice"},
+    # Home page: FAQ
+    "faq_title": {"bn": "সাধারণ প্রশ্ন", "en": "Questions"},
+    "faq_q1": {"bn": "ফসলঘড়ি কি বিনামূল্যে?", "en": "Is FosholGhori free?"},
+    "faq_a1": {
+        "bn": "হ্যাঁ। এটি একটি অবাণিজ্যিক প্রতিযোগিতা প্রকল্প, ব্যবহারে কোনো টাকা লাগে না।",
+        "en": "Yes. It is a non commercial competition project and costs nothing to use.",
+    },
+    "faq_q2": {"bn": "বাকি সময়ের হিসাব কতটা ঠিক?", "en": "How accurate is the time left?"},
+    "faq_a2": {
+        "bn": "এটি FAO-র প্রকাশিত সংরক্ষণ মান আর আবহাওয়ার পূর্বাভাস থেকে করা অনুমান, তাই একটি সীমা দেখানো হয়। এটি নিশ্চয়তা নয়, ফসল নিজে দেখে মিলিয়ে নিন।",
+        "en": "It is an estimate from FAO's published storage values and the weather forecast, so it is shown as a range. It is not a guarantee; check the produce yourself.",
+    },
+    "faq_q3": {"bn": "আবহাওয়ার তথ্য কোথা থেকে আসে?", "en": "Where does the weather come from?"},
+    "faq_a3": {
+        "bn": "Open-Meteo থেকে প্রতিটি জেলার প্রতি ঘণ্টার তাপমাত্রা আসে। তা না পাওয়া গেলে মৌসুমের গড় তাপমাত্রা ব্যবহার হয়, আর পাতায় তা লেখা থাকে।",
+        "en": "Hourly temperatures for each district come from Open-Meteo. If they are not available, seasonal averages are used and the page says so.",
+    },
+    "faq_q4": {"bn": "আমার ফোন নম্বর কে দেখতে পায়?", "en": "Who can see my phone number?"},
+    "faq_a4": {
+        "bn": "কৃষক একটি অনুরোধ গ্রহণ না করা পর্যন্ত কেউ না। তখন কেবল সেই কৃষক আর ক্রেতা একে অপরের নম্বর দেখেন।",
+        "en": "No one, until a farmer accepts a request. Then only that farmer and that buyer see each other's number.",
+    },
+    "faq_q5": {"bn": "প্রশ্নের উত্তর নথিতে না থাকলে কী হয়?", "en": "What if the documents do not answer my question?"},
+    "faq_a5": {
+        "bn": "ফসলঘড়ি তা সরাসরি জানায় আর স্থানীয় কৃষি সম্প্রসারণ কর্মকর্তার কাছে জিজ্ঞেস করতে বলে। উত্তর বানিয়ে দেয় না।",
+        "en": "FosholGhori says so and suggests asking your local agriculture extension officer. It does not make up an answer.",
+    },
+    # Home page: closing call to action and photos
+    "cta_title": {"bn": "আজ তোলা ফসলের হিসাব এখনই দেখুন", "en": "Check today's harvest now"},
+    "cta_text": {
+        "bn": "দ্রুত হিসাবের জন্য লগইন লাগে না। লট তালিকায় দিতে বা পরামর্শ পেতে নিবন্ধন করুন।",
+        "en": "The quick check needs no login. Register to list lots or to ask for advice.",
+    },
+    "footer_photos": {"bn": "ছবি", "en": "Photos"},
+    "footer_photo_via": {"bn": "উইকিমিডিয়া কমন্স থেকে", "en": "via Wikimedia Commons"},
+    "photo_tomatoes": {"bn": "স্তূপ করা লাল টমেটো", "en": "A pile of red tomatoes"},
+    "photo_paddy": {"bn": "গ্রামের সবুজ ধানক্ষেতের মাঝ দিয়ে সরু মেঠোপথ", "en": "A narrow path through green paddy fields in a village"},
+    "photo_kanaighat": {
+        "bn": "ওপর থেকে দেখা কানাইঘাটের নদীতীরের সবজির হাট, ঝুড়িভর্তি টমেটো, বেগুন আর নৌকা",
+        "en": "Kanaighat riverside vegetable market seen from above, with baskets of tomato and brinjal and boats",
+    },
+    "photo_brinjal": {"bn": "ঢাকার বাজারে বিক্রির জন্য সাজানো বেগুন", "en": "Brinjal on sale at a Dhaka market"},
+    "photo_gourd": {"bn": "ঢাকার বাজারে দড়িতে বাঁধা লাউ আর শাক", "en": "Bottle gourds tied with string and leafy greens at a Dhaka market"},
+    "photo_harvest_boat": {
+        "bn": "সুরমা নদীতে ফুলকপি আর বাঁধাকপি বোঝাই নৌকা, ওপর থেকে দেখা",
+        "en": "A boat loaded with cauliflower and cabbage on the Surma river, seen from above",
+    },
     # Quick check
     "nav_quick": {"bn": "দ্রুত হিসাব", "en": "Quick check"},
     "quick_title": {"bn": "ফসল কত সময় ভালো থাকবে?", "en": "How long will your produce stay good?"},
@@ -459,6 +580,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "sg_stat": {"bn": "তথ্য ও উৎস", "en": "Stat with source"},
     "sg_step": {"bn": "ধাপ", "en": "Step"},
     "sg_chips": {"bn": "ফসল বাছাইয়ের চিপ", "en": "Crop chips"},
+    "sg_home": {"bn": "হোম পাতার উপাদান", "en": "Home page parts"},
     "sg_lang_toggle": {"bn": "ভাষা বদল", "en": "Language toggle"},
     "btn_save": {"bn": "সংরক্ষণ করুন", "en": "Save"},
     "btn_cancel": {"bn": "বাতিল", "en": "Cancel"},

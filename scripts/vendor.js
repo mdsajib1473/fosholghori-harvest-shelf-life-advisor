@@ -34,7 +34,7 @@ copy(path.join(nm, "@fontsource/noto-sans-bengali/LICENSE"), path.join(root, "st
 const icons = [
   "circle-check", "triangle-alert", "octagon-x", "clock", "timer", "info",
   "circle-alert", "menu", "x", "languages", "inbox", "log-in", "log-out",
-  "user-plus", "sprout", "chevron-down",
+  "user-plus", "sprout", "chevron-down", "scale", "book-open",
 ];
 const iconDir = path.join(root, "templates/icons");
 fs.mkdirSync(iconDir, { recursive: true });

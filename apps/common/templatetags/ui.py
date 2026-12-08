@@ -134,3 +134,38 @@ def data_table(context: template.Context, caption: str, headers: list[dict], row
         for row in rows
     ]
     return {"caption": caption, "headers": headers, "rows": body}
+
+
+@register.simple_tag(takes_context=True)
+def home_photo(context: template.Context, name: str, css: str = "", eager: bool = False) -> SafeString:
+    """
+    A home page photo with its real width and height, translated alt text and lazy loading.
+
+    With HOME_MEDIA_CDN set the photo comes from the CDN, and the local
+    (WhiteNoise, hashed name) copy is the fallback if the CDN request fails.
+    The hero photo is eager and high priority; every other photo is lazy.
+    """
+    from django.templatetags.static import static
+
+    from apps.common.home_media import PHOTOS
+
+    photo = PHOTOS[name]
+    lang = context.get("lang", settings.FG_DEFAULT_LANG)
+    local = static(f"img/home/{photo.file}")
+    attrs = [f'src="{escape(local)}"']
+    if settings.HOME_MEDIA_CDN:
+        attrs = [
+            f'src="{escape(settings.HOME_MEDIA_CDN)}/{escape(photo.file)}"',
+            f'data-fallback="{escape(local)}"',
+            'onerror="this.onerror=null;this.src=this.dataset.fallback"',
+        ]
+    attrs += [
+        f'alt="{escape(translate(photo.alt_key, lang))}"',
+        f'width="{photo.width}"',
+        f'height="{photo.height}"',
+        'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"',
+        'decoding="async"',
+    ]
+    if css:
+        attrs.append(f'class="{escape(css)}"')
+    return mark_safe(f"<img {' '.join(attrs)}>")
