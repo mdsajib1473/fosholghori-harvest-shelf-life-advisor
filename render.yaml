@@ -3,6 +3,7 @@ services:
     name: fosholghori
     runtime: python
     plan: free
+    region: ohio
     buildCommand: bash build.sh
     startCommand: gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 120
     healthCheckPath: /healthz/
@@ -25,12 +26,16 @@ services:
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
+      - key: GROQ_TRANSLATE_MODEL
+        value: openai/gpt-oss-20b
       - key: HF_TOKEN
         sync: false
       - key: HF_SPACE_ID
         sync: false
       - key: PROVIDER_ORDER
         value: groq,space
+      - key: EMBEDDER
+        value: space
       - key: DEMO_MODE
         value: "false"
       - key: RATE_LIMIT_ADVICE_PER_HOUR

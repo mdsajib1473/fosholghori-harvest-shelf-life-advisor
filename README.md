@@ -126,7 +126,7 @@ DEMO_MODE is off by default in `.env.example` and `render.yaml`. Turn it on in t
 The repository contains `render.yaml` (one free web service) and `build.sh`. Nothing below has been run on Render yet; this is the checklist for the first deploy.
 
 1. Neon: use the production branch of the Neon project. Run `CREATE EXTENSION IF NOT EXISTS vector;` once in the Neon SQL editor. Copy the pooled connection string (host contains `-pooler`) for `DATABASE_URL` and the direct one for `DATABASE_URL_UNPOOLED`. Both need `sslmode=require`.
-2. Create the service from `render.yaml` (Blueprint) or as a Python web service with build command `bash build.sh` and start command `gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 120`.
+2. Create the service from `render.yaml` (Blueprint, region Ohio, the same AWS region as the Neon database, us-east-2) or as a Python web service with build command `bash build.sh` and start command `gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 120`.
 3. Environment variables:
 
    | Variable | Secret | Value |
@@ -141,13 +141,15 @@ The repository contains `render.yaml` (one free web service) and `build.sh`. Not
    | CSRF_TRUSTED_ORIGINS | no | https:// plus a custom domain if any. The Render hostname is added automatically |
    | HF_SPACE_ID | no | mdsajib1473/fosholghori-harvest-shelf-life-advisor |
    | GROQ_MODEL | no | openai/gpt-oss-120b |
+   | GROQ_TRANSLATE_MODEL | no | openai/gpt-oss-20b |
+   | EMBEDDER | no | space (questions are embedded by the Space; the local embedder is not installed on Render) |
    | PROVIDER_ORDER | no | groq,space |
    | DEMO_MODE | no | false (true only while the demo is being judged) |
    | RATE_LIMIT_ADVICE_PER_HOUR | no | 20 |
    | RETRIEVAL_THRESHOLD | no | 0.855 |
    | PYTHON_VERSION | no | 3.11.9 |
 
-   Optional: GROQ_TRANSLATE_MODEL (default openai/gpt-oss-20b), GROQ_TIMEOUT, SPACE_TIMEOUT, OPEN_METEO_TIMEOUT.
+   Optional, not in render.yaml because the defaults suit Render: GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), SECURE_SSL_REDIRECT (on when DEBUG is off). Render itself sets RENDER_EXTERNAL_HOSTNAME.
 4. What build.sh does on every deploy: `pip install -r requirements.txt`, `npm ci`, the Tailwind build, `collectstatic`, then `migrate` and `createcachetable` over `DATABASE_URL_UNPOOLED`, then `seed_reference` (districts and crops, safe to rerun). It never runs `seed_demo`. It needs `npm` in the Render build image; check the first build log for that step.
 5. Production settings when DEBUG is off: the app refuses to start without DJANGO_SECRET_KEY, redirects HTTP to HTTPS behind Render's proxy (except /healthz/), sets secure session and CSRF cookies, HSTS for one year (no subdomains, no preload, because onrender.com belongs to Render), and serves its own 403, 404 and 500 pages without error details. `manage.py check --deploy` reports only the two expected warnings about HSTS subdomains and preload.
 6. Create the admin account from your own PC. The local `.env` points at the same Neon production branch, so run `python manage.py createsuperuser` locally.
