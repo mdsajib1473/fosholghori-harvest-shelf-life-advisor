@@ -15,5 +15,21 @@
     {% include "components/button.html" with label=submit type="submit" icon_name="log-in" %}
   </form>
   <p class="mt-6"><a href="{% url 'accounts:register' %}">{% t "login_no_account" %}</a></p>
+  {% if demo_mode %}
+    <section aria-labelledby="demo-heading" class="mt-10 space-y-3 border-t border-line pt-6">
+      <h2 id="demo-heading" class="text-lg font-bold">{% t "demo_title" %}</h2>
+      <p class="flex items-start gap-2 text-muted"><span class="shrink-0 rounded border border-muted px-2 text-sm font-semibold text-ink">{% t "sample" %}</span><span>{% t "demo_intro" %}</span></p>
+      <div class="flex flex-wrap gap-3">
+        <form method="post" action="{% url 'accounts:demo_login' 'farmer' %}">
+          {% csrf_token %}{% t "demo_farmer" as farmer_label %}
+          {% include "components/button.html" with label=farmer_label type="submit" icon_name="sprout" %}
+        </form>
+        <form method="post" action="{% url 'accounts:demo_login' 'buyer' %}">
+          {% csrf_token %}{% t "demo_buyer" as buyer_label %}
+          {% include "components/button.html" with label=buyer_label type="submit" variant="secondary" icon_name="inbox" %}
+        </form>
+      </div>
+    </section>
+  {% endif %}
 </div>
 {% endblock %}

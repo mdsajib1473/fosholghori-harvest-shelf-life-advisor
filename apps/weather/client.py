@@ -92,9 +92,21 @@ def series_from_forecast(hourly: dict, now: datetime, elapsed_hours: int) -> lis
     return [float(t) for t in temps]
 
 
-def hourly_series(division: str, latitude: float, longitude: float, elapsed_hours: int, now: datetime) -> HourlySeries:
-    """Forecast series for the lot, or the seasonal fallback if the forecast is unusable."""
-    hourly = fetch_forecast(latitude, longitude)
+FETCH = object()
+
+
+def hourly_series(
+    division: str, latitude: float, longitude: float, elapsed_hours: int, now: datetime, hourly: dict | None | object = FETCH
+) -> HourlySeries:
+    """
+    Forecast series for the lot, or the seasonal fallback if the forecast is unusable.
+
+    Pass `hourly` (the result of fetch_forecast, possibly None) when the caller
+    already fetched the district's forecast, so a page with many lots fetches
+    each district once.
+    """
+    if hourly is FETCH:
+        hourly = fetch_forecast(latitude, longitude)
     temps = series_from_forecast(hourly, now, elapsed_hours) if hourly else None
     if temps is not None:
         return HourlySeries(temps=temps, elapsed_hours=elapsed_hours, source=FORECAST)

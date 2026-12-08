@@ -35,7 +35,7 @@ class AccountFlowTests(TestCase):
 
     def test_register_creates_user_and_logs_in(self):
         response = self.register()
-        self.assertRedirects(response, "/")
+        self.assertRedirects(response, "/lots/", fetch_redirect_response=False)  # farmers land on their lots
         user = User.objects.get(username="rahim")
         self.assertEqual(user.role, User.Role.FARMER)
         self.assertEqual(user.district, self.district)
@@ -64,7 +64,7 @@ class AccountFlowTests(TestCase):
     def test_login_and_logout(self):
         User.objects.create_user("rahim", password="tomato-harvest-42")
         response = self.client.post(reverse("accounts:login"), {"username": "rahim", "password": "tomato-harvest-42"})
-        self.assertRedirects(response, "/")
+        self.assertRedirects(response, "/lots/", fetch_redirect_response=False)
         response = self.client.post(reverse("accounts:logout"))
         self.assertRedirects(response, "/")
         self.assertNotIn("_auth_user_id", self.client.session)

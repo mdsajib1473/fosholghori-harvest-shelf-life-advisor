@@ -14,6 +14,9 @@ from django.conf import settings
 
 from apps.common.sanitize import clean_text
 
+# Bump when the prompts change, so cached answers written with an older prompt are not reused.
+PROMPT_VERSION = "2"
+
 DATA_BEGIN = "BEGIN DATA"
 DATA_END = "END DATA"
 LANGUAGE_NAMES = {"bn": "Bangla (Bengali script)", "en": "English"}

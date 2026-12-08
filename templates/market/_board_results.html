@@ -1,0 +1,37 @@
+{% load ui %}
+{% comment %}Board rows: crop, quantity, district, time left and risk. No names or phone numbers before acceptance.{% endcomment %}
+<div id="board-results" class="fade-swap" aria-live="polite">
+  {% if rows %}
+    <ol class="divide-y divide-line rounded border border-line bg-surface">
+      {% for row in rows %}
+        {% with lot=row.entry.lot %}
+          <li class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="space-y-1">
+              <p class="text-lg font-bold">{{ lot.crop|local_name:lang }}{% if lot.is_sample %} <span class="ml-1 rounded border border-muted px-2 text-sm font-semibold">{% t "sample" %}</span>{% endif %}</p>
+              <p class="num flex flex-wrap gap-x-4 text-muted">
+                <span>{% t "lot_summary" qty=lot.quantity_kg|floatformat:"-1" district=lot.district|local_name:lang %}</span>
+                <span>{% t "lot_harvested_ago" n=row.entry.age_hours %}</span>
+                <span>{% t "board_farmer_in" district=lot.district|local_name:lang %}</span>
+              </p>
+              <div class="flex flex-wrap items-center gap-2">
+                {% risk_badge row.entry.result.estimate.band %}
+                {% include "components/countdown_badge.html" with low=row.shown.low_h high=row.shown.high_h %}
+              </div>
+            </div>
+            <div class="sm:text-right">
+              {% if row.requested %}
+                <span class="inline-flex min-h-tap items-center gap-2 font-semibold text-safe-deep">{% icon "circle-check" %}{% t "board_requested" %}</span>
+              {% else %}
+                {% url 'request_create' lot.pk as request_url %}{% t "board_request" as request_label %}
+                {% include "components/button.html" with label=request_label href=request_url icon_name="inbox" %}
+              {% endif %}
+            </div>
+          </li>
+        {% endwith %}
+      {% endfor %}
+    </ol>
+  {% else %}
+    {% t "board_empty_title" as e_title %}{% t "board_empty_text" as e_text %}
+    {% include "components/empty_state.html" with title=e_title text=e_text %}
+  {% endif %}
+</div>

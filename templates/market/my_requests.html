@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "my_requests_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "my_requests_title" as title %}{% t "nav_board" as board_label %}{% url 'market_board' as board_url %}
+{% include "components/page_header.html" with title=title action_label=board_label action_href=board_url action_icon="sprout" %}
+
+{% if rows %}
+  <ol class="divide-y divide-line rounded border border-line bg-surface">
+    {% for row in rows %}
+      {% with r=row.request %}
+        <li class="space-y-2 px-4 py-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-lg font-bold">{{ r.lot.crop|local_name:lang }}</p>
+            {% include "market/_request_status.html" with status=r.status %}
+          </div>
+          <p class="num flex flex-wrap gap-x-4 text-muted"><span>{% t "request_summary" qty=r.quantity_kg|floatformat:"-1" price=r.offered_price|floatformat:"-2" %}</span><span>{{ r.lot.district|local_name:lang }}</span></p>
+          {% if row.contact %}
+            {% include "market/_phone.html" with label_key="contact_farmer" phone=r.lot.farmer.phone %}
+          {% elif r.status == "pending" %}
+            <p class="text-sm text-muted">{% t "contact_hidden" %}</p>
+          {% endif %}
+        </li>
+      {% endwith %}
+    {% endfor %}
+  </ol>
+{% else %}
+  {% t "my_requests_empty_title" as e_title %}{% t "my_requests_empty_text" as e_text %}
+  {% include "components/empty_state.html" with title=e_title text=e_text action_label=board_label action_href=board_url %}
+{% endif %}
+{% endblock %}

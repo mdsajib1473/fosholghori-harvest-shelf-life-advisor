@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "board_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "board_title" as title %}{% t "board_subtitle" as subtitle %}
+{% include "components/page_header.html" with title=title subtitle=subtitle %}
+
+<form method="get" action="{% url 'market_board' %}" class="mb-6 grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+      hx-get="{% url 'market_board' %}" hx-target="#board-results" hx-swap="outerHTML" hx-push-url="true">
+  {% include "components/field.html" with field=form.district %}
+  {% include "components/field.html" with field=form.crop %}
+  {% t "board_filter" as filter_label %}
+  {% include "components/button.html" with label=filter_label type="submit" variant="secondary" icon_name="info" %}
+</form>
+
+{% include "market/_board_results.html" %}
+{% endblock %}

@@ -8,11 +8,64 @@
 
 <div class="mb-8 flex flex-wrap items-center gap-3">
   <span class="inline-flex min-h-8 items-center rounded border border-muted bg-surface px-2 text-sm font-semibold">{% t "lot_status" %}: {% t "status_"|add:lot.status %}</span>
+  {% if lot.is_sample %}<span class="inline-flex min-h-8 items-center rounded border border-muted px-2 text-sm font-semibold">{% t "sample" %}</span>{% endif %}
   {% if lot.status != "closed" %}
     {% url 'lot_edit' lot.pk as edit_url %}{% t "lot_edit" as edit_label %}
     {% include "components/button.html" with label=edit_label href=edit_url variant="secondary" %}
   {% endif %}
 </div>
+
+{% if lot.status == "draft" %}
+  <form method="post" action="{% url 'lot_publish' lot.pk %}" class="mb-8 max-w-2xl space-y-2 rounded border border-line bg-surface p-4">
+    {% csrf_token %}
+    <p class="text-muted">{% t "lot_publish_help" %}</p>
+    {% t "lot_publish" as publish_label %}
+    {% include "components/button.html" with label=publish_label type="submit" icon_name="sprout" %}
+  </form>
+{% elif lot.status == "listed" %}
+  <div class="mb-8 max-w-2xl">{% t "lot_listed_note" as listed %}{% include "components/alert.html" with kind="success" text=listed %}</div>
+{% elif lot.status == "reserved" %}
+  <div class="mb-8 max-w-2xl">{% t "lot_reserved_note" as reserved %}{% include "components/alert.html" with kind="info" text=reserved %}</div>
+{% endif %}
+
+{% if lot.status != "draft" or buy_requests %}
+  <section aria-labelledby="requests-heading" class="mb-10 max-w-3xl space-y-3">
+    <h2 id="requests-heading" class="text-lg font-bold">{% t "requests_title" %}</h2>
+    {% if buy_requests %}
+      <ol class="divide-y divide-line rounded border border-line bg-surface">
+        {% for row in buy_requests %}
+          {% with r=row.request %}
+            <li class="space-y-2 px-4 py-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-semibold">{% t "request_from" name=r.buyer.username %}</p>
+                {% include "market/_request_status.html" with status=r.status %}
+              </div>
+              <p class="num text-muted">{% t "request_summary" qty=r.quantity_kg|floatformat:"-1" price=r.offered_price|floatformat:"-2" %}</p>
+              {% if r.message %}<p class="text-sm">{{ r.message }}</p>{% endif %}
+              {% if row.contact %}
+                {% include "market/_phone.html" with label_key="contact_buyer" phone=r.buyer.phone %}
+              {% elif r.status == "pending" and lot.status == "listed" %}
+                <div class="flex flex-wrap gap-3">
+                  <form method="post" action="{% url 'request_accept' r.pk %}">
+                    {% csrf_token %}{% t "request_accept" as accept_label %}
+                    {% include "components/button.html" with label=accept_label type="submit" icon_name="circle-check" %}
+                  </form>
+                  <form method="post" action="{% url 'request_decline' r.pk %}">
+                    {% csrf_token %}{% t "request_decline" as decline_label %}
+                    {% include "components/button.html" with label=decline_label type="submit" variant="secondary" icon_name="x" %}
+                  </form>
+                </div>
+                <p class="text-sm text-muted">{% t "contact_hidden" %}</p>
+              {% endif %}
+            </li>
+          {% endwith %}
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="text-muted">{% t "requests_empty" %}</p>
+    {% endif %}
+  </section>
+{% endif %}
 
 <div class="space-y-10">
   <section aria-labelledby="shelf-heading" class="max-w-2xl space-y-4">

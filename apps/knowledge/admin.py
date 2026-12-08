@@ -3,6 +3,8 @@
 from django.contrib import admin
 from django.db.models import Count
 
+from apps.common.admin_badges import status_badge
+
 from .models import AdviceLog, SourceDocument
 
 
@@ -28,9 +30,14 @@ class SourceDocumentAdmin(admin.ModelAdmin):
 class AdviceLogAdmin(admin.ModelAdmin):
     """Every advice decision. Read only."""
 
-    list_display = ("created_at", "status", "language", "provider", "retrieval_mode", "translated", "user")
+    list_display = ("created_at", "status_badge", "language", "provider", "retrieval_mode", "translated", "user")
     list_filter = ("status", "language", "provider", "retrieval_mode", "translated")
     search_fields = ("question",)
+
+    @admin.display(description="Status", ordering="status")
+    def status_badge(self, obj: AdviceLog):
+        """Status as a colored badge."""
+        return status_badge(obj.status, obj.get_status_display())
 
     def has_add_permission(self, request) -> bool:
         """Logs are written by the app only."""

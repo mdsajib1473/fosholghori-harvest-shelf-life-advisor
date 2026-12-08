@@ -58,7 +58,7 @@ of the question, which can differ from the interface language.
         {% endif %}
 
         <div class="space-y-1 text-sm text-muted">
-          {% if advice.provider %}<p>{% t "provider_"|add:advice.provider model=groq_model as provider_name %}{% t "advice_provider" provider=provider_name %}</p>{% endif %}
+          {% if advice.provider %}<p>{% t "advice_provider" %} {% t "provider_"|add:advice.provider %}{% if advice.provider == "groq" %} <span lang="en">({{ groq_model }})</span>{% endif %}</p>{% endif %}
           {% if advice.translated %}<p>{% t "advice_translated" %}</p>{% endif %}
           {% if advice.cached %}<p>{% t "advice_cached" %}</p>{% endif %}
         </div>

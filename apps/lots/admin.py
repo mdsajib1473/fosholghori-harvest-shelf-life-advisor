@@ -2,6 +2,8 @@
 
 from django.contrib import admin
 
+from apps.common.admin_badges import status_badge
+
 from .models import Crop, District, Lot, SaleOption
 
 
@@ -42,8 +44,13 @@ class SaleOptionInline(admin.TabularInline):
 class LotAdmin(admin.ModelAdmin):
     """Lots with status, crop and district filters."""
 
-    list_display = ("crop", "quantity_kg", "farmer", "district", "harvested_at", "status", "is_sample")
+    list_display = ("crop", "quantity_kg", "farmer", "district", "harvested_at", "status_badge", "is_sample")
     list_filter = ("status", "crop", "district__division", "is_sample")
     search_fields = ("farmer__username", "district__name_en", "district__name_bn")
     autocomplete_fields = ("farmer", "district")
     inlines = [SaleOptionInline]
+
+    @admin.display(description="Status", ordering="status")
+    def status_badge(self, obj: Lot):
+        """Status as a colored badge."""
+        return status_badge(obj.status, obj.get_status_display())

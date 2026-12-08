@@ -1,0 +1,6 @@
+{% load ui %}
+{% comment %}A phone number shared after acceptance: label, then a tap-to-call link. Params: label_key, phone.{% endcomment %}
+<p class="flex flex-wrap items-center gap-2 font-semibold">
+  {% icon "circle-check" "h-4 w-4 text-safe-deep" %}<span>{% t label_key %}:</span>
+  <a href="tel:{{ phone }}" class="num inline-flex min-h-tap items-center">{{ phone|digits:lang }}</a>
+</p>

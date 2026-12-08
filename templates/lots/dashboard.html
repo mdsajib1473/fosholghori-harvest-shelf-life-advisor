@@ -10,7 +10,7 @@
     {% for entry in entries %}
       <li class="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="space-y-1">
-          <a href="{% url 'lot_detail' entry.lot.pk %}" class="text-lg font-bold">{{ entry.lot.crop|local_name:lang }}</a>
+          <a href="{% url 'lot_detail' entry.lot.pk %}" class="text-lg font-bold">{{ entry.lot.crop|local_name:lang }}</a>{% if entry.lot.is_sample %} <span class="ml-1 rounded border border-muted px-2 text-sm font-semibold">{% t "sample" %}</span>{% endif %}
           <p class="num flex flex-wrap gap-x-4 text-muted">
             <span>{% t "lot_summary" qty=entry.lot.quantity_kg|floatformat:"-1" district=entry.lot.district|local_name:lang %}</span>
             <span>{% t "lot_harvested_ago" n=entry.age %}</span>

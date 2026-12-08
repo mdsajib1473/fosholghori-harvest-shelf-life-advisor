@@ -19,7 +19,7 @@ from .models import Crop, District, Lot, SaleOption
 def constant_weather(temp: float):
     """Patch the weather used by the services with a constant hourly temperature."""
 
-    def series(division, latitude, longitude, elapsed_hours, now):
+    def series(division, latitude, longitude, elapsed_hours, now, **kwargs):
         """Constant forecast covering the lot plus ten days."""
         return HourlySeries(temps=[temp] * (elapsed_hours + 240), elapsed_hours=elapsed_hours, source=FORECAST)
 

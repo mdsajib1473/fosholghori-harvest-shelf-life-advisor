@@ -1,21 +1,18 @@
 """Lot views: the public quick check, and the farmer's lots with their rescue plan."""
 
-from collections.abc import Callable
-from functools import wraps
-
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
-from apps.accounts.models import User
+from apps.accounts.decorators import farmer_required
 from apps.common.i18n import get_lang, to_lang_digits, translate
 from apps.engine.rescue import NOW
+
+from apps.market.services import can_see_contact
 
 from .forms import AdviceForm, LotForm, QuickCheckForm, option_forms
 from .models import Lot, SaleOption
@@ -73,20 +70,6 @@ def quick(request: HttpRequest) -> HttpResponse:
     context["form"] = form
     template = "lots/_quick_panel.html" if request.headers.get("HX-Request") else "lots/quick.html"
     return render(request, template, context)
-
-
-def farmer_required(view: Callable) -> Callable:
-    """Log in first; then only farmers may continue (others get 403)."""
-
-    @login_required
-    @wraps(view)
-    def wrapped(request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        """Refuse users who are not farmers."""
-        if request.user.role != User.Role.FARMER:
-            raise PermissionDenied(translate("msg_farmers_only", get_lang(request)))
-        return view(request, *args, **kwargs)
-
-    return wrapped
 
 
 def owned_lot(request: HttpRequest, pk: int) -> Lot:
@@ -149,6 +132,25 @@ def lot_edit(request: HttpRequest, pk: int) -> HttpResponse:
         messages.success(request, translate("msg_lot_saved", lang))
         return redirect("lot_detail", pk=lot.pk)
     return render(request, "lots/lot_form.html", {"form": form, "lot": lot, "title_key": "lot_edit_title"})
+
+
+@farmer_required
+@require_POST
+def lot_publish(request: HttpRequest, pk: int) -> HttpResponse:
+    """Draft to listed, so buyers see it on the board. An expired lot cannot be listed."""
+    from apps.market.services import is_expired
+
+    lot = owned_lot(request, pk)
+    lang = get_lang(request)
+    if lot.status != Lot.Status.DRAFT:
+        messages.error(request, translate("msg_publish_draft_only", lang))
+    elif is_expired(lot, timezone.now()):
+        messages.error(request, translate("msg_lot_expired", lang))
+    else:
+        lot.status = Lot.Status.LISTED
+        lot.save(update_fields=["status", "updated_at"])
+        messages.success(request, translate("msg_lot_published", lang))
+    return redirect("lot_detail", pk=lot.pk)
 
 
 @farmer_required
@@ -270,6 +272,10 @@ def detail_context(request: HttpRequest, lot: Lot, forms: list | None = None, va
         "advice_form": AdviceForm(lang=lang),
         "groq_model": settings.GROQ_MODEL,
         "rate_limit": settings.RATE_LIMIT_ADVICE_PER_HOUR,
+        "buy_requests": [
+            {"request": r, "contact": can_see_contact(request.user, r)}
+            for r in lot.buy_requests.select_related("buyer").order_by("status", "-created_at")
+        ],
     }
     if lot.status != Lot.Status.CLOSED and NOW in values:
         plan = rescue_plan(lot, inputs_from(values), now)

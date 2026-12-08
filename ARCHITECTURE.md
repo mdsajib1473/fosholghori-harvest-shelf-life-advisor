@@ -47,7 +47,8 @@ fosholghori/
   build.sh
   config/                       settings.py, settings_test.py, urls.py, wsgi.py
   apps/
-    accounts/                   user, role, profile
+    accounts/                   user, role, profile, decorators.py (role checks), demo.py,
+                                management/commands/seed_demo.py (run by hand, never from build.sh)
     lots/                       District, Crop, Lot, SaleOption, views, forms, services.py, urls.py
                                 test_lots.py
     engine/                     shelf_life.py, rescue.py (no Django imports)
@@ -56,10 +57,12 @@ fosholghori/
     knowledge/                  models, retrieval.py, prompts.py, answer.py, translation.py, test_answer.py,
                                 providers/ (base.py, groq.py, space.py),
                                 management/commands/ingest_sources.py, eval_retrieval.py
-    market/                     BuyRequest, board views
-    common/                     cache_service.py, i18n.py, templatetags, throttle.py, sanitize.py
+    market/                     BuyRequest, board views, services.py, forms.py, urls.py, tests.py, test_story.py
+    common/                     cache_service.py, i18n.py, templatetags, throttle.py, sanitize.py, admin_badges.py
   templates/                    lots/ (quick check, _shelf_life.html, dashboard.html, lot_form.html,
-                                lot_detail.html, _plan_panel.html, _advice_panel.html), components/ (including stat, step, lang_toggle)
+                                lot_detail.html, _plan_panel.html, _advice_panel.html),
+                                market/ (board.html, _board_results.html, request_form.html, my_requests.html,
+                                _request_status.html, _phone.html), components/ (including stat, step, lang_toggle)
   static/
   space/                        app.py, requirements.txt (the Hugging Face Space)
   data/

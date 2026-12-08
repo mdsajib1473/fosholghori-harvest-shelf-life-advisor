@@ -19,7 +19,7 @@ from apps.common.sanitize import clean_text
 
 from .ingest import bangla_ratio, is_chemical, snippet
 from .models import AdviceLog, SourceDocument
-from .prompts import PromptPassage, answer_messages
+from .prompts import PROMPT_VERSION, PromptPassage, answer_messages
 from .providers.base import AllProvidersFailed, Provider, ProviderError, run_chain
 from .retrieval import LEXICAL, Embedder, Passage, RetrievalResult, lexical_search, normalize_question, retrieve
 from .translation import translate_to_english
@@ -175,7 +175,7 @@ def advise(
         log(user, lot, question, result, [], [])
         return result
 
-    cache_parts = [crop or "", question, language]
+    cache_parts = [PROMPT_VERSION, crop or "", question, language]
     cached = cache_service.get_cached("advice", cache_parts)
     if cached is not None:
         result = AdviceResult(**{**cached, "cached": True, "sources": [Source(**s) for s in cached["sources"]]})

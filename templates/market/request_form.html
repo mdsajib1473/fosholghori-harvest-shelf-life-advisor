@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "request_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+<div class="max-w-md">
+  {% t "request_title" as title %}{% t "request_intro" as intro %}
+  {% include "components/page_header.html" with title=title subtitle=intro %}
+  <div class="mb-6 rounded border border-line bg-surface px-4 py-3">
+    <p class="font-bold">{{ lot.crop|local_name:lang }}{% if lot.is_sample %} <span class="ml-1 rounded border border-muted px-2 text-sm font-semibold">{% t "sample" %}</span>{% endif %}</p>
+    <p class="num text-muted">{% t "lot_summary" qty=lot.quantity_kg|floatformat:"-1" district=lot.district|local_name:lang %}</p>
+  </div>
+  <form method="post" class="space-y-4" novalidate>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}{% include "components/alert.html" with kind="error" text=error %}{% endfor %}
+    {% include "components/field.html" with field=form.quantity_kg %}
+    {% include "components/field.html" with field=form.offered_price %}
+    {% include "components/field.html" with field=form.message %}
+    {% t "request_submit" as submit %}
+    {% include "components/button.html" with label=submit type="submit" icon_name="inbox" %}
+  </form>
+  <p class="mt-6"><a href="{% url 'market_board' %}" class="inline-flex min-h-tap items-center">{% t "btn_cancel" %}</a></p>
+</div>
+{% endblock %}

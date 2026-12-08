@@ -298,7 +298,7 @@ class AdvicePanelViewTests(TestCase):
         self.assertContains(response, "Keep them in shade.")
         self.assertContains(response, "Tomato guide")
         self.assertContains(response, "https://example.org/t.pdf")
-        self.assertContains(response, "Groq (")
+        self.assertContains(response, 'Groq <span lang="en">(')
         self.assertContains(response, STRINGS["disclaimer"]["bn"])
         self.assertContains(response, STRINGS["advice_waking"]["bn"])
         self.assertEqual(advise_mock.call_args.args[1], "tomato")

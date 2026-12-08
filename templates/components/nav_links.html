@@ -7,8 +7,12 @@
   {% if user.role == "farmer" %}
     {% url 'lot_dashboard' as lots_url %}
     <li><a href="{{ lots_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == lots_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_lots" %}</a></li>
+  {% elif user.role == "buyer" %}
+    {% url 'market_board' as board_url %}{% url 'my_requests' as requests_url %}
+    <li><a href="{{ board_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == board_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_board" %}</a></li>
+    <li><a href="{{ requests_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == requests_url %} aria-current="page"{% endif %}>{% icon "inbox" %}{% t "nav_my_requests" %}</a></li>
   {% endif %}
-  <li class="flex min-h-tap items-center px-3 text-sm text-muted">{% t "signed_in_as" name=user.username %}</li>
+  <li class="flex min-h-tap items-center px-3 text-sm text-muted sm:hidden 2xl:flex">{% t "signed_in_as" name=user.username %}</li>
   <li>
     <form method="post" action="{% url 'accounts:logout' %}">
       {% csrf_token %}
