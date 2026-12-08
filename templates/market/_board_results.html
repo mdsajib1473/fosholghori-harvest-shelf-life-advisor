@@ -1,6 +1,7 @@
 {% load ui %}
 {% comment %}Board rows: crop, quantity, district, time left and risk. No names or phone numbers before acceptance.{% endcomment %}
-<div id="board-results" class="fade-swap" aria-live="polite">
+<div id="board-results" class="fade-swap space-y-3">
+  <p role="status" class="text-muted">{% t "board_count" n=rows|length %}</p>
   {% if rows %}
     <ol class="divide-y divide-line rounded border border-line bg-surface">
       {% for row in rows %}

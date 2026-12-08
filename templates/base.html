@@ -41,5 +41,30 @@
       </div>
     </div>
   </footer>
+  <script>
+    /* After an HTMX swap, move focus to the first invalid field or to the new result, so keyboard and screen reader users land on it. */
+    document.addEventListener("htmx:afterSettle", function (event) {
+      var id = event.detail.target && event.detail.target.id;
+      var root = id && document.getElementById(id);
+      if (!root) return;
+      var target = root.querySelector('[aria-invalid="true"], fieldset[aria-describedby] input, [data-swap-focus]');
+      if (target) target.focus();
+    });
+    /* After a full page form post with errors, start on the first invalid field. */
+    document.addEventListener("DOMContentLoaded", function () {
+      var invalid = document.querySelector('main [aria-invalid="true"]');
+      if (invalid) invalid.focus();
+    });
+    /* A failed HTMX request shows the form's error note instead of failing silently. */
+    function fgErrorNote(event) {
+      var elt = event.detail.elt;
+      var form = elt && elt.closest ? elt.closest("form") : null;
+      return form ? form.querySelector("[data-htmx-error]") : null;
+    }
+    document.addEventListener("htmx:beforeRequest", function (event) { var note = fgErrorNote(event); if (note) note.hidden = true; });
+    ["htmx:responseError", "htmx:sendError", "htmx:timeout"].forEach(function (name) {
+      document.addEventListener(name, function (event) { var note = fgErrorNote(event); if (note) note.hidden = false; });
+    });
+  </script>
 </body>
 </html>

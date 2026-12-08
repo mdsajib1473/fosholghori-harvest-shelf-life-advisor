@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+Server error page. Django renders it without a request or context processors,
+so it stands alone and shows both languages. It never includes error details.
+{% endcomment %}
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>সার্ভারে সমস্যা | Server error</title>
+  <link rel="stylesheet" href="{% static 'build/app.css' %}">
+</head>
+<body class="min-h-screen">
+  <main class="mx-auto max-w-2xl space-y-6 px-4 py-10">
+    <h1 class="text-xl font-bold">সার্ভারে সমস্যা হয়েছে</h1>
+    <p>দুঃখিত, এই মুহূর্তে পাতাটি দেখানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।</p>
+    <section lang="en" class="space-y-2 border-t border-line pt-6">
+      <h2 class="text-lg font-bold">Something went wrong on the server</h2>
+      <p>Sorry, this page cannot be shown right now. Please try again in a moment.</p>
+    </section>
+    <p><a href="/" class="btn-primary">হোম / Home</a></p>
+  </main>
+</body>
+</html>

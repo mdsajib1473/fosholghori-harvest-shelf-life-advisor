@@ -3,7 +3,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
-from apps.common.i18n import translate
+from apps.common.i18n import from_lang_digits, translate
 from apps.common.sanitize import clean_text
 from apps.lots.models import District
 
@@ -65,8 +65,8 @@ class RegisterForm(UserCreationForm):
         return clean_text(self.cleaned_data.get("username"), max_length=150)
 
     def clean_phone(self) -> str:
-        """Accept only an 11 digit Bangladeshi mobile number."""
-        phone = clean_text(self.cleaned_data.get("phone"), max_length=20).replace(" ", "").replace("-", "")
+        """Accept only an 11 digit Bangladeshi mobile number, typed in Bangla or ASCII digits; store ASCII."""
+        phone = from_lang_digits(clean_text(self.cleaned_data.get("phone"), max_length=20)).replace(" ", "").replace("-", "")
         try:
             bd_phone_validator(phone)
         except forms.ValidationError:

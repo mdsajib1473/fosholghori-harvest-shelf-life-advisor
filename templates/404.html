@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load ui %}
+{% comment %}Page not found. Also shown for another user's lot or request, so it never confirms that the record exists.{% endcomment %}
+{% block title %}{% t "err404_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "err404_title" as title %}
+{% include "components/page_header.html" with title=title %}
+{% t "err404_text" as text %}{% t "nav_home" as home_label %}{% url 'home' as home_url %}
+{% include "components/empty_state.html" with title=title text=text action_label=home_label action_href=home_url %}
+{% endblock %}

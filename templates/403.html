@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load ui %}
+{% comment %}Access refused, for example a buyer opening a farmer page. The role decorators put a translated reason in the exception.{% endcomment %}
+{% block title %}{% t "err403_title" %} | {% t "site_name" %}{% endblock %}
+{% block content %}
+{% t "err403_title" as title %}
+{% include "components/page_header.html" with title=title %}
+{% if exception %}{% include "components/alert.html" with kind="error" text=exception %}{% else %}{% t "err403_text" as text %}{% include "components/alert.html" with kind="error" text=text %}{% endif %}
+{% endblock %}

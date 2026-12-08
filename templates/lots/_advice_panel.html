@@ -17,9 +17,10 @@ of the question, which can differ from the interface language.
       {% include "components/button.html" with label=submit type="submit" icon_name="info" %}
     </div>
     <p id="advice-working" class="htmx-indicator text-muted" role="status">{% t "advice_waking" %}</p>
+    <p data-htmx-error hidden role="alert" class="font-semibold text-unsafe-deep">{% t "err_network" %}</p>
   </form>
 
-  <div aria-live="polite" class="space-y-4">
+  <div aria-live="polite" class="space-y-4"{% if advice %} data-swap-focus tabindex="-1"{% endif %}>
     {% if advice %}
       {% if advice.status == "rate_limited" %}
         {% t "advice_rate_limited" limit=rate_limit as limited %}{% include "components/alert.html" with kind="error" text=limited %}
@@ -48,7 +49,7 @@ of the question, which can differ from the interface language.
             <ol class="space-y-3">
               {% for source in advice.sources %}
                 <li class="space-y-1 border-l-4 border-line pl-4">
-                  <p class="text-sm font-semibold"><span class="num">[{{ source.pid }}]</span> {{ source.title }}, {% t "advice_page" page=source.page %}</p>
+                  <p class="text-sm font-semibold"><span class="num">[{{ source.pid|digits:lang }}]</span> {{ source.title }}, {% t "advice_page" page=source.page %}</p>
                   <blockquote class="text-sm text-muted" lang="en">{{ source.snippet }}</blockquote>
                   {% if source.url %}<p class="text-sm"><a href="{{ source.url }}" rel="noopener" class="inline-flex min-h-tap items-center">{% t "advice_open_source" %}</a></p>{% endif %}
                 </li>

@@ -6,11 +6,13 @@
 {% include "components/page_header.html" with title=title subtitle=subtitle %}
 
 <form method="get" action="{% url 'market_board' %}" class="mb-6 grid gap-4 rounded border border-line bg-surface p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
-      hx-get="{% url 'market_board' %}" hx-target="#board-results" hx-swap="outerHTML" hx-push-url="true">
+      hx-get="{% url 'market_board' %}" hx-target="#board-results" hx-swap="outerHTML" hx-push-url="true" hx-indicator="#board-working">
   {% include "components/field.html" with field=form.district %}
   {% include "components/field.html" with field=form.crop %}
   {% t "board_filter" as filter_label %}
   {% include "components/button.html" with label=filter_label type="submit" variant="secondary" icon_name="info" %}
+  <p id="board-working" class="htmx-indicator text-muted sm:col-span-3" role="status">{% t "working_board" %}</p>
+  <p data-htmx-error hidden role="alert" class="font-semibold text-unsafe-deep sm:col-span-3">{% t "err_network" %}</p>
 </form>
 
 {% include "market/_board_results.html" %}

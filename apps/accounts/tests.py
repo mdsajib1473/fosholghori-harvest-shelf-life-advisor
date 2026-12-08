@@ -53,6 +53,10 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, 'aria-invalid="true"')
         self.assertFalse(User.objects.filter(username="rahim").exists())
 
+    def test_bangla_digit_phone_stored_in_ascii(self):
+        self.register(phone="০১৭১২৩৪৫৬৭৮")
+        self.assertEqual(User.objects.get(username="rahim").phone, "01712345678")
+
     def test_phone_required(self):
         response = self.register(phone="")
         self.assertContains(response, STRINGS["err_required"]["bn"])

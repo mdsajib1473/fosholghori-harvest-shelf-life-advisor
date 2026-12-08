@@ -7,7 +7,7 @@ show next to their fields; without JavaScript the form does a normal GET.
   <form method="get" action="{% url 'quick' %}" class="quick-form min-w-0 space-y-5" novalidate
         hx-get="{% url 'quick' %}" hx-target="#quick-panel" hx-swap="outerHTML"
         hx-disabled-elt="find button[type=submit]" hx-indicator="#quick-working">
-    <fieldset class="min-w-0 space-y-2">
+    <fieldset class="min-w-0 space-y-2"{% if form.crop.errors %} aria-describedby="crop_error"{% endif %}>
       <legend class="font-semibold">{{ form.crop.label }} <span aria-hidden="true" class="text-unsafe-deep">*</span></legend>
       <div class="flex flex-wrap gap-2">
         {% for radio in form.crop %}
@@ -16,7 +16,7 @@ show next to their fields; without JavaScript the form does a normal GET.
           </label>
         {% endfor %}
       </div>
-      {% if form.crop.errors %}<p class="text-sm font-semibold text-unsafe-deep">{{ form.crop.errors|join:" " }}</p>{% endif %}
+      {% if form.crop.errors %}<p id="crop_error" class="text-sm font-semibold text-unsafe-deep">{{ form.crop.errors|join:" " }}</p>{% endif %}
     </fieldset>
 
     <div class="maturity-field">{% include "components/field.html" with field=form.maturity %}</div>
@@ -29,9 +29,10 @@ show next to their fields; without JavaScript the form does a normal GET.
       {% include "components/button.html" with label=submit type="submit" icon_name="timer" %}
       <span id="quick-working" class="htmx-indicator text-muted" role="status">{% t "working" %}</span>
     </div>
+    <p data-htmx-error hidden role="alert" class="font-semibold text-unsafe-deep">{% t "err_network" %}</p>
   </form>
 
-  <section aria-live="polite"{% if result %} aria-labelledby="quick-result-heading"{% endif %} class="min-w-0 space-y-4">
+  <section aria-live="polite"{% if result %} aria-labelledby="quick-result-heading" data-swap-focus tabindex="-1"{% endif %} class="min-w-0 space-y-4">
     {% if result %}
       <h2 id="quick-result-heading" class="text-lg font-bold">{% t "quick_result_title" crop=crop|local_name:lang district=district|local_name:lang %}</h2>
       {% include "lots/_shelf_life.html" %}

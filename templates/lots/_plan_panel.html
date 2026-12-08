@@ -34,9 +34,10 @@ HTMX swaps this whole panel; without JavaScript the form posts and the page relo
       {% include "components/button.html" with label=submit type="submit" icon_name="timer" %}
       <span id="plan-working" class="htmx-indicator text-muted" role="status">{% t "working" %}</span>
     </div>
+    <p data-htmx-error hidden role="alert" class="font-semibold text-unsafe-deep">{% t "err_network" %}</p>
   </form>
 
-  <div aria-live="polite" class="space-y-4">
+  <div aria-live="polite" class="space-y-4"{% if plan %} data-swap-focus tabindex="-1"{% endif %}>
     {% if plan %}
       {% include "components/alert.html" with kind=plan.all_unsafe|yesno:"error,success" text=plan.reason %}
       <div class="overflow-hidden rounded border border-line bg-surface">
