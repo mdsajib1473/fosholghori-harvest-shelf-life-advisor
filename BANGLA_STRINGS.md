@@ -2,7 +2,7 @@
 
 Every Bangla text the interface shows, with the English for context. Generated on 9 Dec 2026 from apps/common/i18n.py, the seed data and the answer prompt glossary. Text in braces, such as {low}, is filled in by the app; keep it unchanged. Send corrections by key.
 
-## Interface strings (393 keys, apps/common/i18n.py)
+## Interface strings (394 keys, apps/common/i18n.py)
 
 | Key | Bangla | English |
 |---|---|---|
@@ -318,6 +318,7 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | login_intro | আপনার ব্যবহারকারী নাম আর পাসওয়ার্ড দিন। | Enter your username and password. |
 | login_submit | লগইন করুন | Log in |
 | login_error | ব্যবহারকারী নাম বা পাসওয়ার্ড মেলেনি। | The username or password did not match. |
+| login_limited | এই নামে অনেকবার ভুল লগইনের চেষ্টা হয়েছে। {minutes} মিনিট পরে আবার চেষ্টা করুন। | Too many failed login attempts for this username. Try again in {minutes} minutes. |
 | login_no_account | অ্যাকাউন্ট নেই? নিবন্ধন করুন | No account? Register |
 | register_title | নিবন্ধন | Register |
 | register_intro | আপনি কৃষক না ক্রেতা, তা বেছে নিন। অনুরোধ গ্রহণের পরেই কেবল অন্য পক্ষ আপনার ফোন নম্বর দেখবে। | Choose farmer or buyer. The other side sees your phone number only after a request is accepted. |

@@ -1,8 +1,12 @@
 """Registration and login forms with labels in the interface language."""
 
 from django import forms
+from django.conf import settings
+from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.core.exceptions import ValidationError
 
+from apps.common import throttle
 from apps.common.i18n import from_lang_digits, translate
 from apps.common.sanitize import clean_text
 from apps.lots.models import District
@@ -74,12 +78,44 @@ class RegisterForm(UserCreationForm):
         return phone
 
 
-class LoginForm(AuthenticationForm):
+class LoginLimitMixin:
+    """
+    Refuse a username after LOGIN_FAILURE_LIMIT failed logins within
+    LOGIN_FAILURE_WINDOW_MINUTES, before the password is checked, so even the
+    right password waits out the window. Counted per username, not per IP:
+    behind Render's proxy the client address cannot be trusted.
+    """
+
+    limit_lang = "bn"
+
+    def clean(self):
+        """Check the failure count, then authenticate; a failed attempt adds to the count."""
+        username = self.cleaned_data.get("username") or ""
+        if username and throttle.failures("login", username) >= settings.LOGIN_FAILURE_LIMIT:
+            raise ValidationError(
+                translate("login_limited", self.limit_lang, minutes=settings.LOGIN_FAILURE_WINDOW_MINUTES), code="login_limited"
+            )
+        try:
+            return super().clean()
+        except ValidationError:
+            if username:
+                throttle.add_failure("login", username, settings.LOGIN_FAILURE_WINDOW_MINUTES * 60)
+            raise
+
+
+class AdminLoginForm(LoginLimitMixin, AdminAuthenticationForm):
+    """Django admin login with the same failure limit; the admin is in English."""
+
+    limit_lang = "en"
+
+
+class LoginForm(LoginLimitMixin, AuthenticationForm):
     """Username and password login with labels in the interface language."""
 
     def __init__(self, request=None, *args, lang: str = "bn", **kwargs):
         """Apply labels and the login error message in the given language."""
         super().__init__(request, *args, **kwargs)
+        self.limit_lang = lang
         self.fields["username"].label = translate("field_username", lang)
         self.fields["password"].label = translate("field_password", lang)
         for field in self.fields.values():

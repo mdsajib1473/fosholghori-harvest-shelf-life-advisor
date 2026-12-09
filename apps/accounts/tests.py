@@ -79,3 +79,96 @@ class AccountFlowTests(TestCase):
 
     def test_logout_requires_post(self):
         self.assertEqual(self.client.get(reverse("accounts:logout")).status_code, 405)
+
+
+class LoginLimitTests(TestCase):
+    """Failed logins are counted per username; past the limit even the right password is refused for a while."""
+
+    def setUp(self):
+        from django.core.cache import caches
+
+        caches["throttle"].clear()
+        User.objects.create_user("rahim", password="tomato-harvest-42")
+        User.objects.create_user("karim", password="brinjal-harvest-42")
+
+    def fail(self, url, username, times):
+        for _ in range(times):
+            self.client.post(url, {"username": username, "password": "wrong-password"})
+
+    def test_right_password_refused_after_too_many_failures(self):
+        from django.conf import settings
+
+        url = reverse("accounts:login")
+        self.fail(url, "rahim", settings.LOGIN_FAILURE_LIMIT)
+        response = self.client.post(url, {"username": "Rahim", "password": "tomato-harvest-42"})
+        self.assertContains(response, "অনেকবার ভুল লগইন")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_one_failure_less_still_logs_in(self):
+        from django.conf import settings
+
+        url = reverse("accounts:login")
+        self.fail(url, "rahim", settings.LOGIN_FAILURE_LIMIT - 1)
+        response = self.client.post(url, {"username": "rahim", "password": "tomato-harvest-42"})
+        self.assertRedirects(response, "/lots/", fetch_redirect_response=False)
+
+    def test_other_usernames_are_not_locked(self):
+        from django.conf import settings
+
+        url = reverse("accounts:login")
+        self.fail(url, "rahim", settings.LOGIN_FAILURE_LIMIT)
+        response = self.client.post(url, {"username": "karim", "password": "brinjal-harvest-42"})
+        self.assertRedirects(response, "/lots/", fetch_redirect_response=False)
+
+    def test_admin_login_is_limited_too(self):
+        from django.conf import settings
+
+        User.objects.create_superuser("owner", password="owner-pass-42")
+        url = "/admin/login/"
+        self.fail(url, "owner", settings.LOGIN_FAILURE_LIMIT)
+        response = self.client.post(url, {"username": "owner", "password": "owner-pass-42"})
+        self.assertContains(response, "Too many failed login attempts")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_flooding_other_usernames_does_not_lift_the_lock(self):
+        from django.conf import settings
+
+        from apps.common import throttle
+
+        url = reverse("accounts:login")
+        self.fail(url, "rahim", settings.LOGIN_FAILURE_LIMIT)
+        # More distinct usernames than a default cache keeps (300). When the counters
+        # shared that cache, the cull (lowest sorting third of keys) wiped this lock.
+        for i in range(400):
+            throttle.add_failure("login", f"zz{i:04d}", settings.LOGIN_FAILURE_WINDOW_MINUTES * 60)
+        response = self.client.post(url, {"username": "rahim", "password": "tomato-harvest-42"})
+        self.assertContains(response, "অনেকবার ভুল লগইন")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    def test_lock_lifts_after_the_window(self):
+        from datetime import timedelta
+        from unittest import mock
+
+        from django.conf import settings
+        from django.utils import timezone
+
+        url = reverse("accounts:login")
+        self.fail(url, "rahim", settings.LOGIN_FAILURE_LIMIT)
+        later = timezone.now() + timedelta(minutes=settings.LOGIN_FAILURE_WINDOW_MINUTES, seconds=1)
+        with mock.patch("django.core.cache.backends.db.tz_now", return_value=later):
+            response = self.client.post(url, {"username": "rahim", "password": "tomato-harvest-42"})
+        self.assertRedirects(response, "/lots/", fetch_redirect_response=False)
+
+    def test_unusual_usernames_give_short_safe_cache_keys(self):
+        import warnings
+
+        from django.core.cache import CacheKeyWarning
+
+        from apps.common import throttle
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", CacheKeyWarning)
+            for name in ["has space", "tab\tand\nnewline", "ক" * 150, "x" * 400]:
+                throttle.add_failure("login", name, 60)
+                self.assertEqual(throttle.failures("login", name), 1)
+        self.assertEqual(throttle.failures("login", "  HAS SPACE "), 1)

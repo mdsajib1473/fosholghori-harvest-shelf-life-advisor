@@ -103,7 +103,14 @@ CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "fg_cache",
-    }
+    },
+    # Failed login counters in their own table, so a flood of new usernames can
+    # neither cull a lock (the default keeps 300 entries) nor push out cached answers.
+    "throttle": {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "fg_throttle",
+        "OPTIONS": {"MAX_ENTRIES": 50000},
+    },
 }
 
 AUTH_USER_MODEL = "accounts.User"
@@ -161,6 +168,10 @@ HF_SPACE_ID = os.environ.get("HF_SPACE_ID", "")
 PROVIDER_ORDER = env_list("PROVIDER_ORDER", "groq,space")
 DEMO_MODE = env_bool("DEMO_MODE")
 RATE_LIMIT_ADVICE_PER_HOUR = int(os.environ.get("RATE_LIMIT_ADVICE_PER_HOUR", "20"))
+# Failed logins per username (site and admin) before that username is refused
+# for the rest of the window, counted in the shared cache table.
+LOGIN_FAILURE_LIMIT = int(os.environ.get("LOGIN_FAILURE_LIMIT", "10"))
+LOGIN_FAILURE_WINDOW_MINUTES = int(os.environ.get("LOGIN_FAILURE_WINDOW_MINUTES", "15"))
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_TIMEOUT = float(os.environ.get("GROQ_TIMEOUT", "20"))
 GROQ_MAX_TOKENS = 1024

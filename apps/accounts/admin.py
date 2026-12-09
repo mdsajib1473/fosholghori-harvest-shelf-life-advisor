@@ -3,7 +3,11 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
+from .forms import AdminLoginForm
 from .models import User
+
+# The admin login counts failed attempts like the site login (LOGIN_FAILURE_LIMIT).
+admin.site.login_form = AdminLoginForm
 
 
 @admin.register(User)

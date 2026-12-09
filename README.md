@@ -8,7 +8,7 @@ A bilingual web app that tells Bangladeshi smallholders how long a harvested lot
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)
 ![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?style=flat-square)
 ![PostgreSQL with pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-234_%283_skipped%29-2E7D32?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-238_%283_skipped%29-2E7D32?style=flat-square)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-555555?style=flat-square)](LICENSE)
 ![Bangla and English](https://img.shields.io/badge/languages-Bangla_and_English-0B2F3A?style=flat-square)
 ![TechArenaX Season 01](https://img.shields.io/badge/TechArenaX-Season_01-7CC62E?style=flat-square)
@@ -34,7 +34,7 @@ Full citations are in [docs/CREDITS.md](docs/CREDITS.md).
 | Districts | 64, each with its own coordinates for the weather forecast |
 | Indexed documents | 8 post harvest PDFs, 614 chunks |
 | Languages | Bangla (default) and English |
-| Automated tests | 234 (231 pass, 3 pgvector tests are skipped on SQLite) |
+| Automated tests | 238 (235 pass, 3 pgvector tests are skipped on SQLite) |
 | Right passage in the top four | English 92 percent, Bangla 75 percent |
 | Answered correctly (threshold 0.855) | English 83 percent, Bangla 62 percent |
 | Answered wrongly | English 0 percent, Bangla 7 percent |
@@ -105,7 +105,7 @@ Details: [ARCHITECTURE.md](ARCHITECTURE.md).
 - A deterministic engine in [apps/engine/](apps/engine/) uses only the Python standard library, has its own unit tests and is kept apart from every language model call.
 - Citation validation in [apps/knowledge/answer.py](apps/knowledge/answer.py) rejects replies with missing or unknown citations, the wrong language or chemical advice, and retrieval is measured by `manage.py eval_retrieval` on [labelled questions](data/eval/questions.csv).
 - A provider fallback chain (Groq, then the Space, then retrieved passages only) caches every external call and says on the page which fallback is active.
-- 234 tests run on SQLite with no network and no API keys, including an end to end acceptance story and a check that Bangla pages show Bangla digits only in visible text.
+- 238 tests run on SQLite with no network and no API keys, including an end to end acceptance story and a check that Bangla pages show Bangla digits only in visible text.
 - Bandwidth aware media: photos are used at Commons' own sizes, lazy loaded except the one visible at load, and can be served from jsDelivr with a local fallback per image.
 
 ## Run it
@@ -130,6 +130,7 @@ More: [docs/DEPLOY.md](docs/DEPLOY.md) (setup and Render), [ARCHITECTURE.md](ARC
 - Bangla questions are matched against mostly English documents, so Bangla retrieval is weaker (see At a glance).
 - Prices and transport costs are entered by the user or are sample values labelled "sample".
 - Free tiers: Groq can return HTTP 429 under bursts (one retry, then the Space), the Space and Render sleep when idle, and Open-Meteo free use is non-commercial.
+- No Content-Security-Policy yet, and advice questions are stored with their user without a retention period.
 - Planned, not built: pooling small lots from several farmers, and admin dashboard cards.
 
 ## About the author

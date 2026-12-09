@@ -523,6 +523,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "login_intro": {"bn": "আপনার ব্যবহারকারী নাম আর পাসওয়ার্ড দিন।", "en": "Enter your username and password."},
     "login_submit": {"bn": "লগইন করুন", "en": "Log in"},
     "login_error": {"bn": "ব্যবহারকারী নাম বা পাসওয়ার্ড মেলেনি।", "en": "The username or password did not match."},
+    "login_limited": {"bn": "এই নামে অনেকবার ভুল লগইনের চেষ্টা হয়েছে। {minutes} মিনিট পরে আবার চেষ্টা করুন।", "en": "Too many failed login attempts for this username. Try again in {minutes} minutes."},
     "login_no_account": {"bn": "অ্যাকাউন্ট নেই? নিবন্ধন করুন", "en": "No account? Register"},
     "register_title": {"bn": "নিবন্ধন", "en": "Register"},
     "register_intro": {
