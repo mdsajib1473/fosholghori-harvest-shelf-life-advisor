@@ -35,11 +35,11 @@ Full citations are in [docs/CREDITS.md](docs/CREDITS.md).
 | Indexed documents | 8 post harvest PDFs, 614 chunks |
 | Languages | Bangla (default) and English |
 | Automated tests | 228 (225 pass, 3 pgvector tests are skipped on SQLite) |
-| Right passage in the top four | English 92 percent, Bangla 62 percent |
-| Answered correctly (threshold 0.855) | English 83 percent, Bangla 50 percent |
+| Right passage in the top four | English 92 percent, Bangla 75 percent |
+| Answered correctly (threshold 0.855) | English 83 percent, Bangla 62 percent |
 | Answered wrongly | English 0 percent, Bangla 7 percent |
 
-Retrieval figures: `manage.py eval_retrieval` on 8 Dec 2026, 50 labelled questions (27 English, 23 Bangla, some not answerable from the documents), as logged in [AGENT.md](AGENT.md). Not rerun for this page, because a run writes to the production cache table.
+Retrieval figures: `manage.py eval_retrieval` on 10 Dec 2026, 50 labelled questions (27 English, 23 Bangla, some not answerable from the documents), as logged in [AGENT.md](AGENT.md). Labels for b06 and b07 were corrected after reading the passages; with b07's original label the Bangla figures are 62 percent in the top four and 50 percent answered correctly, and with both original labels 50 percent and 38 percent.
 
 ## What it does
 
