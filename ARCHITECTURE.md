@@ -47,7 +47,8 @@ fosholghori/
   .gitignore                    .env, data/sources/, node_modules, static build output, SQLite files
   render.yaml
   build.sh
-  README.md
+  README.md                     short front page
+  docs/                         DEPLOY.md (setup and Render), CREDITS.md (sources, licences, photo credits), DEMO_SCRIPT.md, screenshots/
   BANGLA_STRINGS.md             every Bangla interface string, for proofreading
   config/                       settings.py, settings_test.py, urls.py, wsgi.py, asgi.py
   apps/

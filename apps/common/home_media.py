@@ -5,7 +5,7 @@ PHOTOS are the home page photos: Wikimedia Commons' own 1920 px renditions in
 static/img/home/. CROP_PHOTOS hold one photo per crop profile, keyed by crop
 slug: Commons' own 960 px renditions in static/img/crops/ (Commons no longer
 serves 800 px). All are used exactly as downloaded (never resized or
-recompressed here). The credit fields feed the page footer; README.md lists
+recompressed here). The credit fields feed the page footer; docs/CREDITS.md lists
 the same credits.
 """
 

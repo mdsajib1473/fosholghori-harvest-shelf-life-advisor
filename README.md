@@ -1,51 +1,62 @@
-# FosholGhori (ফসলঘড়ি, "crop clock")
+# FosholGhori (ফসলঘড়ি)
 
-A bilingual web app (Bangla by default, English toggle) for Bangladeshi smallholders who hold freshly harvested perishable produce. For one harvested lot it estimates how much shelf life is left under the local weather, compares selling options in taka with spoilage risk, answers handling questions from cited documents only, and shows urgent lots to buyers.
+A bilingual web app that tells Bangladeshi smallholders how long a harvested lot will stay good, which way of selling it pays most, and which buyers want it.
 
-Built for the TechArenaX Vibe Coding Challenge Season 01, Theme 03 Power Everyday Business, Category 2 Agriculture and Local Supply Chains. Solo entry.
+[![Live demo](https://img.shields.io/badge/live_demo-open-0B2F3A?style=flat-square)](LIVE_URL_PLACEHOLDER)
+[![Demo video](https://img.shields.io/badge/demo_video-watch-0B2F3A?style=flat-square)](VIDEO_URL_PLACEHOLDER)
+[![Hugging Face Space](https://img.shields.io/badge/Hugging_Face-Space-FFD21E?style=flat-square)](https://huggingface.co/spaces/mdsajib1473/fosholghori-harvest-shelf-life-advisor)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)
+![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?style=flat-square)
+![PostgreSQL with pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-228_%283_skipped%29-2E7D32?style=flat-square)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-555555?style=flat-square)](LICENSE)
+![Bangla and English](https://img.shields.io/badge/languages-Bangla_and_English-0B2F3A?style=flat-square)
+![TechArenaX Season 01](https://img.shields.io/badge/TechArenaX-Season_01-7CC62E?style=flat-square)
 
-Live site: [LIVE_URL_PLACEHOLDER](https://fosholghori.onrender.com)
-Model service (Hugging Face Space): SPACE_URL_PLACEHOLDER
-Demo video: VIDEO_URL_PLACEHOLDER
-Repository: https://github.com/mdsajib1473/fosholghori-harvest-shelf-life-advisor
+![FosholGhori home page in Bangla at 1280 px: the headline asks how long harvested produce will stay good, with buttons for the quick check and registration beside a photo of tomatoes](docs/screenshots/home-hero-bangla-1280.png)
+
+TechArenaX Vibe Coding Challenge Season 01, Theme 03 (Power Everyday Business), Category 2 (Agriculture and Local Supply Chains), solo entry.
 
 ## The problem
 
-A farmer who has just harvested tomatoes has to decide quickly: sell at the local market now, carry the produce to a better paying market further away, or hold it for a later sale. Each choice uses up shelf life, and heat uses it faster. Published estimates of post harvest loss of fruit and vegetables in Bangladesh differ by study, so they are quoted separately here and never merged:
+A farmer who has just harvested tomatoes must decide fast: sell nearby now, carry the lot to a better market, or hold it. Every choice uses shelf life, and heat uses it faster. Published post harvest loss estimates for fruit and vegetables in Bangladesh differ by study, so they are kept apart:
 
-- Roughly 17 to 32 percent: FAO figures reported by The Business Standard (https://www.tbsnews.net/bangladesh/bangladesh-wastes-34-food-annually-experts-1249056).
-- 23.6 to 43.5 percent for 13 fruits and vegetables: Hassan, M. K., Chowdhury, B. L. D. and Akhter, N., Bangladesh Agricultural University, "Post-Harvest Loss Assessment: A Study to Formulate Policy for Loss Reduction of Fruits and Vegetables and Socio-economic Uplift of the Stakeholders", as reported by UNB in The Financial Express (8 October 2011, https://today.thefinancialexpress.com.bd/print/post-harvest-wastage-costs-country-tk-3442b-a-year) and The Daily Star (https://online91.thedailystar.net/news-detail-205621). This is a news report of the study, not the study itself, and it is kept separate from the 17 to 32 percent FAO figure.
+- Roughly 17 to 32 percent (FAO figures, reported by The Business Standard).
+- 23.6 to 43.5 percent for 13 fruits and vegetables (Bangladesh Agricultural University study, as reported by The Financial Express).
 
-FosholGhori turns the weather forecast and published FAO storage values into a time left estimate, puts a taka value on each selling option, and connects urgent lots with buyers.
+Full citations are in [docs/CREDITS.md](docs/CREDITS.md).
 
-## Who it is for
+## At a glance
 
-- Farmers with a harvested lot of tomato (mature green or red), brinjal, cauliflower, cabbage, banana or papaya.
-- Buyers (traders, wholesalers) looking for produce that has to move soon.
-- The owner, who runs the Django admin.
+| Item | Value |
+|---|---|
+| Crop profiles | 7 (tomato mature green, tomato red, brinjal, cauliflower, cabbage, banana, papaya) |
+| Districts | 64, each with its own coordinates for the weather forecast |
+| Indexed documents | 8 post harvest PDFs, 614 chunks |
+| Languages | Bangla (default) and English |
+| Automated tests | 228 (225 pass, 3 pgvector tests are skipped on SQLite) |
+| Right passage in the top four | English 92 percent, Bangla 62 percent |
+| Answered correctly (threshold 0.855) | English 83 percent, Bangla 50 percent |
+| Answered wrongly | English 0 percent, Bangla 7 percent |
 
-## Working features
+Retrieval figures: `manage.py eval_retrieval` on 8 Dec 2026, 50 labelled questions (27 English, 23 Bangla, some not answerable from the documents), as logged in [AGENT.md](AGENT.md). Not rerun for this page, because a run writes to the production cache table.
 
-Everything in this list was checked by the automated tests and in a browser walkthrough at 360 px and 1280 px wide.
+## What it does
 
-1. Registration and login for farmers and buyers, with role based access. A buyer cannot open farmer pages (403), and another farmer's lot or request returns 404.
-2. Public quick check (no login): crop, hours since harvest, district and storage condition give a low and high estimate of remaining time, a risk band (Safe, Tight, Unsafe as text, icon and colour) and a shelf life gauge with a text equivalent.
-3. Lots: a farmer adds a lot (crop, maturity, quantity in kg, harvest time, district, storage condition). The estimate uses the Open-Meteo hourly forecast and recent past hours, and says which weather it used. If Open-Meteo fails, a seasonal temperature table is used and labelled as the fallback.
-4. Rescue plan: up to three options (sell now, a farther market, hold) with net taka, time used, risk band, break even loss and a recommendation. Every number comes from the engine, never from a language model.
-5. Cited advice: a handling question in Bangla or English is answered only from the indexed documents, with the cited snippet (at most 300 characters), document title, page and link. If nothing in the documents scores above the retrieval threshold, the app says "not found in the sources" and no model is called. A Bangla question gets a Bangla answer.
-6. Buyer board: listed lots ordered by least remaining time, with district and crop filters. Expired lots are hidden. No farmer names or phone numbers are shown.
-7. Requests: a buyer sends a request (quantity, price per kg, message); the farmer accepts or declines. Accepting reserves the lot, removes it from the board and declines the other pending requests. Phone numbers appear, as tap to call links, only to the two parties and only after acceptance.
-8. Bangla interface with an English toggle. Bangla digits in visible text; numbers can be typed in Bangla or ASCII digits.
-9. Demo accounts and one click demo login (when DEMO_MODE is on), with sample data labelled "sample" (নমুনা).
-10. Owner admin themed with django-jazzmin: status badges, menu order, icons, search, sale options inline on the lot, read only advice log, chunk counts per document. Checked by tests; the admin has not yet been opened in a browser on the production database.
-11. Every estimate and every advice result carries the disclaimer that it is an AI-generated estimate and advice, not a guarantee.
+- Estimates shelf life left for a lot from the Open-Meteo hourly weather of its district, with a labelled seasonal fallback.
+- Compares selling now, a farther market and holding in taka, each with a Safe, Tight or Unsafe risk band and a recommendation.
+- Answers handling questions only from cited documents, with title, page and link, or says "not found in the sources".
+- Shows urgent lots to buyers; a farmer accepts or declines requests, and phone numbers appear only after acceptance.
+- Works in Bangla and English, with Bangla digits in Bangla text.
+- Gives the owner a Django admin (django-jazzmin) with status badges, search and a read only advice log.
 
-## Planned, not built
+| Quick check | Selling plan | Buyer board |
+|---|---|---|
+| ![Quick check result in English: 65 to 82 hours left for red tomato in Dhaka, Safe, with the timeline gauge](docs/screenshots/quick-check-result-english-1280.png) | ![Selling plan ledger in English: three options with net taka bars, risk and the recommended row marked](docs/screenshots/lot-selling-plan-ledger-english-1280.png) | ![Buyer board in English: four sample lots with crop photos, time left and risk, ordered by urgency](docs/screenshots/buyer-board-english-1280.png) |
 
-- Pooling small lots from several farmers into one buyer sized lot.
-- Admin dashboard cards (cut for time).
-
-Out of scope: payments, delivery tracking, chat, price negotiation, price forecasting, photo disease detection, voice input, a native app.
+| Cited advice | Phone view |
+|---|---|
+| ![Cited advice answer with the source snippets, title, page and link](docs/screenshots/advice.png) | ![Home page in Bangla at 360 px wide](docs/screenshots/home-phone-bangla-360.png) |
 
 ## How it works
 
@@ -63,172 +74,68 @@ Django on Render (free, 512 MB, one gunicorn worker)
    '-- Neon Postgres: relational data, pgvector chunks, cache table
 ```
 
-- Shelf life engine: the relative deterioration rate table from FAO Agricultural Services Bulletin 152, Table 1, scaled from each crop's reference temperature and storage life in FAO Bulletin 151, Table 5, and summed hour by hour over the weather timeline. Storage offsets (shade 0 C, open sun +5 C, closed vehicle +8 C) and the risk band limits (Tight from 60 percent of life used, Unsafe above 90 percent) are design assumptions, labelled as such in the interface.
-- Cited advice: eight post harvest PDFs were split into 614 chunks and embedded offline with intfloat/multilingual-e5-small (384 dimensions) into pgvector. A question is embedded by the Space's CPU endpoint, the top four chunks for the crop are retrieved, and the answer model gets them inside BEGIN DATA and END DATA markers. A reply that cites no supplied passage, cites an unknown one, is in the wrong language, contains chemical treatment advice or quotes a paraphrase only source at length is rejected and the next provider is tried. Bangla questions are first translated to English for retrieval.
-- Provider chain: Groq (openai/gpt-oss-120b) answers first; the Space (Qwen3.5-9B on ZeroGPU) is the backup; if both fail, the retrieved passages are shown on their own. Every external call is cached in a Postgres cache table.
-- The web process never loads a model.
+- Engine: FAO deterioration rates (Bulletin 152) scaled from each crop's storage life (Bulletin 151) and summed hour by hour over the weather.
+- Retrieval: the top four chunks for the crop by pgvector similarity (multilingual-e5-small); Bangla questions are translated to English first; below the threshold no model is called.
+- Providers: Groq answers first, the Space is the backup, and the passages alone are shown if both fail. A reply that cites no supplied passage is rejected.
 
-Full details: [ARCHITECTURE.md](ARCHITECTURE.md). Project rules and the progress log: [AGENT.md](AGENT.md).
+Details: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Measured retrieval quality
+## Stack
 
-From `manage.py eval_retrieval` on 8 Dec 2026, 50 questions in Bangla and English, some answerable from the documents and some not:
+| Layer | Choice |
+|---|---|
+| Web | Django 5.2 on Python 3.11, server rendered templates, HTMX, Tailwind CSS 3.4 |
+| Data | Neon Postgres with pgvector, Postgres cache table |
+| Language models | Groq (openai/gpt-oss-120b, gpt-oss-20b for translation), Qwen3.5-9B on a Hugging Face ZeroGPU Space |
+| Embeddings | intfloat/multilingual-e5-small, 384 dimensions |
+| Weather | Open-Meteo hourly forecast (CC BY 4.0) |
+| Hosting | Render free web service, WhiteNoise for static files |
+| Admin | django-jazzmin |
 
-- The right passage in the top four: English 92 percent, Bangla 62 percent (Bangla questions translated first).
-- At the chosen threshold of 0.855: English questions answered correctly 83 percent with 0 percent false answers; Bangla 50 percent with 7 percent false answers.
+## Built to be trustworthy
 
-Bangla retrieval is weaker because the documents are mostly English.
+- Every number (hours left, taka, risk) comes from the engine, never from a language model.
+- Advice comes only from cited documents; otherwise the answer is "not found in the sources".
+- No chemical treatment or pesticide advice: such passages are excluded at ingest and such replies are rejected.
+- Every estimate and answer is labelled as an AI-generated estimate, not a guarantee, and sample data is labelled "sample".
+- Phone numbers are shown only to the farmer and the buyer, and only after the farmer accepts.
 
-## Setup
+## Engineering highlights
 
-Requirements: Python 3.11, Node.js with npm (for the Tailwind build), and Git. The app itself needs Postgres with the pgvector extension (the project uses Neon). The test suite needs neither Postgres nor any API key.
+- A deterministic engine in [apps/engine/](apps/engine/) uses only the Python standard library, has its own unit tests and is kept apart from every language model call.
+- Citation validation in [apps/knowledge/answer.py](apps/knowledge/answer.py) rejects replies with missing or unknown citations, the wrong language or chemical advice, and retrieval is measured by `manage.py eval_retrieval` on [labelled questions](data/eval/questions.csv).
+- A provider fallback chain (Groq, then the Space, then retrieved passages only) caches every external call and says on the page which fallback is active.
+- 228 tests run on SQLite with no network and no API keys, including an end to end acceptance story and a check that Bangla pages show Bangla digits only in visible text.
+- Bandwidth aware media: photos are used at Commons' own sizes, lazy loaded except the one visible at load, and can be served from jsDelivr with a local fallback per image.
+
+## Run it
 
 ```
 git clone https://github.com/mdsajib1473/fosholghori-harvest-shelf-life-advisor.git fosholghori
-cd fosholghori
-python -m venv .venv
-```
-
-On Windows, `py -3.11 -m venv .venv` picks Python 3.11 when several versions are installed. Activate the virtual environment: `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on Linux or macOS. Then:
-
-```
+cd fosholghori && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-npm ci
-npm run build:css
-```
-
-Run the tests (SQLite, API keys blanked, no network):
-
-```
+npm ci && npm run build:css
 python manage.py test --settings=config.settings_test
-```
-
-To run the app locally, copy `.env.example` to `.env` and fill in at least `DATABASE_URL` and `DATABASE_URL_UNPOOLED` (a Postgres database with `CREATE EXTENSION vector` run once), then:
-
-```
-python manage.py migrate
-python manage.py createcachetable
-python manage.py seed_reference
-python manage.py seed_demo
 python manage.py runserver
 ```
 
-Cited advice also needs `GROQ_API_KEY`, and `HF_TOKEN` with `HF_SPACE_ID` for the Space. Without the Space, set `EMBEDDER=local` and install `requirements-ingest.txt` (sentence-transformers and CPU torch) to embed questions on your own machine. Indexing the documents (`manage.py ingest_sources`) needs the source PDFs in `data/sources/`; they are not in the repository.
+On Windows activate with `.venv\Scripts\activate`. The tests need no database or keys; the server needs a Postgres database with pgvector in `.env` and the migrate and seed steps in [docs/DEPLOY.md](docs/DEPLOY.md). With `DEMO_MODE=true` the login page offers one click logins as `demo_farmer` and `demo_buyer`.
 
-## Demo logins and DEMO_MODE
-
-`python manage.py seed_demo` creates two demo accounts, `demo_farmer` and `demo_buyer`, with four sample lots (tomato, brinjal, banana, cauliflower) and one sample request. Their passwords are unusable, so the only way in is the one click buttons on the login page, which exist only when `DEMO_MODE=true`. With DEMO_MODE off, the demo login URL returns 404 and the buttons are not shown. A demo login also recreates the sample lots when they are more than 12 hours older than intended, so they never show as expired.
-
-DEMO_MODE is off by default in `.env.example` and `render.yaml`. Turn it on in the Render environment for judging and off afterwards. Anyone who can open the site can use the demo accounts while it is on.
-
-## Deploying to Render
-
-The repository contains `render.yaml` (one free web service) and `build.sh`. Nothing below has been run on Render yet; this is the checklist for the first deploy.
-
-1. Neon: use the production branch of the Neon project. Run `CREATE EXTENSION IF NOT EXISTS vector;` once in the Neon SQL editor. Copy the pooled connection string (host contains `-pooler`) for `DATABASE_URL` and the direct one for `DATABASE_URL_UNPOOLED`. Both need `sslmode=require`.
-2. Create the service from `render.yaml` (Blueprint, region Ohio, the same AWS region as the Neon database, us-east-2) or as a Python web service with build command `bash build.sh` and start command `gunicorn config.wsgi:application --workers 1 --threads 4 --timeout 120`.
-3. Environment variables:
-
-   | Variable | Secret | Value |
-   |---|---|---|
-   | DJANGO_SECRET_KEY | yes | Generated by Render from render.yaml |
-   | DATABASE_URL | yes | Neon pooled connection string |
-   | DATABASE_URL_UNPOOLED | yes | Neon direct connection string, used only by build.sh for migrations |
-   | GROQ_API_KEY | yes | Groq API key |
-   | HF_TOKEN | yes | Hugging Face token of the Space owner (its ZeroGPU quota is used) |
-   | DEBUG | no | false |
-   | ALLOWED_HOSTS | no | Your custom domain if any. The Render hostname is added automatically |
-   | CSRF_TRUSTED_ORIGINS | no | https:// plus a custom domain if any. The Render hostname is added automatically |
-   | HF_SPACE_ID | no | mdsajib1473/fosholghori-harvest-shelf-life-advisor |
-   | GROQ_MODEL | no | openai/gpt-oss-120b |
-   | GROQ_TRANSLATE_MODEL | no | openai/gpt-oss-20b |
-   | EMBEDDER | no | space (questions are embedded by the Space; the local embedder is not installed on Render) |
-   | PROVIDER_ORDER | no | groq,space |
-   | DEMO_MODE | no | false (true only while the demo is being judged) |
-   | RATE_LIMIT_ADVICE_PER_HOUR | no | 20 |
-   | RETRIEVAL_THRESHOLD | no | 0.855 |
-   | PYTHON_VERSION | no | 3.11.9 |
-   | HOME_MEDIA_CDN | no | Empty by default (sync: false in render.yaml), so Render serves the home photos. After the photos are pushed, set it to `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@<full 40-character commit hash>/static/img/home`, with no trailing slash. Example with a placeholder hash: `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@0123456789abcdef0123456789abcdef01234567/static/img/home`. Each photo falls back to the local copy if the CDN fails |
-   | CROP_MEDIA_CDN | no | Empty by default (sync: false in render.yaml), so Render serves the crop photos. After the photos are pushed, set it to `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@<full 40-character commit hash>/static/img/crops`, with no trailing slash. Example with a placeholder hash: `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@0123456789abcdef0123456789abcdef01234567/static/img/crops`. Each photo falls back to the local copy if the CDN fails |
-
-   Optional, not in render.yaml because the defaults suit Render: GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), SECURE_SSL_REDIRECT (on when DEBUG is off). Render itself sets RENDER_EXTERNAL_HOSTNAME.
-4. What build.sh does on every deploy: `pip install -r requirements.txt`, `npm ci`, the Tailwind build, `collectstatic`, then `migrate` and `createcachetable` over `DATABASE_URL_UNPOOLED`, then `seed_reference` (districts and crops, safe to rerun). It never runs `seed_demo`. It needs `npm` in the Render build image; check the first build log for that step.
-5. Production settings when DEBUG is off: the app refuses to start without DJANGO_SECRET_KEY, redirects HTTP to HTTPS behind Render's proxy (except /healthz/), sets secure session and CSRF cookies, HSTS for one year (no subdomains, no preload, because onrender.com belongs to Render), and serves its own 403, 404 and 500 pages without error details. `manage.py check --deploy` reports only the two expected warnings about HSTS subdomains and preload.
-6. Create the admin account from your own PC. The local `.env` points at the same Neon production branch, so run `python manage.py createsuperuser` locally.
-7. Run `python manage.py seed_demo` once by hand from your PC (same database). Do not add it to build.sh.
-8. UptimeRobot: add an HTTP monitor on `https://YOUR_RENDER_HOST/healthz/` (it answers `{"status": "ok"}` without touching the database) and one on the Space URL, every 5 minutes.
-9. Warm up before a demo: a free Render service sleeps after 15 idle minutes and the first request can take about a minute. Open the site, then ask one advice question so the Space's embedding endpoint is awake (a cold Space answered in 15.7 s in our test; a sleeping Space takes longer). If the Space does not answer within SPACE_TIMEOUT, the app falls back to keyword search and says so on the page.
-
-## Sources and licences
-
-Shelf life values:
-
-- FAO Agricultural Services Bulletin 151, Table 5 (storage temperature and life): https://www.fao.org/4/y4893e/y4893e06.htm
-- FAO Agricultural Services Bulletin 152, Tables 1 and 2 (deterioration rate, lowest safe temperature): https://www.fao.org/4/y5431e/y5431e04.htm
-
-Documents indexed for cited advice (the PDFs are not in the repository; metadata is in `data/sources.csv`):
-
-| Document | Year | Terms |
-|---|---|---|
-| Post-harvest management of tomato for quality and safety assurance (FAO) | 2018 | Copying for non-commercial use with acknowledgement of FAO |
-| Post-harvest management of banana for quality and safety assurance (FAO) | 2018 | Same |
-| Post-harvest management of mango for quality and safety assurance (FAO) | 2018 | Same |
-| Home-based fruit and vegetable processing in Afghanistan, Book One (FAO) | 2008 | Reproduction for educational or non-commercial purposes with full acknowledgement |
-| Handling of fresh fruits, vegetables and root crops: a training manual for Grenada (FAO) | not stated | Licence not stated: only short cited snippets with a link are shown, and the model must paraphrase |
-| Papaya (pawpaw): post-harvest operations, INPhO compendium (FAO INPhO) | 2003 | Same |
-| Postharvest processing technology for food and nutritional security (BARC) | 2025 | Same |
-| Integration of postharvest technologies and best practices in the value chains of fruits and vegetables (BARI) | 2022 | Same |
-
-Other data and assets:
-
-- Weather data by Open-Meteo.com (https://open-meteo.com/), licensed CC BY 4.0 (https://open-meteo.com/en/licence). Free use is non-commercial. The attribution is shown with every estimate and in the footer.
-- District list and coordinates: Districts of Bangladesh, Wikipedia (https://en.wikipedia.org/wiki/Districts_of_Bangladesh).
-- Home page photos, all from Wikimedia Commons and used exactly as Commons serves them at 1920 px wide (credited on the page footer too):
-  - "Bangladeshi Tomato" by Jubair Bin Iqbal, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg
-  - "Rural Paddy Field Path Bangladesh" by Ramim Hosain, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Rural_Paddy_Field_Path_Bangladesh.jpg
-  - "Kanaighat Vegetable Market" by Ayman Nakib Badhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Kanaighat_Vegetable_Market.jpg
-  - "Brinjal of Bangladesh (1)" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg
-  - "Vegetables market in Dhaka" by NahidSultan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Vegetables_market_in_Dhaka.jpg
-  - "Winter Harvest!" by Ayman Nakib Badhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Winter_Harvest!.jpg
-- Crop photos (static/img/crops/), one per crop profile, all from Wikimedia Commons and used exactly as Commons serves them at 960 px wide (credited on the page footer too):
-  - Tomato, mature green: "কাঁচা টমেটো" by Rocky Masum, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:কাঁচা_টমেটো.jpg
-  - Tomato, red: "Bangladeshi Tomato" by Jubair Bin Iqbal, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg
-  - Brinjal: "Brinjal of Bangladesh (1)" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg
-  - Cabbage: "Brassica oleracea 2011 G1" by George Chernilevsky, public domain: https://commons.wikimedia.org/wiki/File:Brassica_oleracea_2011_G1.jpg
-  - Cauliflower: "Cauliflower2" by Luta68, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Cauliflower2.jpg
-  - Banana: "সবরী কলা" by Sd Raihan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:সবরী_কলা.jpg
-  - Papaya: "Papaya 1 Bangladesh" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Papaya_1_Bangladesh_.jpg
-- Anek Bangla font by Ek Type and Hind Siliguri font by Indian Type Foundry: SIL Open Font License 1.1, subset and self-hosted (licences in static/vendor/fonts/). Noto Sans Bengali fallback font: SIL Open Font License 1.1. Lucide icons: ISC licence. HTMX: Zero-Clause BSD. Tailwind CSS (build tool): MIT.
-- Code: MIT licence, see LICENSE.
-
-## AI tools used
-
-- Claude Code with Anthropic Claude models: planning, writing and testing the code, under the owner's review.
-- Groq, openai/gpt-oss-120b: answers advice questions in the app. openai/gpt-oss-20b: translates Bangla questions to English for retrieval.
-- Qwen3.5-9B on a Hugging Face ZeroGPU Space: backup answer model.
-- intfloat/multilingual-e5-small: embeddings for retrieval.
+More: [docs/DEPLOY.md](docs/DEPLOY.md) (setup and Render), [ARCHITECTURE.md](ARCHITECTURE.md), [AGENT.md](AGENT.md) (rules and progress log), [docs/CREDITS.md](docs/CREDITS.md), [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
 
 ## Known limits
 
-1. Shelf life is an approximation from a general FAO table, not a measurement. Humidity, variety, damage, disease and ethylene are not modelled.
-2. Cabbage uses a cold storage life, so ambient estimates look too long (14 to 17 days at 25 C); the result carries a caution note. Brinjal has a single life value, so its range is a single number.
-3. Prices and transport costs are entered by the user, or are sample values labelled "sample".
-4. Bangla questions are matched against mostly English documents (see the measured figures above). The only Bangla text in the documents (19 pages of the BARC manual) has a broken font map and is skipped.
-5. Groq's free tier returned HTTP 429 when ten questions were asked within a minute; the app retries once and then falls back to the Space.
-6. The free Space has a few GPU minutes a day and may be asleep; the free Render service wakes slowly if the monitor misses a ping.
-7. Open-Meteo free access is for non-commercial use and needs attribution.
-8. The app has been run locally against the production database, but not yet on Render.
+- Shelf life is an approximation from general FAO tables; humidity, variety, damage, disease and ethylene are not modelled.
+- Cabbage uses a cold storage life, so ambient estimates look long (a caution note is shown); brinjal has a single life value.
+- Bangla questions are matched against mostly English documents, so Bangla retrieval is weaker (see At a glance).
+- Prices and transport costs are entered by the user or are sample values labelled "sample".
+- Free tiers: Groq can return HTTP 429 under bursts (one retry, then the Space), the Space and Render sleep when idle, and Open-Meteo free use is non-commercial.
+- Planned, not built: pooling small lots from several farmers, and admin dashboard cards.
 
-## Demo video outline
+## About the author
 
-Follows the acceptance story in AGENT.md. About three minutes.
+Md Sajib Ahammad, final-year B.Sc. Software Engineering student at Daffodil International University, Bangladesh. [GitHub](https://github.com/mdsajib1473), [LinkedIn](https://www.linkedin.com/in/sajib1473).
 
-1. Open the live site in Bangla. Show the home page and the language toggle.
-2. Log in as the demo farmer with one click.
-3. Add 200 kg of red tomato harvested this morning in Dhaka, kept in shade. Show the time left range, the risk band, the gauge and which weather was used.
-4. Open the rescue plan: the local market against a city market three hours away. Show net taka, risk, break even loss and the recommendation, and point out the "sample" labels.
-5. Ask "ফসল তোলার পর সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব?" (how do I keep tomatoes good until evening after harvest). Show the Bangla answer, the cited snippets with title, page and link, the provider and the disclaimer.
-6. Ask a question the documents do not cover, "আজ ঢাকায় টমেটোর দাম কত?" (what is the tomato price in Dhaka today), and show the "not found in the sources" answer.
-7. Publish the lot. Log in as the demo buyer, show the lot near the top of the board, and send a request.
-8. Back as the farmer, accept the request. Show the lot marked reserved and the buyer's phone number now visible; as the buyer, show the farmer's number.
-9. Close on the mobile view (360 px) and the sources and licences in the footer.
+## Licence
+
+Code: MIT, see [LICENSE](LICENSE). Photos, fonts, data and document credits: [docs/CREDITS.md](docs/CREDITS.md).
