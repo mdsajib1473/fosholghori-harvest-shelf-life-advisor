@@ -2,7 +2,7 @@
 
 A bilingual web app that tells Bangladeshi smallholders how long a harvested lot will stay good, which way of selling it pays most, and which buyers want it.
 
-[![Live demo](https://img.shields.io/badge/live_demo-open-0B2F3A?style=flat-square)](LIVE_URL_PLACEHOLDER)
+[![Live demo](https://img.shields.io/badge/live_demo-open-0B2F3A?style=flat-square)](https://fosholghori.onrender.com/)
 [![Demo video](https://img.shields.io/badge/demo_video-watch-0B2F3A?style=flat-square)](VIDEO_URL_PLACEHOLDER)
 [![Hugging Face Space](https://img.shields.io/badge/Hugging_Face-Space-FFD21E?style=flat-square)](https://huggingface.co/spaces/mdsajib1473/fosholghori-harvest-shelf-life-advisor)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)
@@ -134,7 +134,7 @@ More: [docs/DEPLOY.md](docs/DEPLOY.md) (setup and Render), [ARCHITECTURE.md](ARC
 
 ## About the author
 
-Md Sajib Ahammad, final-year B.Sc. Software Engineering student at Daffodil International University, Bangladesh. [GitHub](https://github.com/mdsajib1473), [LinkedIn](https://www.linkedin.com/in/sajib1473).
+[GitHub](https://github.com/mdsajib1473), [LinkedIn](https://www.linkedin.com/in/sajib1473).
 
 ## Licence
 
