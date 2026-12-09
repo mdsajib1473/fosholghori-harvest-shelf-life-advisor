@@ -2,50 +2,61 @@
 {% comment %}
 Shelf life result shared by the quick check and the lot page.
 Context: result (ShelfLifeResult), shown (display values), crop, district, crop_note.
+One hairline panel: the time left figure and status line, the gauge, any
+warnings, then the weather source and storage as a definition list.
 {% endcomment %}
-<div class="flex flex-wrap items-center gap-2">
-  {% risk_badge result.estimate.band %}
-  {% include "components/countdown_badge.html" with low=shown.low_h high=shown.high_h %}
-</div>
-{% if shown.spoiled %}
-  {% t "quick_spoiled" as spoiled %}{% include "components/alert.html" with kind="error" text=spoiled %}
-{% else %}
-  <p class="text-lg">{% if shown.low_h == shown.high_h %}{% t "quick_remaining_single" n=shown.low_h days=shown.low_days %}{% else %}{% t "quick_remaining" low=shown.low_h high=shown.high_h low_days=shown.low_days high_days=shown.high_days %}{% endif %}</p>
-{% endif %}
-<div class="rounded border border-line bg-surface p-4">
-  {% shelf_gauge result.estimate.elapsed_hours result.estimate.remaining_hours_pessimistic result.estimate.remaining_hours_optimistic result.estimate.band %}
-</div>
-{% if crop_note %}
-  {% t crop_note as note %}{% include "components/alert.html" with kind="warning" text=note %}
-{% endif %}
-{% if result.estimate.chilling %}
-  {% t "warn_chilling" min=crop.min_safe_temp|floatformat:"-1" as chill %}{% include "components/alert.html" with kind="warning" text=chill %}
-{% endif %}
-{% if result.estimate.clamped %}
-  {% t "warn_clamped" as clamp %}{% include "components/alert.html" with kind="info" text=clamp %}
-{% endif %}
-
-<dl class="space-y-3 border-y border-line py-4">
-  <div>
-    <dt class="font-semibold">{% t "weather_label" %}</dt>
-    <dd>
-      {% if result.weather_source == "forecast" %}
-        {% t "weather_forecast" district=district|local_name:lang past=shown.past_days days=shown.forecast_days %}
-      {% else %}
-        <span class="inline-flex items-center gap-1 font-semibold text-amber-deep">{% icon "triangle-alert" "h-4 w-4" %}{% t "div_"|add:district.division as division %}{% t "weather_fallback" division=division %}</span>
-      {% endif %}
-    </dd>
-    <dd class="text-sm text-muted">
-      <a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a>,
-      <a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_licence" %}</a>.
-      {% if result.weather_source != "forecast" %}{% t "attribution_seasonal" %}{% endif %}
-    </dd>
+<div class="divide-y divide-line rounded border border-line bg-surface">
+  <div class="space-y-3 p-4 sm:p-6">
+    {% if shown.spoiled %}
+      <p class="flex items-start gap-2">{% risk_badge result.estimate.band plain=True %}</p>
+      {% t "quick_spoiled" as spoiled %}{% include "components/alert.html" with kind="error" text=spoiled %}
+    {% else %}
+      <div>
+        <p class="text-sm font-semibold text-muted">{% t "result_time_left" %}</p>
+        <p class="flex flex-wrap items-baseline gap-x-2">
+          <span class="num font-display text-[2.5rem] font-bold leading-tight text-ink sm:text-[3rem]">{% if shown.low_h == shown.high_h %}{% t "result_figure_single" n=shown.low_h %}{% else %}{% t "result_figure_range" low=shown.low_h high=shown.high_h %}{% endif %}</span>
+          <span class="text-lg text-muted">{% t "unit_hours" %}</span>
+        </p>
+      </div>
+      <p class="flex flex-wrap items-start gap-x-2 gap-y-1">{% risk_badge result.estimate.band plain=True %}<span>{% if shown.low_h == shown.high_h %}{% t "quick_remaining_single" n=shown.low_h days=shown.low_days %}{% else %}{% t "quick_remaining" low=shown.low_h high=shown.high_h low_days=shown.low_days high_days=shown.high_days %}{% endif %}</span></p>
+    {% endif %}
   </div>
-  <div>
+  <div class="p-4 sm:px-6">
+    {% shelf_gauge result.estimate.elapsed_hours result.estimate.remaining_hours_pessimistic result.estimate.remaining_hours_optimistic result.estimate.band %}
+  </div>
+  {% if crop_note or result.estimate.chilling or result.estimate.clamped %}
+    <div class="space-y-3 p-4 sm:px-6">
+      {% if crop_note %}
+        {% t crop_note as note %}{% include "components/alert.html" with kind="warning" text=note %}
+      {% endif %}
+      {% if result.estimate.chilling %}
+        {% t "warn_chilling" min=crop.min_safe_temp|floatformat:"-1" as chill %}{% include "components/alert.html" with kind="warning" text=chill %}
+      {% endif %}
+      {% if result.estimate.clamped %}
+        {% t "warn_clamped" as clamp %}{% include "components/alert.html" with kind="info" text=clamp %}
+      {% endif %}
+    </div>
+  {% endif %}
+  <dl class="grid gap-x-6 gap-y-3 p-4 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:px-6">
+    <dt class="font-semibold">{% t "weather_label" %}</dt>
+    <dd class="space-y-1">
+      <p>
+        {% if result.weather_source == "forecast" %}
+          {% t "weather_forecast" district=district|local_name:lang past=shown.past_days days=shown.forecast_days %}
+        {% else %}
+          <span class="inline-flex items-center gap-1 font-semibold text-ink">{% icon "triangle-alert" "h-4 w-4 text-amber" %}{% t "div_"|add:district.division as division %}{% t "weather_fallback" division=division %}</span>
+        {% endif %}
+      </p>
+      <p class="text-sm text-muted">
+        <a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a>,
+        <a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_licence" %}</a>.
+        {% if result.weather_source != "forecast" %}{% t "attribution_seasonal" %}{% endif %}
+      </p>
+    </dd>
     <dt class="font-semibold">{% t "field_storage" %}</dt>
     <dd>{% t "storage_assumption" offset=shown.offset %}</dd>
-  </div>
-</dl>
+  </dl>
+</div>
 
 <details class="rounded border border-line bg-surface">
   <summary class="flex min-h-tap cursor-pointer items-center gap-2 px-4 font-semibold">{% icon "info" %}{% t "method_title" %}</summary>

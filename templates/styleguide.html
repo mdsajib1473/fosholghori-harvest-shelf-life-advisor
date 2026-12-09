@@ -10,6 +10,51 @@
 <section lang="{{ lang }}" aria-labelledby="sg-{{ lang }}" class="mb-12 space-y-8 border-t border-ink pt-6">
   <h2 id="sg-{{ lang }}" class="text-xl font-bold">{% if lang == "bn" %}বাংলা{% else %}English{% endif %}</h2>
 
+  <div class="space-y-4">
+    <h3 class="text-lg font-semibold">{% t "sg_type_colour" %}</h3>
+    <div class="space-y-2">
+      <h4 class="font-semibold">{% t "sg_palette" %}</h4>
+      <ul class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4" lang="en">
+        <li class="space-y-1"><span class="block h-12 rounded border border-line bg-paper"></span>paper #F6F8F7</li>
+        <li class="space-y-1"><span class="block h-12 rounded border border-line bg-surface"></span>surface #FFFFFF</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-ink"></span>ink #12211C</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-muted"></span>muted #4B5C56</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-line"></span>line #D5DEDA</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-primary"></span>primary #0B5C6E</li>
+        <li class="space-y-1"><span class="block h-12 rounded border border-line bg-primary-tint"></span>primary-tint #E6F0F2</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-band"></span>band #0B2F3A</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-band-soft"></span>band-soft #C9DADF</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-lime"></span>lime #7CC62E</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-safe"></span>safe #2E7D4F</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-amber"></span>amber #B87F14</li>
+        <li class="space-y-1"><span class="block h-12 rounded bg-unsafe"></span>unsafe #B42318</li>
+      </ul>
+    </div>
+    <div class="max-w-2xl space-y-3 rounded border border-line bg-surface p-4">
+      <p class="text-sm text-muted">{% t "sg_type_sample" %}</p>
+      <h4 class="text-2xl font-bold">{% t "home_title" %}</h4>
+      <p>{% t "home_hero_text" %} <span class="num font-semibold">{{ 42.7|floatformat:1|digits:lang }}</span></p>
+      <div class="flex flex-wrap gap-3">
+        {% t "btn_save" as tb1 %}{% t "btn_cancel" as tb2 %}
+        {% include "components/button.html" with label=tb1 variant="primary" %}
+        {% include "components/button.html" with label=tb2 variant="secondary" %}
+      </div>
+      <div class="max-w-sm">
+        {% t "field_crop" as type_label %}
+        {% include "components/select.html" with id="sg-type-select-"|add:lang name="type_crop" label=type_label options=section.crop_options selected="tomato" %}
+      </div>
+      <div class="flex flex-wrap gap-2">{% risk_badge "safe" %}{% risk_badge "tight" %}{% risk_badge "unsafe" %}</div>
+    </div>
+    <div class="dark-band max-w-2xl space-y-3 rounded bg-band p-6 text-white">
+      <h4 class="text-xl font-bold">{% t "evidence_title" %}</h4>
+      <p class="text-band-soft">{% t "evidence_intro" %}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#" class="btn-light">{% icon "timer" %}{% t "home_cta_quick" %}</a>
+        <a href="#" class="btn-outline-light">{% icon "user-plus" %}{% t "home_cta_register" %}</a>
+      </div>
+    </div>
+  </div>
+
   <div class="space-y-3">
     <h3 class="text-lg font-semibold">{% t "sg_header" %}</h3>
     <div class="rounded border border-line bg-paper p-4">
@@ -109,7 +154,7 @@
       <legend class="font-semibold">{% t "field_crop" %}</legend>
       <div class="flex flex-wrap gap-2">
         {% for value, text in section.crop_options %}
-          <label class="flex min-h-tap cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+          <label class="flex min-h-tap cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
             <span class="sr-only"><input type="radio" name="{{ section.lang }}-chip" value="{{ value }}"{% if forloop.first %} checked{% endif %}></span>{{ text }}
           </label>
         {% endfor %}
@@ -129,9 +174,9 @@
       <p class="text-3xl font-bold">{% t "site_name" %} {{ 44|digits:lang }}</p>
       <p class="text-2xl font-bold">{% t "site_name" %} {{ 32|digits:lang }}</p>
     </div>
-    <div class="dark-band space-y-3 rounded bg-ink p-6 text-paper">
+    <div class="dark-band space-y-3 rounded bg-band p-6 text-white">
       <p class="text-lg font-bold">{% t "evidence_title" %}</p>
-      <p class="text-line">{% t "evidence_intro" %}</p>
+      <p class="text-band-soft">{% t "evidence_intro" %}</p>
       <div class="flex flex-wrap gap-3">
         <a href="#" class="btn-light">{% icon "timer" %}{% t "home_cta_quick" %}</a>
         <a href="#" class="btn-outline-light">{% icon "user-plus" %}{% t "home_cta_register" %}</a>
@@ -139,7 +184,7 @@
     </div>
     <div class="max-w-xs">{% home_photo "tomatoes" css="aspect-[3/2] h-auto w-full rounded-photo object-cover" %}</div>
     <div class="flex flex-wrap gap-2">
-      <span class="btn-secondary rounded-full border-ink bg-ink text-white">{% icon "timer" %}{% t "tab_shelf" %}</span>
+      <span class="btn-secondary rounded-full border-primary bg-primary text-white">{% icon "timer" %}{% t "tab_shelf" %}</span>
       <span class="btn-secondary rounded-full">{% icon "scale" %}{% t "tab_plan" %}</span>
     </div>
     <details class="group max-w-md border-y border-line">

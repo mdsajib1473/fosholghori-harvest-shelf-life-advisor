@@ -85,10 +85,14 @@ class QuickCheckViewTests(TestCase):
     def test_red_tomato_result(self):
         response = self.get_with_weather(self.params())
         self.assertContains(response, '<html lang="bn">')
-        # 2.03 to 2.53 days at 25 C: 49 to 61 hours, shown in Bangla digits
-        self.assertContains(response, "৪৯ থেকে ৬১ ঘণ্টা বাকি")
+        # 2.03 to 2.53 days at 25 C: 49 to 61 hours, shown in Bangla digits as the panel's big figure
+        self.assertContains(response, "আনুমানিক বাকি সময়")
+        self.assertContains(response, "৪৯ থেকে ৬১</span>")
+        self.assertContains(response, "আরও ৪৯ থেকে ৬১ ঘণ্টা ভালো থাকতে পারে")
         self.assertContains(response, "পূর্বাভাস:")
         self.assertContains(response, "Open-Meteo.com")
+        # The result header shows the red tomato photo beside the heading.
+        self.assertContains(response, 'src="/static/img/crops/tomato-red.jpg" alt="স্তূপ করা লাল টমেটো" width="960" height="640" loading="lazy" decoding="async" class="h-16 w-16')
         from apps.common.i18n import STRINGS
 
         self.assertContains(response, STRINGS["disclaimer"]["bn"])
@@ -106,7 +110,8 @@ class QuickCheckViewTests(TestCase):
         self.client.cookies[settings.FG_LANG_COOKIE] = "en"
         response = self.get_with_weather(self.params(crop="cauliflower", maturity=""), temp=20.0)
         # 2.80 to 3.73 days at 20 C: 67 to 90 hours
-        self.assertContains(response, "67 to 90 hours left")
+        self.assertContains(response, "67 to 90</span>")
+        self.assertContains(response, "Estimated time left")
         self.assertContains(response, "Result: Cauliflower, Dhaka")
 
     def test_closed_vehicle_offset_shortens_life(self):

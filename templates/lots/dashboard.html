@@ -14,7 +14,7 @@
           <p class="num flex flex-wrap gap-x-4 text-muted">
             <span>{% t "lot_summary" qty=entry.lot.quantity_kg|floatformat:"-1" district=entry.lot.district|local_name:lang %}</span>
             <span>{% t "lot_harvested_ago" n=entry.age %}</span>
-            <span>{% t "lot_status" %}: {% t "status_"|add:entry.lot.status %}</span>
+            <span>{% if entry.lot.status == "draft" %}{% t "status_draft_hidden" %}{% else %}{% t "lot_status" %}: {% t "status_"|add:entry.lot.status %}{% endif %}</span>
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 sm:justify-end">

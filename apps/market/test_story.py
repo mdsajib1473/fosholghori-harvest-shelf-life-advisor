@@ -81,7 +81,7 @@ class AcceptanceStoryTest(TestCase):
 
             # 3. The app shows the remaining time range and which weather it used.
             page = self.client.get(f"/lots/{lot.pk}/")
-            self.assertContains(page, "ঘণ্টা বাকি")
+            self.assertContains(page, "আনুমানিক বাকি সময়")
             self.assertContains(page, "পূর্বাভাস:")
 
             # 4. Local price against a city market three hours away: net taka, risk, break even, recommendation.

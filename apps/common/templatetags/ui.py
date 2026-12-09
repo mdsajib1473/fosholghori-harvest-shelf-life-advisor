@@ -77,13 +77,18 @@ def widget(field: object) -> str:
 
 
 RISK_ICONS = {"safe": "circle-check", "tight": "triangle-alert", "unsafe": "octagon-x"}
+GAUGE_TICK_HOURS = 12
 
 
 @register.inclusion_tag("components/risk_badge.html", takes_context=True)
-def risk_badge(context: template.Context, band: str) -> dict:
-    """Risk band as text plus icon plus color: safe, tight or unsafe."""
+def risk_badge(context: template.Context, band: str, plain: bool = False) -> dict:
+    """
+    Risk band as text plus icon plus color: safe, tight or unsafe.
+
+    plain drops the bordered badge and shows the icon and the coloured word only.
+    """
     lang = context.get("lang", settings.FG_DEFAULT_LANG)
-    return {"band": band, "icon_name": RISK_ICONS[band], "label": translate(f"risk_{band}", lang), "lang": lang}
+    return {"band": band, "icon_name": RISK_ICONS[band], "label": translate(f"risk_{band}", lang), "lang": lang, "plain": plain}
 
 
 @register.inclusion_tag("components/shelf_gauge.html", takes_context=True)
@@ -94,6 +99,8 @@ def shelf_gauge(context: template.Context, elapsed_h: float, low_h: float, high_
     The track runs from harvest (0) to the optimistic end of life. The band
     from now + low to now + high is the window in which spoilage is likely.
     When low and high round to the same hour there is no window (single).
+    Ticks fall every 12 hours; at most four of them carry a label, so long
+    tracks stay readable at 360 px.
     """
     lang = context.get("lang", settings.FG_DEFAULT_LANG)
     total = max(elapsed_h + high_h, 1)
@@ -106,16 +113,27 @@ def shelf_gauge(context: template.Context, elapsed_h: float, low_h: float, high_
         sr_text = translate("gauge_sr_single", lang, elapsed=elapsed, n=low, risk=risk_label)
     else:
         sr_text = translate("gauge_sr", lang, elapsed=elapsed, low=low, high=high, risk=risk_label)
+    count = int(total // GAUGE_TICK_HOURS)
+    label_every = -(-(count + 1) // 4)
+    ticks = []
+    for i in range(count + 1):
+        pct = round(100 * i * GAUGE_TICK_HOURS / total, 2)
+        ticks.append(
+            {
+                "pct": pct,
+                "label": translate("hours_short", lang, n=i * GAUGE_TICK_HOURS) if i % label_every == 0 else "",
+                "align": "start" if i == 0 else ("end" if pct > 90 else "center"),
+            }
+        )
     return {
         "lang": lang,
         "band": band,
+        "ticks": ticks,
         "now_pct": now_pct,
         "left_pct": round(low_pct - now_pct, 2),
         "low_pct": low_pct,
         "band_pct": round(100 - low_pct, 2),
         "now_label": translate("gauge_now", lang),
-        "start_label": translate("hours_short", lang, n=0),
-        "end_label": translate("hours_short", lang, n=round(elapsed_h + high_h)),
         "sr_text": sr_text,
         "single": single,
     }
@@ -136,26 +154,20 @@ def data_table(context: template.Context, caption: str, headers: list[dict], row
     return {"caption": caption, "headers": headers, "rows": body}
 
 
-@register.simple_tag(takes_context=True)
-def home_photo(context: template.Context, name: str, css: str = "", eager: bool = False) -> SafeString:
+def _photo_img(photo, folder: str, cdn: str, lang: str, css: str, eager: bool) -> SafeString:
     """
-    A home page photo with its real width and height, translated alt text and lazy loading.
+    An <img> for a Photo with its real width and height and translated alt text.
 
-    With HOME_MEDIA_CDN set the photo comes from the CDN, and the local
-    (WhiteNoise, hashed name) copy is the fallback if the CDN request fails.
-    The hero photo is eager and high priority; every other photo is lazy.
+    With cdn set the photo comes from the CDN, and the local (WhiteNoise,
+    hashed name) copy is the fallback if the CDN request fails.
     """
     from django.templatetags.static import static
 
-    from apps.common.home_media import PHOTOS
-
-    photo = PHOTOS[name]
-    lang = context.get("lang", settings.FG_DEFAULT_LANG)
-    local = static(f"img/home/{photo.file}")
+    local = static(f"{folder}/{photo.file}")
     attrs = [f'src="{escape(local)}"']
-    if settings.HOME_MEDIA_CDN:
+    if cdn:
         attrs = [
-            f'src="{escape(settings.HOME_MEDIA_CDN)}/{escape(photo.file)}"',
+            f'src="{escape(cdn)}/{escape(photo.file)}"',
             f'data-fallback="{escape(local)}"',
             'onerror="this.onerror=null;this.src=this.dataset.fallback"',
         ]
@@ -169,3 +181,33 @@ def home_photo(context: template.Context, name: str, css: str = "", eager: bool 
     if css:
         attrs.append(f'class="{escape(css)}"')
     return mark_safe(f"<img {' '.join(attrs)}>")
+
+
+@register.simple_tag(takes_context=True)
+def home_photo(context: template.Context, name: str, css: str = "", eager: bool = False) -> SafeString:
+    """
+    A home page photo, served from HOME_MEDIA_CDN when set, with lazy loading.
+
+    The hero photo is eager and high priority; every other photo is lazy.
+    """
+    from apps.common.home_media import PHOTOS
+
+    lang = context.get("lang", settings.FG_DEFAULT_LANG)
+    return _photo_img(PHOTOS[name], "img/home", settings.HOME_MEDIA_CDN, lang, css, eager)
+
+
+@register.simple_tag(takes_context=True)
+def crop_photo(context: template.Context, slug: str, css: str = "", eager: bool = False) -> SafeString:
+    """
+    The photo for a crop profile (by slug), served from CROP_MEDIA_CDN when set.
+
+    Lazy unless eager is set (the lot page photo, visible at load). A crop
+    without a photo renders nothing.
+    """
+    from apps.common.home_media import CROP_PHOTOS
+
+    photo = CROP_PHOTOS.get(slug)
+    if photo is None:
+        return mark_safe("")
+    lang = context.get("lang", settings.FG_DEFAULT_LANG)
+    return _photo_img(photo, "img/crops", settings.CROP_MEDIA_CDN, lang, css, eager)

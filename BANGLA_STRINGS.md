@@ -2,7 +2,7 @@
 
 Every Bangla text the interface shows, with the English for context. Generated on 9 Dec 2026 from apps/common/i18n.py, the seed data and the answer prompt glossary. Text in braces, such as {low}, is filled in by the app; keep it unchanged. Send corrections by key.
 
-## Interface strings (375 keys, apps/common/i18n.py)
+## Interface strings (393 keys, apps/common/i18n.py)
 
 | Key | Bangla | English |
 |---|---|---|
@@ -27,7 +27,7 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | home_cta_register | বিনামূল্যে নিবন্ধন করুন | Register for free |
 | home_welcome | স্বাগতম, {name}। | Welcome, {name}. |
 | home_hero_gauge_title | উদাহরণ | Example |
-| home_hero_gauge_caption | লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস। হিসাবটি আসল ইঞ্জিনের, আবহাওয়াটি নমুনা। | Red tomato, {hours} hours after harvest, at a constant 25 C. The figures come from the real engine; the weather is a sample. |
+| home_hero_gauge_caption | লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস। হিসাবটি আসল ইঞ্জিনের, আবহাওয়াটি নমুনা। | Red tomato, {hours} hours after harvest, at a constant 25°C. The figures come from the real engine; the weather is a sample. |
 | home_stats_title | কিছু তথ্য | Facts |
 | stat_loss_value | ১৭ থেকে ৩২% | 17 to 32% |
 | stat_loss_label | বাংলাদেশে ফল ও সবজির ফসল-পরবর্তী ক্ষতি, FAO-র হিসাবে | Post-harvest loss of fruit and vegetables in Bangladesh, by FAO figures |
@@ -58,9 +58,9 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | tab_board_text | তালিকায় দেওয়া লট ক্রেতারা বাকি সময়সহ দেখেন। কৃষক অনুরোধ গ্রহণ করলে তবেই দুজনের ফোন নম্বর দেখা যায়। | Buyers see listed lots with the time left. Phone numbers are shown only after the farmer accepts a request. |
 | tab_advice_text | ফসল রাখা নিয়ে প্রশ্ন করুন। উত্তর আসে কেবল সূচিভুক্ত নথি থেকে, প্রতিটি উৎসের নাম আর পাতার নম্বরসহ। | Ask how to keep your produce. Answers come only from the indexed documents, with each source and page number. |
 | tab_register_cta | নিবন্ধন করে ব্যবহার করুন | Register to use it |
-| preview_plan_caption | {qty} কেজি লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস, নমুনা দাম ও খরচ। | {qty} kg red tomato, {hours} hours after harvest, a constant 25 C, sample prices and costs. |
+| preview_plan_caption | {qty} কেজি লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস, নমুনা দাম ও খরচ। | {qty} kg red tomato, {hours} hours after harvest, a constant 25°C, sample prices and costs. |
 | preview_plan_net | নিট {net} টাকা | Net Tk {net} |
-| preview_board_note | নমুনা লট, সারাক্ষণ ২৮ ডিগ্রি সেলসিয়াস ধরে হিসাব। আসল তালিকায় প্রতিটি জেলার আবহাওয়া ব্যবহার হয়। | A sample lot, calculated at a constant 28 C. The real board uses each district's weather. |
+| preview_board_note | নমুনা লট, সারাক্ষণ ২৮ ডিগ্রি সেলসিয়াস ধরে হিসাব। আসল তালিকায় প্রতিটি জেলার আবহাওয়া ব্যবহার হয়। | A sample lot, calculated at a constant 28°C. The real board uses each district's weather. |
 | preview_advice_docs | উত্তর আসে {n}টি সূচিভুক্ত নথি থেকে, যেমন: | Answers come from {n} indexed documents, such as: |
 | preview_advice_not_found | নথিতে উত্তর না থাকলে ফসলঘড়ি সরাসরি তা জানায়, অনুমান করে উত্তর বানায় না। | If the documents do not cover a question, FosholGhori says so instead of guessing. |
 | aud_title | কার জন্য | Who it is for |
@@ -77,7 +77,7 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | evidence_names_label | উৎসের প্রতিষ্ঠান | Source organisations |
 | evidence_figures | সংখ্যা ও মানের উৎস | Sources of figures and values |
 | evidence_bau | বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের ফসল-পরবর্তী ক্ষতির গবেষণা (হাসান, চৌধুরী ও আখতার), UNB-র প্রতিবেদন প্রকাশিত: | Bangladesh Agricultural University post-harvest loss study (Hassan, Chowdhury and Akhter), reported by UNB in |
-| evidence_docs | উৎসসহ পরামর্শের নথি | Documents behind the cited advice |
+| evidence_docs_count | উৎসসহ পরামর্শের নথি ({n}টি) | Documents behind the cited advice ({n}) |
 | faq_title | সাধারণ প্রশ্ন | Questions |
 | faq_q1 | ফসলঘড়ি কি বিনামূল্যে? | Is FosholGhori free? |
 | faq_a1 | হ্যাঁ। এটি একটি অবাণিজ্যিক প্রতিযোগিতা প্রকল্প, ব্যবহারে কোনো টাকা লাগে না। | Yes. It is a non commercial competition project and costs nothing to use. |
@@ -93,11 +93,22 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | cta_text | দ্রুত হিসাবের জন্য লগইন লাগে না। লট তালিকায় দিতে বা পরামর্শ পেতে নিবন্ধন করুন। | The quick check needs no login. Register to list lots or to ask for advice. |
 | footer_photos | ছবি | Photos |
 | footer_photo_via | উইকিমিডিয়া কমন্স থেকে | via Wikimedia Commons |
+| footer_credits | উৎস ও কৃতজ্ঞতা | Sources and credits |
+| footer_nav | ফুটারের লিংক | Footer links |
+| footer_copyright | © ২০২৬ ফসলঘড়ি | © 2026 FosholGhori |
+| attribution_cc | CC BY 4.0 | CC BY 4.0 |
 | photo_tomatoes | স্তূপ করা লাল টমেটো | A pile of red tomatoes |
 | photo_paddy | গ্রামের সবুজ ধানক্ষেতের মাঝ দিয়ে সরু মেঠোপথ | A narrow path through green paddy fields in a village |
 | photo_kanaighat | ওপর থেকে দেখা কানাইঘাটের নদীতীরের সবজির হাট, ঝুড়িভর্তি টমেটো, বেগুন আর নৌকা | Kanaighat riverside vegetable market seen from above, with baskets of tomato and brinjal and boats |
 | photo_brinjal | ঢাকার বাজারে বিক্রির জন্য সাজানো বেগুন | Brinjal on sale at a Dhaka market |
 | photo_gourd | ঢাকার বাজারে দড়িতে বাঁধা লাউ আর শাক | Bottle gourds tied with string and leafy greens at a Dhaka market |
+| photo_crop_tomato_green | ঝুড়িতে স্তূপ করা কাঁচা সবুজ টমেটো | Mature green tomatoes piled in a basket |
+| photo_crop_tomato_red | স্তূপ করা লাল টমেটো | A pile of red tomatoes |
+| photo_crop_brinjal | বাজারে সাজানো লম্বা বেগুন | Long brinjals stacked at a market |
+| photo_crop_cabbage | খেতে বাড়ন্ত একটি বাঁধাকপি, ওপর থেকে দেখা | A cabbage head growing in a garden, seen from above |
+| photo_crop_cauliflower | খেতে পাতার মাঝে একটি সাদা ফুলকপি | A white cauliflower head among its leaves in a garden |
+| photo_crop_banana | কাঠের ওপর এক ছড়া পাকা সবরী কলা | A hand of ripe sabri bananas on a wooden surface |
+| photo_crop_papaya | গাছে ঝুলে থাকা তিনটি কাঁচা পেঁপে | Three green papayas hanging on the tree |
 | photo_harvest_boat | সুরমা নদীতে ফুলকপি আর বাঁধাকপি বোঝাই নৌকা, ওপর থেকে দেখা | A boat loaded with cauliflower and cabbage on the Surma river, seen from above |
 | nav_quick | দ্রুত হিসাব | Quick check |
 | quick_title | ফসল কত সময় ভালো থাকবে? | How long will your produce stay good? |
@@ -114,24 +125,24 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | help_hours | ০ থেকে {max} এর মধ্যে | From 0 to {max} |
 | err_hours | ০ থেকে {max} এর মধ্যে একটি পূর্ণ সংখ্যা দিন। | Enter a whole number from 0 to {max}. |
 | field_storage | কোথায় রাখা আছে | Where it is kept |
-| storage_shade | ছায়ায় ({offset} ডিগ্রি) | Shade ({offset} C) |
-| storage_open_sun | খোলা রোদে ({offset} ডিগ্রি) | Open sun ({offset} C) |
-| storage_closed_vehicle | বন্ধ গাড়িতে ({offset} ডিগ্রি) | Closed vehicle ({offset} C) |
-| storage_assumption | রাখার জায়গার জন্য বাতাসের তাপমাত্রার সাথে {offset} ডিগ্রি যোগ করা হয়েছে। এটি অনুমান, মাপা মান নয়। | {offset} C is added to the air temperature for where it is kept. This is an assumption, not a measured value. |
+| storage_shade | ছায়ায় ({offset} ডিগ্রি) | Shade ({offset}°C) |
+| storage_open_sun | খোলা রোদে ({offset} ডিগ্রি) | Open sun ({offset}°C) |
+| storage_closed_vehicle | বন্ধ গাড়িতে ({offset} ডিগ্রি) | Closed vehicle ({offset}°C) |
+| storage_assumption | রাখার জায়গার জন্য বাতাসের তাপমাত্রার সাথে {offset} ডিগ্রি যোগ করা হয়েছে। এটি অনুমান, মাপা মান নয়। | {offset}°C is added to the air temperature for where it is kept. This is an assumption, not a measured value. |
 | weather_label | আবহাওয়ার উৎস | Weather source |
 | weather_forecast | পূর্বাভাস: {district} জেলার প্রতি ঘণ্টার তাপমাত্রা (গত {past} দিন ও আগামী {days} দিন)। | Forecast: hourly temperature for {district} district (past {past} days and next {days} days). |
 | weather_fallback | বিকল্প: পূর্বাভাস পাওয়া যায়নি। {division} বিভাগের মৌসুমি গড় তাপমাত্রা (২০১৫ থেকে ২০২৪) ধরা হয়েছে। | Fallback: the forecast was unavailable. The seasonal average for {division} division (2015 to 2024) is used. |
 | attribution_openmeteo | আবহাওয়ার তথ্য: Open-Meteo.com | Weather data by Open-Meteo.com |
 | attribution_licence | লাইসেন্স CC BY 4.0 | Licence CC BY 4.0 |
 | attribution_seasonal | মৌসুমি গড় আমরা Open-Meteo-র ঐতিহাসিক তথ্য (ERA5, Copernicus) থেকে মাসভিত্তিক গড় করে বানিয়েছি। | Seasonal averages are monthly means we computed from Open-Meteo historical data (ERA5, Copernicus). |
-| warn_chilling | এই ফসলের নিরাপদ সর্বনিম্ন তাপমাত্রা {min} ডিগ্রি সেলসিয়াস। এর নিচে ঠান্ডায় ক্ষতি হতে পারে, তাই ঠান্ডা সময়ে আয়ু বাড়ানো হয়নি। | The lowest safe temperature for this crop is {min} C. Below it chilling injury can occur, so cold hours do not extend life here. |
+| warn_chilling | এই ফসলের নিরাপদ সর্বনিম্ন তাপমাত্রা {min} ডিগ্রি সেলসিয়াস। এর নিচে ঠান্ডায় ক্ষতি হতে পারে, তাই ঠান্ডা সময়ে আয়ু বাড়ানো হয়নি। | The lowest safe temperature for this crop is {min}°C. Below it chilling injury can occur, so cold hours do not extend life here. |
 | note_cabbage | সতর্কতা: বাঁধাকপির FAO আয়ু (১৫০ থেকে ১৮০ দিন) হিমাগারের হিসাব। সাধারণ তাপমাত্রায় এই অনুমান সম্ভবত বেশি লম্বা। নিজে দেখে সিদ্ধান্ত নিন। | Caution: the FAO life for cabbage (150 to 180 days) is a cold storage figure. At ordinary temperatures this estimate is probably too long. Check the produce yourself. |
-| warn_clamped | কিছু ঘণ্টার তাপমাত্রা ০ থেকে ৪০ ডিগ্রির বাইরে ছিল। হিসাবে কাছের সীমাটি ধরা হয়েছে। | Some hours were outside 0 to 40 C. The nearest limit was used. |
+| warn_clamped | কিছু ঘণ্টার তাপমাত্রা ০ থেকে ৪০ ডিগ্রির বাইরে ছিল। হিসাবে কাছের সীমাটি ধরা হয়েছে। | Some hours were outside 0 to 40°C. The nearest limit was used. |
 | method_title | হিসাবের পদ্ধতি ও সীমা | Method and limits |
 | method_rate | তাপমাত্রা বাড়লে ফসল দ্রুত নষ্ট হয়। এই হার FAO বুলেটিন ১৫২, টেবিল ১ থেকে নেওয়া। টেবিলটি ঠান্ডায় ক্ষতি হয় না এমন ফসলের জন্য, তাই এখানে এটি আনুমানিক। | Produce spoils faster when it is warmer. The rate comes from FAO Bulletin 152, Table 1. That table is for produce that is not chilling sensitive, so here it is an approximation. |
-| method_crop | এই ফসল {ref_low} থেকে {ref_high} ডিগ্রিতে {life_low} থেকে {life_high} দিন ভালো থাকে (FAO বুলেটিন ১৫১, টেবিল ৫)। কম সংখ্যাটি কম আয়ু ধরে, বেশি সংখ্যাটি বেশি আয়ু ধরে। | This crop keeps {life_low} to {life_high} days at {ref_low} to {ref_high} C (FAO Bulletin 151, Table 5). The low figure uses the shorter life, the high figure the longer one. |
+| method_crop | এই ফসল {ref_low} থেকে {ref_high} ডিগ্রিতে {life_low} থেকে {life_high} দিন ভালো থাকে (FAO বুলেটিন ১৫১, টেবিল ৫)। কম সংখ্যাটি কম আয়ু ধরে, বেশি সংখ্যাটি বেশি আয়ু ধরে। | This crop keeps {life_low} to {life_high} days at {ref_low} to {ref_high}°C (FAO Bulletin 151, Table 5). The low figure uses the shorter life, the high figure the longer one. |
 | method_risk | ঝুঁকি কম আয়ু ধরে: আয়ুর {tight}% এর কম গেলে নিরাপদ, {tight}% থেকে {unsafe}% সময় কম, {unsafe}% এর বেশি ঝুঁকিপূর্ণ। এই সীমাগুলো আমাদের নকশার সিদ্ধান্ত। | Risk uses the shorter life: under {tight}% of life used is Safe, {tight}% to {unsafe}% is Tight, over {unsafe}% is Unsafe. These limits are design choices. |
-| method_offsets | রাখার জায়গার জন্য যোগ: ছায়া {shade}, খোলা রোদ {sun}, বন্ধ গাড়ি {vehicle} ডিগ্রি। এগুলো অনুমান। | Added for where it is kept: shade {shade}, open sun {sun}, closed vehicle {vehicle} C. These are assumptions. |
+| method_offsets | রাখার জায়গার জন্য যোগ: ছায়া {shade}, খোলা রোদ {sun}, বন্ধ গাড়ি {vehicle} ডিগ্রি। এগুলো অনুমান। | Added for where it is kept: shade {shade}, open sun {sun}, closed vehicle {vehicle}°C. These are assumptions. |
 | method_limits | যা ধরা হয়নি: আর্দ্রতা, জাত, আঘাত, রোগ, ইথিলিন। পূর্বাভাসের পরের সময়ে শেষ পূর্ণ দিনটি আবার ধরা হয়েছে। | Not modelled: humidity, variety, damage, disease, ethylene. Beyond the forecast, the last full day is repeated. |
 | method_sources | উৎস | Sources |
 | source_fao_151 | FAO বুলেটিন ১৫১, টেবিল ৫ (সংরক্ষণ তাপমাত্রা ও আয়ু) | FAO Bulletin 151, Table 5 (storage temperature and life) |
@@ -170,6 +181,8 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | status_reserved | সংরক্ষিত | Reserved |
 | status_closed | বন্ধ | Closed |
 | msg_lot_saved | লট সংরক্ষণ হয়েছে। | Lot saved. |
+| msg_lot_saved_draft | লট খসড়া হিসেবে সংরক্ষণ হয়েছে। ক্রেতারা এখনো এটি দেখতে পাচ্ছেন না; দেখাতে "ক্রেতাদের জন্য তালিকায় দিন" চাপুন। | Lot saved as a draft. Buyers cannot see it yet; press "List for buyers" to show it to them. |
+| status_draft_hidden | খসড়া, ক্রেতারা দেখতে পাচ্ছেন না | Draft, not visible to buyers |
 | msg_lot_closed | লট বন্ধ করা হয়েছে। | Lot closed. |
 | msg_lot_is_closed | বন্ধ করা লট বদলানো যায় না। | A closed lot cannot be changed. |
 | msg_farmers_only | এই পাতা শুধু কৃষকদের জন্য। | This page is for farmers only. |
@@ -301,9 +314,6 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | demo_intro | নমুনা অ্যাকাউন্ট দিয়ে লগইন করুন। এতে নমুনা লট আছে। | Log in with a sample account. It has sample lots. |
 | demo_farmer | নমুনা কৃষক হিসেবে ঢুকুন | Log in as sample farmer |
 | demo_buyer | নমুনা ক্রেতা হিসেবে ঢুকুন | Log in as sample buyer |
-| footer_sources | উৎস | Sources |
-| footer_licence | সোর্স কোড MIT লাইসেন্সে। | Source code under the MIT licence. |
-| footer_noncommercial | অবাণিজ্যিক প্রতিযোগিতা প্রকল্প। | A non commercial competition project. |
 | login_title | লগইন | Log in |
 | login_intro | আপনার ব্যবহারকারী নাম আর পাসওয়ার্ড দিন। | Enter your username and password. |
 | login_submit | লগইন করুন | Log in |
@@ -339,12 +349,17 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | countdown_about | প্রায় {n} ঘণ্টা বাকি | About {n} hours left |
 | gauge_sr_single | তোলার পর {elapsed} ঘণ্টা পার হয়েছে। আরও প্রায় {n} ঘণ্টা ভালো থাকতে পারে। ঝুঁকি: {risk}। | {elapsed} hours have passed since harvest. It may stay good for about {n} more hours. Risk: {risk}. |
 | hours_short | {n} ঘণ্টা | {n} h |
+| result_time_left | আনুমানিক বাকি সময় | Estimated time left |
+| result_figure_range | {low} থেকে {high} | {low} to {high} |
+| result_figure_single | প্রায় {n} | About {n} |
+| unit_hours | ঘণ্টা | hours |
+| rec_highest_safe | ঝুঁকিপূর্ণ নয় এমন বিকল্পগুলোর মধ্যে সর্বোচ্চ নিট আয় | Highest net among safe options |
 | gauge_used | পার হয়েছে | Used |
 | gauge_now | এখন | Now |
 | gauge_range | নষ্ট হওয়ার সম্ভাব্য সময় | Likely spoilage window |
 | gauge_left | নিশ্চিত বাকি | Surely left |
 | gauge_sr | তোলার পর {elapsed} ঘণ্টা পার হয়েছে। আরও {low} থেকে {high} ঘণ্টা ভালো থাকতে পারে। ঝুঁকি: {risk}। | {elapsed} hours have passed since harvest. It may stay good for {low} to {high} more hours. Risk: {risk}. |
-| gauge_sample_caption | লাল টমেটো, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস। | Red tomato at a constant 25 C. |
+| gauge_sample_caption | লাল টমেটো, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস। | Red tomato at a constant 25°C. |
 | sg_title | স্টাইলগাইড | Style guide |
 | sg_intro | সব উপাদান এক পাতায়। শুধু ডেভেলপমেন্টে দেখা যায়। | Every component on one page. Visible in development only. |
 | sg_buttons | বোতাম | Buttons |
@@ -359,6 +374,9 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | sg_step | ধাপ | Step |
 | sg_chips | ফসল বাছাইয়ের চিপ | Crop chips |
 | sg_home | হোম পাতার উপাদান | Home page parts |
+| sg_type_colour | টাইপোগ্রাফি ও রং | Typography and colour |
+| sg_palette | রঙের তালিকা | Palette |
+| sg_type_sample | লেখার নমুনা | Type sample |
 | sg_lang_toggle | ভাষা বদল | Language toggle |
 | btn_save | সংরক্ষণ করুন | Save |
 | btn_cancel | বাতিল | Cancel |

@@ -2,6 +2,7 @@
 {% load ui %}
 {% block title %}{{ lot.crop|local_name:lang }} | {% t "site_name" %}{% endblock %}
 {% block content %}
+{% crop_photo lot.crop.slug "mb-6 aspect-[4/3] w-full max-w-md rounded-photo object-cover" eager=True %}
 {% t "lot_detail_title" crop=lot.crop|local_name:lang qty=lot.quantity_kg|floatformat:"-1" as title %}
 {% t "lot_detail_subtitle" district=lot.district|local_name:lang age=age as subtitle %}
 {% include "components/page_header.html" with title=title subtitle=subtitle %}
@@ -16,8 +17,9 @@
 </div>
 
 {% if lot.status == "draft" %}
-  <form method="post" action="{% url 'lot_publish' lot.pk %}" class="mb-8 max-w-2xl space-y-2 rounded border border-line bg-surface p-4">
+  <form method="post" action="{% url 'lot_publish' lot.pk %}" class="mb-8 max-w-2xl space-y-3 rounded border border-primary bg-surface p-4">
     {% csrf_token %}
+    <p class="flex items-center gap-2 font-semibold">{% icon "info" "h-5 w-5 text-primary" %}{% t "status_draft_hidden" %}</p>
     <p class="text-muted">{% t "lot_publish_help" %}</p>
     {% t "lot_publish" as publish_label %}
     {% include "components/button.html" with label=publish_label type="submit" icon_name="sprout" %}

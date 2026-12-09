@@ -1,5 +1,6 @@
 """Phase 3 tests: lot permissions, validation bounds, the rescue plan view and the dashboard."""
 
+import re
 from datetime import timedelta
 from unittest import mock
 
@@ -235,6 +236,33 @@ class RescuePlanViewTests(LotTestCase):
         self.assertTrue(plan["all_unsafe"])
         self.assertTrue(plan["rows"][0]["recommended"])
         self.assertEqual(plan["reason"], STRINGS["rec_all_unsafe"]["bn"])
+        # The ledger marks no Unsafe row as recommended; the reason line says to sell now.
+        self.assertNotContains(response, STRINGS["rec_highest_safe"]["bn"])
+        self.assertNotContains(response, "border-l-4 border-primary")
+
+    def test_ledger_marks_recommended_row_and_scales_bars(self):
+        lot = self.make_lot()
+        response = self.client.post(f"/lots/{lot.pk}/plan/", self.plan_post(), headers={"HX-Request": "true"})
+        rows = response.context["plan"]["rows"]
+        # nets 3,600, 3,800 and 4,400: bars are scaled to the largest
+        self.assertEqual([r["bar_pct"] for r in rows], [82, 86, 100])
+        html = response.content.decode()
+        self.assertEqual(html.count(STRINGS["rec_highest_safe"]["bn"]), 1)
+        self.assertEqual(html.count("border-l-4 border-primary"), 1)
+        self.assertIn('<ol class="divide-y divide-line">', html)
+        self.assertNotIn("<table", html)
+        self.assertNotIn('class="alert', html)
+
+    def test_lot_page_starts_with_the_crop_photo(self):
+        lot = self.make_lot()
+        html = self.client.get(f"/lots/{lot.pk}/").content.decode()
+        main = html[html.index('id="main"'):]
+        self.assertTrue(main.index('/static/img/crops/') < main.index("<h1"))
+        # Visible at load, so eager; every other crop photo stays lazy.
+        top = re.search(r'<img src="/static/img/crops/[^>]*>', main).group(0)
+        self.assertIn('loading="eager" fetchpriority="high"', top)
+        # 4:3 like every crop photo frame, so a portrait photo is not cut to a thin band.
+        self.assertIn("aspect-[4/3]", top)
 
     def test_cabbage_note_on_lot_page(self):
         lot = self.make_lot(crop=Crop.objects.get(slug="cabbage"))
@@ -295,7 +323,7 @@ class SingleFigureTests(TestCase):
     def test_one_figure_and_no_window(self):
         response = self.get("bn")
         # 1.98 days at 25 C is about 48 hours
-        self.assertContains(response, "প্রায় ৪৮ ঘণ্টা বাকি")
+        self.assertContains(response, "প্রায় ৪৮</span>")
         self.assertContains(response, "আরও প্রায় ৪৮ ঘণ্টা ভালো থাকতে পারে")
         self.assertNotContains(response, "থেকে ৪৮ ঘণ্টা")
         self.assertNotContains(response, 'class="gauge-window')
@@ -303,7 +331,7 @@ class SingleFigureTests(TestCase):
 
     def test_english(self):
         response = self.get("en")
-        self.assertContains(response, "About 48 hours left")
+        self.assertContains(response, "About 48</span>")
         self.assertContains(response, "It may stay good for about 48 more hours")
         self.assertNotContains(response, 'class="gauge-window')
 

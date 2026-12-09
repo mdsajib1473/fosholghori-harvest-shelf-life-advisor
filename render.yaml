@@ -44,3 +44,5 @@ services:
         value: "0.855"
       - key: HOME_MEDIA_CDN
         sync: false
+      - key: CROP_MEDIA_CDN
+        sync: false

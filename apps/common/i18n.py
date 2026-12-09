@@ -41,7 +41,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "home_hero_gauge_title": {"bn": "উদাহরণ", "en": "Example"},
     "home_hero_gauge_caption": {
         "bn": "লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস। হিসাবটি আসল ইঞ্জিনের, আবহাওয়াটি নমুনা।",
-        "en": "Red tomato, {hours} hours after harvest, at a constant 25 C. The figures come from the real engine; the weather is a sample.",
+        "en": "Red tomato, {hours} hours after harvest, at a constant 25°C. The figures come from the real engine; the weather is a sample.",
     },
     "home_stats_title": {"bn": "কিছু তথ্য", "en": "Facts"},
     "stat_loss_value": {"bn": "১৭ থেকে ৩২%", "en": "17 to 32%"},
@@ -109,12 +109,12 @@ STRINGS: dict[str, dict[str, str]] = {
     "tab_register_cta": {"bn": "নিবন্ধন করে ব্যবহার করুন", "en": "Register to use it"},
     "preview_plan_caption": {
         "bn": "{qty} কেজি লাল টমেটো, তোলার পর {hours} ঘণ্টা, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস, নমুনা দাম ও খরচ।",
-        "en": "{qty} kg red tomato, {hours} hours after harvest, a constant 25 C, sample prices and costs.",
+        "en": "{qty} kg red tomato, {hours} hours after harvest, a constant 25°C, sample prices and costs.",
     },
     "preview_plan_net": {"bn": "নিট {net} টাকা", "en": "Net Tk {net}"},
     "preview_board_note": {
         "bn": "নমুনা লট, সারাক্ষণ ২৮ ডিগ্রি সেলসিয়াস ধরে হিসাব। আসল তালিকায় প্রতিটি জেলার আবহাওয়া ব্যবহার হয়।",
-        "en": "A sample lot, calculated at a constant 28 C. The real board uses each district's weather.",
+        "en": "A sample lot, calculated at a constant 28°C. The real board uses each district's weather.",
     },
     "preview_advice_docs": {"bn": "উত্তর আসে {n}টি সূচিভুক্ত নথি থেকে, যেমন:", "en": "Answers come from {n} indexed documents, such as:"},
     "preview_advice_not_found": {
@@ -146,7 +146,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "bn": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের ফসল-পরবর্তী ক্ষতির গবেষণা (হাসান, চৌধুরী ও আখতার), UNB-র প্রতিবেদন প্রকাশিত:",
         "en": "Bangladesh Agricultural University post-harvest loss study (Hassan, Chowdhury and Akhter), reported by UNB in",
     },
-    "evidence_docs": {"bn": "উৎসসহ পরামর্শের নথি", "en": "Documents behind the cited advice"},
+    "evidence_docs_count": {"bn": "উৎসসহ পরামর্শের নথি ({n}টি)", "en": "Documents behind the cited advice ({n})"},
     # Home page: FAQ
     "faq_title": {"bn": "সাধারণ প্রশ্ন", "en": "Questions"},
     "faq_q1": {"bn": "ফসলঘড়ি কি বিনামূল্যে?", "en": "Is FosholGhori free?"},
@@ -182,6 +182,10 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "footer_photos": {"bn": "ছবি", "en": "Photos"},
     "footer_photo_via": {"bn": "উইকিমিডিয়া কমন্স থেকে", "en": "via Wikimedia Commons"},
+    "footer_credits": {"bn": "উৎস ও কৃতজ্ঞতা", "en": "Sources and credits"},
+    "footer_nav": {"bn": "ফুটারের লিংক", "en": "Footer links"},
+    "footer_copyright": {"bn": "© ২০২৬ ফসলঘড়ি", "en": "© 2026 FosholGhori"},
+    "attribution_cc": {"bn": "CC BY 4.0", "en": "CC BY 4.0"},
     "photo_tomatoes": {"bn": "স্তূপ করা লাল টমেটো", "en": "A pile of red tomatoes"},
     "photo_paddy": {"bn": "গ্রামের সবুজ ধানক্ষেতের মাঝ দিয়ে সরু মেঠোপথ", "en": "A narrow path through green paddy fields in a village"},
     "photo_kanaighat": {
@@ -190,6 +194,13 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "photo_brinjal": {"bn": "ঢাকার বাজারে বিক্রির জন্য সাজানো বেগুন", "en": "Brinjal on sale at a Dhaka market"},
     "photo_gourd": {"bn": "ঢাকার বাজারে দড়িতে বাঁধা লাউ আর শাক", "en": "Bottle gourds tied with string and leafy greens at a Dhaka market"},
+    "photo_crop_tomato_green": {"bn": "ঝুড়িতে স্তূপ করা কাঁচা সবুজ টমেটো", "en": "Mature green tomatoes piled in a basket"},
+    "photo_crop_tomato_red": {"bn": "স্তূপ করা লাল টমেটো", "en": "A pile of red tomatoes"},
+    "photo_crop_brinjal": {"bn": "বাজারে সাজানো লম্বা বেগুন", "en": "Long brinjals stacked at a market"},
+    "photo_crop_cabbage": {"bn": "খেতে বাড়ন্ত একটি বাঁধাকপি, ওপর থেকে দেখা", "en": "A cabbage head growing in a garden, seen from above"},
+    "photo_crop_cauliflower": {"bn": "খেতে পাতার মাঝে একটি সাদা ফুলকপি", "en": "A white cauliflower head among its leaves in a garden"},
+    "photo_crop_banana": {"bn": "কাঠের ওপর এক ছড়া পাকা সবরী কলা", "en": "A hand of ripe sabri bananas on a wooden surface"},
+    "photo_crop_papaya": {"bn": "গাছে ঝুলে থাকা তিনটি কাঁচা পেঁপে", "en": "Three green papayas hanging on the tree"},
     "photo_harvest_boat": {
         "bn": "সুরমা নদীতে ফুলকপি আর বাঁধাকপি বোঝাই নৌকা, ওপর থেকে দেখা",
         "en": "A boat loaded with cauliflower and cabbage on the Surma river, seen from above",
@@ -222,12 +233,12 @@ STRINGS: dict[str, dict[str, str]] = {
     "help_hours": {"bn": "০ থেকে {max} এর মধ্যে", "en": "From 0 to {max}"},
     "err_hours": {"bn": "০ থেকে {max} এর মধ্যে একটি পূর্ণ সংখ্যা দিন।", "en": "Enter a whole number from 0 to {max}."},
     "field_storage": {"bn": "কোথায় রাখা আছে", "en": "Where it is kept"},
-    "storage_shade": {"bn": "ছায়ায় ({offset} ডিগ্রি)", "en": "Shade ({offset} C)"},
-    "storage_open_sun": {"bn": "খোলা রোদে ({offset} ডিগ্রি)", "en": "Open sun ({offset} C)"},
-    "storage_closed_vehicle": {"bn": "বন্ধ গাড়িতে ({offset} ডিগ্রি)", "en": "Closed vehicle ({offset} C)"},
+    "storage_shade": {"bn": "ছায়ায় ({offset} ডিগ্রি)", "en": "Shade ({offset}°C)"},
+    "storage_open_sun": {"bn": "খোলা রোদে ({offset} ডিগ্রি)", "en": "Open sun ({offset}°C)"},
+    "storage_closed_vehicle": {"bn": "বন্ধ গাড়িতে ({offset} ডিগ্রি)", "en": "Closed vehicle ({offset}°C)"},
     "storage_assumption": {
         "bn": "রাখার জায়গার জন্য বাতাসের তাপমাত্রার সাথে {offset} ডিগ্রি যোগ করা হয়েছে। এটি অনুমান, মাপা মান নয়।",
-        "en": "{offset} C is added to the air temperature for where it is kept. This is an assumption, not a measured value.",
+        "en": "{offset}°C is added to the air temperature for where it is kept. This is an assumption, not a measured value.",
     },
     "weather_label": {"bn": "আবহাওয়ার উৎস", "en": "Weather source"},
     "weather_forecast": {
@@ -246,7 +257,7 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "warn_chilling": {
         "bn": "এই ফসলের নিরাপদ সর্বনিম্ন তাপমাত্রা {min} ডিগ্রি সেলসিয়াস। এর নিচে ঠান্ডায় ক্ষতি হতে পারে, তাই ঠান্ডা সময়ে আয়ু বাড়ানো হয়নি।",
-        "en": "The lowest safe temperature for this crop is {min} C. Below it chilling injury can occur, so cold hours do not extend life here.",
+        "en": "The lowest safe temperature for this crop is {min}°C. Below it chilling injury can occur, so cold hours do not extend life here.",
     },
     "note_cabbage": {
         "bn": "সতর্কতা: বাঁধাকপির FAO আয়ু (১৫০ থেকে ১৮০ দিন) হিমাগারের হিসাব। সাধারণ তাপমাত্রায় এই অনুমান সম্ভবত বেশি লম্বা। নিজে দেখে সিদ্ধান্ত নিন।",
@@ -254,7 +265,7 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "warn_clamped": {
         "bn": "কিছু ঘণ্টার তাপমাত্রা ০ থেকে ৪০ ডিগ্রির বাইরে ছিল। হিসাবে কাছের সীমাটি ধরা হয়েছে।",
-        "en": "Some hours were outside 0 to 40 C. The nearest limit was used.",
+        "en": "Some hours were outside 0 to 40°C. The nearest limit was used.",
     },
     "method_title": {"bn": "হিসাবের পদ্ধতি ও সীমা", "en": "Method and limits"},
     "method_rate": {
@@ -263,7 +274,7 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "method_crop": {
         "bn": "এই ফসল {ref_low} থেকে {ref_high} ডিগ্রিতে {life_low} থেকে {life_high} দিন ভালো থাকে (FAO বুলেটিন ১৫১, টেবিল ৫)। কম সংখ্যাটি কম আয়ু ধরে, বেশি সংখ্যাটি বেশি আয়ু ধরে।",
-        "en": "This crop keeps {life_low} to {life_high} days at {ref_low} to {ref_high} C (FAO Bulletin 151, Table 5). The low figure uses the shorter life, the high figure the longer one.",
+        "en": "This crop keeps {life_low} to {life_high} days at {ref_low} to {ref_high}°C (FAO Bulletin 151, Table 5). The low figure uses the shorter life, the high figure the longer one.",
     },
     "method_risk": {
         "bn": "ঝুঁকি কম আয়ু ধরে: আয়ুর {tight}% এর কম গেলে নিরাপদ, {tight}% থেকে {unsafe}% সময় কম, {unsafe}% এর বেশি ঝুঁকিপূর্ণ। এই সীমাগুলো আমাদের নকশার সিদ্ধান্ত।",
@@ -271,7 +282,7 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "method_offsets": {
         "bn": "রাখার জায়গার জন্য যোগ: ছায়া {shade}, খোলা রোদ {sun}, বন্ধ গাড়ি {vehicle} ডিগ্রি। এগুলো অনুমান।",
-        "en": "Added for where it is kept: shade {shade}, open sun {sun}, closed vehicle {vehicle} C. These are assumptions.",
+        "en": "Added for where it is kept: shade {shade}, open sun {sun}, closed vehicle {vehicle}°C. These are assumptions.",
     },
     "method_limits": {
         "bn": "যা ধরা হয়নি: আর্দ্রতা, জাত, আঘাত, রোগ, ইথিলিন। পূর্বাভাসের পরের সময়ে শেষ পূর্ণ দিনটি আবার ধরা হয়েছে।",
@@ -315,6 +326,11 @@ STRINGS: dict[str, dict[str, str]] = {
     "status_reserved": {"bn": "সংরক্ষিত", "en": "Reserved"},
     "status_closed": {"bn": "বন্ধ", "en": "Closed"},
     "msg_lot_saved": {"bn": "লট সংরক্ষণ হয়েছে।", "en": "Lot saved."},
+    "msg_lot_saved_draft": {
+        "bn": "লট খসড়া হিসেবে সংরক্ষণ হয়েছে। ক্রেতারা এখনো এটি দেখতে পাচ্ছেন না; দেখাতে \"ক্রেতাদের জন্য তালিকায় দিন\" চাপুন।",
+        "en": "Lot saved as a draft. Buyers cannot see it yet; press \"List for buyers\" to show it to them.",
+    },
+    "status_draft_hidden": {"bn": "খসড়া, ক্রেতারা দেখতে পাচ্ছেন না", "en": "Draft, not visible to buyers"},
     "msg_lot_closed": {"bn": "লট বন্ধ করা হয়েছে।", "en": "Lot closed."},
     "msg_lot_is_closed": {"bn": "বন্ধ করা লট বদলানো যায় না।", "en": "A closed lot cannot be changed."},
     "msg_farmers_only": {"bn": "এই পাতা শুধু কৃষকদের জন্য।", "en": "This page is for farmers only."},
@@ -502,9 +518,6 @@ STRINGS: dict[str, dict[str, str]] = {
     "demo_farmer": {"bn": "নমুনা কৃষক হিসেবে ঢুকুন", "en": "Log in as sample farmer"},
     "demo_buyer": {"bn": "নমুনা ক্রেতা হিসেবে ঢুকুন", "en": "Log in as sample buyer"},
     # Footer
-    "footer_sources": {"bn": "উৎস", "en": "Sources"},
-    "footer_licence": {"bn": "সোর্স কোড MIT লাইসেন্সে।", "en": "Source code under the MIT licence."},
-    "footer_noncommercial": {"bn": "অবাণিজ্যিক প্রতিযোগিতা প্রকল্প।", "en": "A non commercial competition project."},
     # Accounts
     "login_title": {"bn": "লগইন", "en": "Log in"},
     "login_intro": {"bn": "আপনার ব্যবহারকারী নাম আর পাসওয়ার্ড দিন।", "en": "Enter your username and password."},
@@ -554,6 +567,11 @@ STRINGS: dict[str, dict[str, str]] = {
         "en": "{elapsed} hours have passed since harvest. It may stay good for about {n} more hours. Risk: {risk}.",
     },
     "hours_short": {"bn": "{n} ঘণ্টা", "en": "{n} h"},
+    "result_time_left": {"bn": "আনুমানিক বাকি সময়", "en": "Estimated time left"},
+    "result_figure_range": {"bn": "{low} থেকে {high}", "en": "{low} to {high}"},
+    "result_figure_single": {"bn": "প্রায় {n}", "en": "About {n}"},
+    "unit_hours": {"bn": "ঘণ্টা", "en": "hours"},
+    "rec_highest_safe": {"bn": "ঝুঁকিপূর্ণ নয় এমন বিকল্পগুলোর মধ্যে সর্বোচ্চ নিট আয়", "en": "Highest net among safe options"},
     "gauge_used": {"bn": "পার হয়েছে", "en": "Used"},
     "gauge_now": {"bn": "এখন", "en": "Now"},
     "gauge_range": {"bn": "নষ্ট হওয়ার সম্ভাব্য সময়", "en": "Likely spoilage window"},
@@ -564,7 +582,7 @@ STRINGS: dict[str, dict[str, str]] = {
     },
     "gauge_sample_caption": {
         "bn": "লাল টমেটো, সারাক্ষণ ২৫ ডিগ্রি সেলসিয়াস।",
-        "en": "Red tomato at a constant 25 C.",
+        "en": "Red tomato at a constant 25°C.",
     },
     # Style guide sample content
     "sg_title": {"bn": "স্টাইলগাইড", "en": "Style guide"},
@@ -581,6 +599,9 @@ STRINGS: dict[str, dict[str, str]] = {
     "sg_step": {"bn": "ধাপ", "en": "Step"},
     "sg_chips": {"bn": "ফসল বাছাইয়ের চিপ", "en": "Crop chips"},
     "sg_home": {"bn": "হোম পাতার উপাদান", "en": "Home page parts"},
+    "sg_type_colour": {"bn": "টাইপোগ্রাফি ও রং", "en": "Typography and colour"},
+    "sg_palette": {"bn": "রঙের তালিকা", "en": "Palette"},
+    "sg_type_sample": {"bn": "লেখার নমুনা", "en": "Type sample"},
     "sg_lang_toggle": {"bn": "ভাষা বদল", "en": "Language toggle"},
     "btn_save": {"bn": "সংরক্ষণ করুন", "en": "Save"},
     "btn_cancel": {"bn": "বাতিল", "en": "Cancel"},

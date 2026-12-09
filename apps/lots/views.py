@@ -112,7 +112,7 @@ def lot_create(request: HttpRequest) -> HttpResponse:
         lot = form.save(commit=False)
         lot.farmer = request.user
         lot.save()
-        messages.success(request, translate("msg_lot_saved", lang))
+        messages.success(request, translate("msg_lot_saved_draft", lang))
         return redirect("lot_detail", pk=lot.pk)
     return render(request, "lots/lot_form.html", {"form": form, "title_key": "lot_create_title"})
 
@@ -225,7 +225,13 @@ def taka(value: float, lang: str) -> str:
 
 
 def plan_display(plan: RescuePlan, lang: str) -> dict:
-    """Formatted rows and the recommendation reason. Every number comes from the plan (the engine)."""
+    """
+    Formatted rows and the recommendation reason. Every number comes from the plan (the engine).
+
+    bar_pct scales each net to the largest net, for the ledger's bars; a net
+    of zero or less draws no bar.
+    """
+    top_net = max(row.result.option.net for row in plan.rows)
     rows = []
     for index, row in enumerate(plan.rows):
         res = row.result
@@ -241,6 +247,7 @@ def plan_display(plan: RescuePlan, lang: str) -> dict:
             {
                 "title": translate(f"option_{row.option.kind}", lang),
                 "net": taka(res.option.net, lang),
+                "bar_pct": round(100 * res.option.net / top_net) if top_net > 0 and res.option.net > 0 else 0,
                 "used": translate("pct_single", lang, n=used_high) if used_low == used_high else translate("pct_range", lang, low=used_low, high=used_high),
                 "left": translate("hours_about", lang, n=left_low) if left_low == left_high else translate("hours_range", lang, low=left_low, high=left_high),
                 "band": res.band,

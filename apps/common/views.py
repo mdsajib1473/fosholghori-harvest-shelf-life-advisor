@@ -15,7 +15,6 @@ from apps.engine.shelf_life import estimate
 from apps.lots.models import Crop, District
 from apps.lots.services import OptionInput, ShelfLifeResult, crop_params, plan_from, risk_thresholds
 
-from .home_media import PHOTOS
 from .i18n import LANGUAGES, get_lang, translate
 
 ONE_YEAR = 365 * 24 * 60 * 60
@@ -33,9 +32,9 @@ HERO_EXAMPLE_HOURS = 6
 HERO_EXAMPLE_TEMP = 25.0
 
 
-def hero_example() -> dict | None:
-    """Engine estimate for the home page gauge: red tomato at a constant 25 C. None if not seeded."""
-    crop = Crop.objects.filter(slug="tomato-red").first()
+def hero_example(crop: Crop | None = None) -> dict | None:
+    """Engine estimate for the shelf life tab preview: red tomato at a constant 25 C. None if not seeded."""
+    crop = crop or Crop.objects.filter(slug="tomato-red").first()
     if crop is None:
         return None
     est = estimate(crop_params(crop), [HERO_EXAMPLE_TEMP] * 24, HERO_EXAMPLE_HOURS, 0.0, risk_thresholds())
@@ -52,9 +51,9 @@ PREVIEW_PLAN_QUANTITY_KG = 500
 PREVIEW_BOARD = {"crop": "brinjal", "district": "Jashore", "quantity_kg": 300, "hours": 10, "temp": 28.0}
 
 
-def preview_plan(lang: str) -> dict | None:
+def preview_plan(lang: str, crop: Crop | None = None) -> dict | None:
     """Rescue plan for the hero sample (red tomato, 6 h, 25 C) with the sample sale options."""
-    crop = Crop.objects.filter(slug="tomato-red").first()
+    crop = crop or Crop.objects.filter(slug="tomato-red").first()
     if crop is None:
         return None
     from apps.lots.views import plan_display
@@ -67,9 +66,9 @@ def preview_plan(lang: str) -> dict | None:
     return {**plan_display(plan, lang), "quantity": PREVIEW_PLAN_QUANTITY_KG}
 
 
-def preview_board() -> dict | None:
+def preview_board(crop: Crop | None = None) -> dict | None:
     """One sample board row: brinjal in Jashore, its time left from the engine at a constant 28 C."""
-    crop = Crop.objects.filter(slug=PREVIEW_BOARD["crop"]).first()
+    crop = crop or Crop.objects.filter(slug=PREVIEW_BOARD["crop"]).first()
     district = District.objects.filter(name_en=PREVIEW_BOARD["district"]).first()
     if crop is None or district is None:
         return None
@@ -94,16 +93,18 @@ def indexed_documents() -> tuple[dict, ...]:
 
 @require_GET
 def home(request: HttpRequest) -> HttpResponse:
-    """Public Bangla first home page: hero with a live gauge, sourced facts, tab previews, sources, FAQ."""
+    """Public Bangla first home page: hero, sourced facts, tab previews from the engine, sources, FAQ."""
     lang = get_lang(request)
+    # One query for both sample crops: each query is a network round trip to the database.
+    crops = {c.slug: c for c in Crop.objects.filter(slug__in=["tomato-red", PREVIEW_BOARD["crop"]])}
+    tomato, board_crop = crops.get("tomato-red"), crops.get(PREVIEW_BOARD["crop"])
     context = {
-        "example": hero_example(),
+        "example": hero_example(tomato) if tomato else None,
         "crop_count": Crop.objects.count(),
         "district_count": District.objects.count(),
-        "preview_plan": preview_plan(lang),
-        "preview_board": preview_board(),
+        "preview_plan": preview_plan(lang, tomato) if tomato else None,
+        "preview_board": preview_board(board_crop) if board_crop else None,
         "documents": indexed_documents(),
-        "photo_credits": PHOTOS.values(),
     }
     return render(request, "home.html", context)
 

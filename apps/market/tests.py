@@ -117,6 +117,13 @@ class BoardTests(MarketTestCase):
         self.assertNotContains(partial, "<html")
         self.assertContains(partial, 'id="board-results"')
 
+    def test_board_rows_have_a_crop_thumbnail(self):
+        self.lot(crop=self.brinjal, hours_ago=2)
+        self.client.force_login(self.buyer)
+        html = self.client.get("/market/").content.decode()
+        self.assertIn('src="/static/img/crops/brinjal.jpg"', html)
+        self.assertIn("h-20 w-20 shrink-0 rounded-photo object-cover", html)
+
     def test_no_names_or_phones_on_board(self):
         self.lot()
         self.client.force_login(self.buyer)
@@ -297,3 +304,46 @@ class AdminPolishTests(MarketTestCase):
         self.assertContains(self.client.get(f"/admin/lots/lot/{lot.pk}/change/"), "sale_options")
         self.assertContains(self.client.get("/admin/knowledge/sourcedocument/"), '<td class="field-chunk_count">1</td>')
         self.assertEqual(self.client.get("/admin/knowledge/advicelog/add/").status_code, 403)
+
+
+class DraftVisibilityTests(MarketTestCase):
+    """A farmer's new lot is a draft that buyers do not see until it is listed."""
+
+    def test_new_lot_is_hidden_until_listed_then_shown_to_another_buyer(self):
+        cauliflower = Crop.objects.get(slug="cauliflower")
+        harvested = timezone.localtime(timezone.now() - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M")
+        self.client.force_login(self.farmer)
+        self.client.post(
+            "/lots/new/",
+            {"crop": cauliflower.pk, "quantity_kg": "150", "harvested_at": harvested, "district": self.gazipur.pk, "storage_condition": "shade"},
+        )
+        lot = Lot.objects.get(farmer=self.farmer, crop=cauliflower)
+        self.assertEqual(lot.status, Lot.Status.DRAFT)
+
+        self.client.force_login(self.buyer)
+        self.assertNotContains(self.client.get("/market/"), f"/market/lots/{lot.pk}/")
+
+        self.client.force_login(self.farmer)
+        self.client.post(f"/lots/{lot.pk}/publish/")
+        lot.refresh_from_db()
+        self.assertEqual(lot.status, Lot.Status.LISTED)
+
+        self.client.force_login(self.buyer)
+        self.assertContains(self.client.get("/market/"), f"/market/lots/{lot.pk}/")
+
+    def test_draft_is_explained_to_the_farmer(self):
+        cauliflower = Crop.objects.get(slug="cauliflower")
+        harvested = timezone.localtime(timezone.now() - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M")
+        self.client.force_login(self.farmer)
+        response = self.client.post(
+            "/lots/new/",
+            {"crop": cauliflower.pk, "quantity_kg": "150", "harvested_at": harvested, "district": self.gazipur.pk, "storage_condition": "shade"},
+            follow=True,
+        )
+        lot = Lot.objects.get(farmer=self.farmer, crop=cauliflower)
+        hidden = STRINGS["status_draft_hidden"]["bn"]
+        self.assertContains(response, STRINGS["msg_lot_saved_draft"]["bn"].replace('"', "&quot;"))
+        self.assertContains(response, hidden)
+        self.assertContains(response, f'action="/lots/{lot.pk}/publish/"')
+        self.assertContains(response, STRINGS["lot_publish"]["bn"])
+        self.assertContains(self.client.get("/lots/"), hidden)

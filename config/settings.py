@@ -227,6 +227,9 @@ SOURCE_LINKS = {
 # https://cdn.jsdelivr.net/gh/OWNER/REPO@COMMIT/static/img/home (no trailing slash).
 # Empty: served by WhiteNoise. Each image falls back to the local copy if the CDN fails.
 HOME_MEDIA_CDN = os.environ.get("HOME_MEDIA_CDN", "").rstrip("/")
+# Crop photos (static/img/crops) work the same way, for example
+# https://cdn.jsdelivr.net/gh/OWNER/REPO@COMMIT/static/img/crops (no trailing slash).
+CROP_MEDIA_CDN = os.environ.get("CROP_MEDIA_CDN", "").rstrip("/")
 
 # Knowledge: ingestion and retrieval (ARCHITECTURE section 7).
 SOURCES_CSV = BASE_DIR / "data" / "sources.csv"

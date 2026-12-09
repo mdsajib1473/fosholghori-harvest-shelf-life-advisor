@@ -5,24 +5,24 @@ from django.utils.safestring import SafeString
 
 # (text color, background) per tone, from the design tokens.
 TONES = {
-    "ink": ("#1F3D2B", "#F7F4EC"),
+    "ink": ("#12211C", "#F6F8F7"),
     "safe": ("#1B5E36", "#E7F3EB"),
-    "amber": ("#7A4A00", "#FBF1DC"),
+    "primary": ("#0B5C6E", "#E6F0F2"),
     "unsafe": ("#8A1A12", "#FCEBE9"),
-    "muted": ("#5B6B60", "#FFFFFF"),
+    "muted": ("#4B5C56", "#FFFFFF"),
 }
 
 STATUS_TONES = {
     "draft": "muted",
     "listed": "safe",
-    "reserved": "amber",
+    "reserved": "primary",
     "closed": "ink",
-    "pending": "amber",
+    "pending": "primary",
     "accepted": "safe",
     "declined": "muted",
     "answered": "safe",
     "not_found": "ink",
-    "retrieval_only": "amber",
+    "retrieval_only": "primary",
     "rate_limited": "unsafe",
 }
 

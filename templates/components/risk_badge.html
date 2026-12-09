@@ -1,5 +1,11 @@
 {% load ui %}
-{% comment %}Risk band as text, icon and color. Rendered by the risk_badge tag.{% endcomment %}
+{% comment %}Risk band as text, icon and color. Rendered by the risk_badge tag; plain drops the badge border and tint.{% endcomment %}
+{% if plain %}
+<span class="inline-flex items-center gap-1 font-semibold {% if band == 'safe' %}text-safe-deep{% elif band == 'tight' %}text-amber-deep{% else %}text-unsafe-deep{% endif %}">
+  {% icon icon_name "h-5 w-5 shrink-0" %}<span><span class="sr-only">{% t "risk_label" %}: </span>{{ label }}</span>
+</span>
+{% else %}
 <span class="inline-flex min-h-8 items-center gap-1 rounded border px-2 text-sm font-semibold {% if band == 'safe' %}border-safe bg-safe-tint text-safe-deep{% elif band == 'tight' %}border-amber bg-amber-tint text-amber-deep{% else %}border-unsafe bg-unsafe-tint text-unsafe-deep{% endif %}">
   {% icon icon_name "h-4 w-4" %}<span><span class="sr-only">{% t "risk_label" %}: </span>{{ label }}</span>
 </span>
+{% endif %}

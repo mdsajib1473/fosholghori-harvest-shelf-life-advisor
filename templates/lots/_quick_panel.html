@@ -11,7 +11,7 @@ show next to their fields; without JavaScript the form does a normal GET.
       <legend class="font-semibold">{{ form.crop.label }} <span aria-hidden="true" class="text-unsafe-deep">*</span></legend>
       <div class="flex flex-wrap gap-2">
         {% for radio in form.crop %}
-          <label for="{{ radio.id_for_label }}" class="relative flex min-h-tap shrink-0 cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink">
+          <label for="{{ radio.id_for_label }}" class="relative flex min-h-tap shrink-0 cursor-pointer items-center rounded border border-muted bg-surface px-4 font-semibold has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
             <span class="sr-only">{{ radio.tag }}</span>{{ radio.choice_label }}
           </label>
         {% endfor %}
@@ -20,6 +20,16 @@ show next to their fields; without JavaScript the form does a normal GET.
     </fieldset>
 
     <div class="maturity-field">{% include "components/field.html" with field=form.maturity %}</div>
+    {% comment %}The photo of the chosen crop; CSS (:has) shows the one that matches the checked crop and maturity. Hidden photos are lazy, so they are not fetched.{% endcomment %}
+    <div class="max-w-sm">
+      {% crop_photo "tomato-mature-green" "crop-photo crop-photo--tomato-mature-green aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "tomato-red" "crop-photo crop-photo--tomato-red aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "brinjal" "crop-photo crop-photo--brinjal aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "cabbage" "crop-photo crop-photo--cabbage aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "cauliflower" "crop-photo crop-photo--cauliflower aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "banana" "crop-photo crop-photo--banana aspect-[4/3] w-full rounded-photo object-cover" %}
+      {% crop_photo "papaya" "crop-photo crop-photo--papaya aspect-[4/3] w-full rounded-photo object-cover" %}
+    </div>
     {% include "components/field.html" with field=form.hours %}
     {% include "components/field.html" with field=form.district %}
     {% include "components/field.html" with field=form.storage %}
@@ -34,7 +44,10 @@ show next to their fields; without JavaScript the form does a normal GET.
 
   <section aria-live="polite"{% if result %} aria-labelledby="quick-result-heading" data-swap-focus tabindex="-1"{% endif %} class="min-w-0 space-y-4">
     {% if result %}
-      <h2 id="quick-result-heading" class="text-lg font-bold">{% t "quick_result_title" crop=crop|local_name:lang district=district|local_name:lang %}</h2>
+      <div class="flex items-center gap-3">
+        {% crop_photo crop.slug "h-16 w-16 shrink-0 rounded-photo object-cover" %}
+        <h2 id="quick-result-heading" class="text-lg font-bold">{% t "quick_result_title" crop=crop|local_name:lang district=district|local_name:lang %}</h2>
+      </div>
       {% include "lots/_shelf_life.html" %}
     {% endif %}
   </section>

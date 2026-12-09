@@ -1,5 +1,25 @@
 /* FosholGhori styles. Tokens live in tailwind.config.js. */
 
+/* Interface fonts, built by scripts/make_fonts.py. The range lists the
+   characters kept in the subset; anything else falls to the next font. */
+@font-face {
+  font-family: "Anek Bangla";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../vendor/fonts/anek-bangla-wght.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00D7, U+0964-0965, U+0980-09FE, U+200C-200D, U+2013, U+2018-201D, U+2022, U+2026, U+2212, U+25CC;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/hind-siliguri-400.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00D7, U+0964-0965, U+0980-09FE, U+200C-200D, U+2013, U+2018-201D, U+2022, U+2026, U+2212, U+25CC;
+}
+
+/* Fallback: Noto Sans Bengali, only downloaded if a character is missing above. */
 @font-face {
   font-family: "Noto Sans Bengali";
   font-style: normal;
@@ -54,19 +74,46 @@
 @tailwind utilities;
 
 @layer base {
+  /* Swap a font in one line: each stack ends in Noto Sans Bengali and system sans-serif. */
+  :root {
+    --font-display: "Anek Bangla", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
   html {
     @apply bg-paper text-ink font-sans text-base antialiased;
+  }
+  /* Headings, buttons, nav, labels and every semibold or bold text (big numbers too)
+     use the display font. The body font ships one weight, so bold never falls on it. */
+  h1, h2, h3, h4, h5, h6, th, dt, label, legend, button, summary, nav, strong, b,
+  .btn, .font-semibold, .font-bold {
+    font-family: var(--font-display);
+  }
+  /* Bangla: 17 px body at 1.7, headings at 1.3, no tracking (it breaks conjuncts). */
+  html:lang(bn) {
+    letter-spacing: 0;
+  }
+  html:lang(bn) body,
+  html:lang(bn) .field-input {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  html:lang(bn) :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.3;
   }
   /* The hidden attribute always wins over display utilities such as flex or grid. */
   [hidden] {
     display: none !important;
   }
   :focus-visible {
-    outline: 3px solid theme("colors.ink");
+    outline: 3px solid theme("colors.primary.DEFAULT");
     outline-offset: 2px;
   }
   a {
     @apply underline underline-offset-2;
+  }
+  /* Links in running text are primary; navigation style links keep their own color. */
+  a:where(:not(.no-underline)) {
+    color: theme("colors.primary.DEFAULT");
   }
 }
 
@@ -75,17 +122,17 @@
     @apply inline-flex min-h-tap items-center justify-center gap-2 rounded border px-4 py-2 text-base font-semibold no-underline;
   }
   .btn-primary {
-    @apply btn border-ink bg-ink text-white hover:bg-ink/90;
+    @apply btn border-primary bg-primary text-white hover:bg-primary/90;
   }
   .btn-secondary {
-    @apply btn border-ink bg-surface text-ink hover:bg-paper;
+    @apply btn border-primary bg-surface text-primary hover:bg-primary-tint;
   }
-  /* Buttons on the deep green bands of the home page. */
+  /* Buttons on the dark bands of the home page. */
   .btn-light {
-    @apply btn border-paper bg-paper text-ink hover:bg-surface;
+    @apply btn border-lime bg-lime text-band hover:bg-white hover:border-white;
   }
   .btn-outline-light {
-    @apply btn border-paper bg-transparent text-paper hover:bg-paper hover:text-ink;
+    @apply btn border-white bg-transparent text-white hover:bg-white hover:text-band;
   }
   .btn-danger {
     @apply btn border-unsafe bg-unsafe text-white hover:bg-unsafe-deep;
@@ -110,6 +157,21 @@
   /* Quick check: maturity only applies to tomato. Without :has support it stays visible. */
   .quick-form:has(input[name="crop"][value="tomato"]:not(:checked)) .maturity-field {
     display: none;
+  }
+
+  /* Quick check: show only the photo of the checked crop (and maturity for tomato).
+     Without :has support no photo shows; the form works the same. */
+  .crop-photo {
+    display: none;
+  }
+  .quick-form:has(input[name="crop"][value="brinjal"]:checked) .crop-photo--brinjal,
+  .quick-form:has(input[name="crop"][value="cabbage"]:checked) .crop-photo--cabbage,
+  .quick-form:has(input[name="crop"][value="cauliflower"]:checked) .crop-photo--cauliflower,
+  .quick-form:has(input[name="crop"][value="banana"]:checked) .crop-photo--banana,
+  .quick-form:has(input[name="crop"][value="papaya"]:checked) .crop-photo--papaya,
+  .quick-form:has(input[name="crop"][value="tomato"]:checked):has(input[name="maturity"][value="mature green"]:checked) .crop-photo--tomato-mature-green,
+  .quick-form:has(input[name="crop"][value="tomato"]:checked):has(input[name="maturity"][value="red"]:checked) .crop-photo--tomato-red {
+    display: block;
   }
 
   /* Data table: stacked labelled rows below 640 px, a normal table above. */
@@ -141,28 +203,29 @@
   opacity: 0;
 }
 
-/* Focus ring on deep green bands: paper instead of ink. */
+/* Focus ring on dark bands: white instead of primary. */
 .dark-band :focus-visible {
-  outline-color: theme("colors.paper");
+  outline-color: theme("colors.white");
 }
 
-/* Home page scroll-in: only when JavaScript added .js-reveal to <html> and motion is welcome.
+/* Home page scroll-in for the blocks inside data-reveal bands: only when JavaScript added .js-reveal to <html> and motion is welcome.
    Without JavaScript, or with reduced motion, everything is simply visible. */
 @media (prefers-reduced-motion: no-preference) {
-  .js-reveal [data-reveal] {
+  .js-reveal [data-reveal] > * {
     opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 300ms ease-out, transform 300ms ease-out;
+    transform: translateY(28px);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  .js-reveal [data-reveal].is-visible {
+  .js-reveal [data-reveal] > .is-visible {
     opacity: 1;
     transform: none;
   }
 }
 
-/* Home page tabs: a scrollable chip row on small screens. */
+/* Home page tabs: a 2 by 2 chip grid up to 640 px, a chip row above. */
 .tab-chip[aria-selected="true"] {
-  @apply border-ink bg-ink text-white;
+  @apply border-primary bg-primary text-white;
 }
 .tab-row {
   scrollbar-width: thin;

@@ -73,7 +73,7 @@ fosholghori/
                                 lot_form.html, lot_detail.html, _plan_panel.html, _advice_panel.html),
                                 market/ (board.html, _board_results.html, request_form.html, my_requests.html,
                                 _request_status.html, _phone.html), components/, icons/ (Lucide SVGs, ISC)
-  static/                       src/app.css (Tailwind input), vendor/ (htmx, fonts), img/ (home/ with the six home page photos; fosholghori-logo-source.png, the untouched logo source; logo-80.png, favicon.ico, apple-touch-icon.png, icon-192.png and icon-512.png made from it by scripts/make_icons.py; logo.svg, the old placeholder, now unused);
+  static/                       src/app.css (Tailwind input), vendor/ (htmx; fonts: Anek Bangla and Hind Siliguri made by scripts/make_fonts.py, Noto Sans Bengali fallback), img/ (home/ with the six home page photos; fosholghori-logo-source.png, the untouched logo source; logo-80.png, favicon.ico, apple-touch-icon.png, icon-192.png and icon-512.png made from it by scripts/make_icons.py; logo.svg, the old placeholder, now unused);
                                 build/ is generated and gitignored
   scripts/                      check_contrast.py (WCAG AA check of token pairs), vendor.js (copies npm assets), make_icons.py (nav logo and favicons from the logo source, needs Pillow)
   space/                        app.py, requirements.txt, README.md (the Hugging Face Space)

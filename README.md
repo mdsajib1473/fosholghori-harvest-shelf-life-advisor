@@ -4,7 +4,7 @@ A bilingual web app (Bangla by default, English toggle) for Bangladeshi smallhol
 
 Built for the TechArenaX Vibe Coding Challenge Season 01, Theme 03 Power Everyday Business, Category 2 Agriculture and Local Supply Chains. Solo entry.
 
-Live site: LIVE_URL_PLACEHOLDER
+Live site: [LIVE_URL_PLACEHOLDER](https://fosholghori.onrender.com)
 Model service (Hugging Face Space): SPACE_URL_PLACEHOLDER
 Demo video: VIDEO_URL_PLACEHOLDER
 Repository: https://github.com/mdsajib1473/fosholghori-harvest-shelf-life-advisor
@@ -148,7 +148,8 @@ The repository contains `render.yaml` (one free web service) and `build.sh`. Not
    | RATE_LIMIT_ADVICE_PER_HOUR | no | 20 |
    | RETRIEVAL_THRESHOLD | no | 0.855 |
    | PYTHON_VERSION | no | 3.11.9 |
-   | HOME_MEDIA_CDN | no | Empty at first. After the home photos are pushed, `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@COMMIT/static/img/home` with the full commit hash, so the photos are served by jsDelivr instead of Render. Each photo falls back to the local copy if the CDN fails |
+   | HOME_MEDIA_CDN | no | Empty by default (sync: false in render.yaml), so Render serves the home photos. After the photos are pushed, set it to `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@<full 40-character commit hash>/static/img/home`, with no trailing slash. Example with a placeholder hash: `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@0123456789abcdef0123456789abcdef01234567/static/img/home`. Each photo falls back to the local copy if the CDN fails |
+   | CROP_MEDIA_CDN | no | Empty by default (sync: false in render.yaml), so Render serves the crop photos. After the photos are pushed, set it to `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@<full 40-character commit hash>/static/img/crops`, with no trailing slash. Example with a placeholder hash: `https://cdn.jsdelivr.net/gh/mdsajib1473/fosholghori-harvest-shelf-life-advisor@0123456789abcdef0123456789abcdef01234567/static/img/crops`. Each photo falls back to the local copy if the CDN fails |
 
    Optional, not in render.yaml because the defaults suit Render: GROQ_TIMEOUT (20 s), SPACE_TIMEOUT (90 s), OPEN_METEO_TIMEOUT (8 s), SECURE_SSL_REDIRECT (on when DEBUG is off). Render itself sets RENDER_EXTERNAL_HOSTNAME.
 4. What build.sh does on every deploy: `pip install -r requirements.txt`, `npm ci`, the Tailwind build, `collectstatic`, then `migrate` and `createcachetable` over `DATABASE_URL_UNPOOLED`, then `seed_reference` (districts and crops, safe to rerun). It never runs `seed_demo`. It needs `npm` in the Render build image; check the first build log for that step.
@@ -189,7 +190,15 @@ Other data and assets:
   - "Brinjal of Bangladesh (1)" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg
   - "Vegetables market in Dhaka" by NahidSultan, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Vegetables_market_in_Dhaka.jpg
   - "Winter Harvest!" by Ayman Nakib Badhan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Winter_Harvest!.jpg
-- Noto Sans Bengali font: SIL Open Font License 1.1. Lucide icons: ISC licence. HTMX: Zero-Clause BSD. Tailwind CSS (build tool): MIT.
+- Crop photos (static/img/crops/), one per crop profile, all from Wikimedia Commons and used exactly as Commons serves them at 960 px wide (credited on the page footer too):
+  - Tomato, mature green: "কাঁচা টমেটো" by Rocky Masum, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:কাঁচা_টমেটো.jpg
+  - Tomato, red: "Bangladeshi Tomato" by Jubair Bin Iqbal, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg
+  - Brinjal: "Brinjal of Bangladesh (1)" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg
+  - Cabbage: "Brassica oleracea 2011 G1" by George Chernilevsky, public domain: https://commons.wikimedia.org/wiki/File:Brassica_oleracea_2011_G1.jpg
+  - Cauliflower: "Cauliflower2" by Luta68, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Cauliflower2.jpg
+  - Banana: "সবরী কলা" by Sd Raihan, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:সবরী_কলা.jpg
+  - Papaya: "Papaya 1 Bangladesh" by Salim_Khandoker, CC BY-SA 3.0: https://commons.wikimedia.org/wiki/File:Papaya_1_Bangladesh_.jpg
+- Anek Bangla font by Ek Type and Hind Siliguri font by Indian Type Foundry: SIL Open Font License 1.1, subset and self-hosted (licences in static/vendor/fonts/). Noto Sans Bengali fallback font: SIL Open Font License 1.1. Lucide icons: ISC licence. HTMX: Zero-Clause BSD. Tailwind CSS (build tool): MIT.
 - Code: MIT licence, see LICENSE.
 
 ## AI tools used

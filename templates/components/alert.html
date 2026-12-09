@@ -6,7 +6,7 @@ Errors use role=alert, the rest role=status. Kind is shown by icon and title as 
 {% if kind == "error" %}
 <div role="alert" class="flex items-start gap-3 rounded border border-unsafe bg-unsafe-tint px-4 py-3 text-unsafe-deep">{% icon "circle-alert" "mt-0.5 h-5 w-5" %}
 {% elif kind == "warning" %}
-<div role="status" class="flex items-start gap-3 rounded border border-amber bg-amber-tint px-4 py-3 text-amber-deep">{% icon "triangle-alert" "mt-0.5 h-5 w-5" %}
+<div role="status" class="flex items-start gap-3 rounded border border-amber bg-paper px-4 py-3 text-ink">{% icon "triangle-alert" "mt-0.5 h-5 w-5 text-amber" %}
 {% elif kind == "success" %}
 <div role="status" class="flex items-start gap-3 rounded border border-safe bg-safe-tint px-4 py-3 text-safe-deep">{% icon "circle-check" "mt-0.5 h-5 w-5" %}
 {% else %}

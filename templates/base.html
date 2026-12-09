@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% t "site_name" %}{% endblock %}</title>
-  <link rel="preload" href="{% static 'vendor/fonts/noto-sans-bengali-bengali-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'vendor/fonts/anek-bangla-wght.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'build/app.css' %}">
   <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
@@ -21,27 +21,60 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="border-t-2 border-ink bg-surface">
-    <div class="mx-auto grid max-w-5xl gap-8 px-4 py-8 text-sm sm:px-6 md:grid-cols-3">
-      <div class="space-y-2">
-        <p class="flex items-center gap-2 text-base font-bold"><img src="{% static 'img/logo-80.png' %}" alt="" width="40" height="40" class="h-10 w-10 rounded" loading="lazy">{% t "site_name" %}</p>
-        <p class="text-muted">{% t "footer_for" %}</p>
+  <footer class="border-t-2 border-ink bg-surface text-sm">
+    <div class="mx-auto max-w-5xl space-y-4 px-4 py-8 sm:px-6">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-1">
+          <p class="flex items-center gap-2 text-base font-bold"><img src="{% static 'img/logo-80.png' %}" alt="" width="40" height="40" class="h-10 w-10 rounded" loading="lazy">{% t "site_name" %}</p>
+          <p class="text-muted">{% t "footer_for" %}</p>
+        </div>
+        <nav aria-label="{% t 'footer_nav' %}">
+          <ul class="flex flex-wrap gap-x-1">
+            <li><a href="{% url 'home' %}" class="flex min-h-tap items-center px-2">{% t "nav_home" %}</a></li>
+            <li><a href="{% url 'quick' %}" class="flex min-h-tap items-center px-2">{% t "nav_quick" %}</a></li>
+            {% if user.is_authenticated %}
+              {% if user.role == "farmer" %}
+                <li><a href="{% url 'lot_dashboard' %}" class="flex min-h-tap items-center px-2">{% t "nav_lots" %}</a></li>
+              {% elif user.role == "buyer" %}
+                <li><a href="{% url 'market_board' %}" class="flex min-h-tap items-center px-2">{% t "nav_board" %}</a></li>
+                <li><a href="{% url 'my_requests' %}" class="flex min-h-tap items-center px-2">{% t "nav_my_requests" %}</a></li>
+              {% endif %}
+            {% else %}
+              <li><a href="{% url 'accounts:login' %}" class="flex min-h-tap items-center px-2">{% t "nav_login" %}</a></li>
+              <li><a href="{% url 'accounts:register' %}" class="flex min-h-tap items-center px-2">{% t "nav_register" %}</a></li>
+            {% endif %}
+          </ul>
+        </nav>
         {% include "components/lang_toggle.html" %}
       </div>
-      <div class="space-y-2">
-        <p class="font-semibold">{% t "footer_sources" %}</p>
-        <ul class="space-y-1">
-          <li><a href="{{ sources.fao_151 }}" rel="noopener">{% t "source_fao_151" %}</a></li>
-          <li><a href="{{ sources.fao_152 }}" rel="noopener">{% t "source_fao_152" %}</a></li>
-          <li><a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a> (<a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_licence" %}</a>)</li>
-        </ul>
+      <div class="flex flex-col gap-1 border-t border-line pt-4 text-muted md:flex-row md:justify-between">
+        <p><a href="{{ sources.openmeteo }}" rel="noopener">{% t "attribution_openmeteo" %}</a> (<a href="{{ sources.openmeteo_licence }}" rel="noopener">{% t "attribution_cc" %}</a>)</p>
+        <p>{% t "footer_copyright" %}</p>
       </div>
-      <div class="space-y-2 text-muted">
-        <p>{% t "disclaimer" %}</p>
-        <p>{% t "footer_licence" %} {% t "footer_noncommercial" %}</p>
-      </div>
+      <details class="border-t border-line pt-2">
+        <summary class="flex min-h-tap cursor-pointer items-center gap-2 font-semibold">{% t "footer_credits" %}</summary>
+        <div class="grid gap-6 pb-2 pt-2 text-muted md:grid-cols-2">
+          <div class="space-y-2">
+            <p class="font-semibold text-ink">{% t "evidence_figures" %}</p>
+            <ul class="space-y-1">
+              <li><a href="{{ sources.fao_151 }}" rel="noopener">{% t "source_fao_151" %}</a></li>
+              <li><a href="{{ sources.fao_152 }}" rel="noopener">{% t "source_fao_152" %}</a></li>
+              <li><a href="{{ sources.loss_tbs }}" rel="noopener">{% t "stat_loss_source" %}</a></li>
+              <li>{% t "evidence_bau" %} <a href="{{ sources.loss_bau_fe }}" rel="noopener" lang="en">The Financial Express</a>, <a href="{{ sources.loss_bau_ds }}" rel="noopener" lang="en">The Daily Star</a></li>
+              <li><a href="{{ sources.districts }}" rel="noopener">{% t "stat_districts_source" %}</a></li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <p class="font-semibold text-ink">{% t "footer_photos" %}</p>
+            <ul class="space-y-1">
+              {% for photo in photo_credits %}
+                <li><a href="{{ photo.source_url }}" rel="noopener" lang="{{ photo.title_lang }}">{{ photo.title }}</a>, <span lang="en">{{ photo.author }}</span>, <a href="{{ photo.licence_url }}" rel="noopener" lang="en">{{ photo.licence }}</a>, {% t "footer_photo_via" %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </details>
     </div>
-    {% block footer_extra %}{% endblock %}
   </footer>
   <script>
     /* After an HTMX swap, move focus to the first invalid field or to the new result, so keyboard and screen reader users land on it. */

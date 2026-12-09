@@ -1,25 +1,30 @@
 {% load ui %}
 {% url 'home' as home_url %}
-<li><a href="{{ home_url }}" class="flex min-h-tap items-center rounded px-3 no-underline hover:bg-paper"{% if request.path == home_url %} aria-current="page"{% endif %}>{% t "nav_home" %}</a></li>
+<li><a href="{{ home_url }}" class="flex min-h-tap items-center rounded px-3 no-underline hover:bg-paper sm:px-2"{% if request.path == home_url %} aria-current="page"{% endif %}>{% t "nav_home" %}</a></li>
 {% url 'quick' as quick_url %}
-<li><a href="{{ quick_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == quick_url %} aria-current="page"{% endif %}>{% icon "timer" %}{% t "nav_quick" %}</a></li>
+<li><a href="{{ quick_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper sm:px-2"{% if request.path == quick_url %} aria-current="page"{% endif %}>{% icon "timer" %}{% t "nav_quick" %}</a></li>
 {% if user.is_authenticated %}
   {% if user.role == "farmer" %}
     {% url 'lot_dashboard' as lots_url %}
-    <li><a href="{{ lots_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == lots_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_lots" %}</a></li>
+    <li><a href="{{ lots_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper sm:px-2"{% if request.path == lots_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_lots" %}</a></li>
   {% elif user.role == "buyer" %}
     {% url 'market_board' as board_url %}{% url 'my_requests' as requests_url %}
-    <li><a href="{{ board_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == board_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_board" %}</a></li>
-    <li><a href="{{ requests_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper"{% if request.path == requests_url %} aria-current="page"{% endif %}>{% icon "inbox" %}{% t "nav_my_requests" %}</a></li>
+    <li><a href="{{ board_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper sm:px-2"{% if request.path == board_url %} aria-current="page"{% endif %}>{% icon "sprout" %}{% t "nav_board" %}</a></li>
+    <li><a href="{{ requests_url }}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper sm:px-2"{% if request.path == requests_url %} aria-current="page"{% endif %}>{% icon "inbox" %}{% t "nav_my_requests" %}</a></li>
   {% endif %}
-  <li class="flex min-h-tap items-center px-3 text-sm text-muted sm:hidden 2xl:flex">{% t "signed_in_as" name=user.username %}</li>
+  <li class="flex min-h-tap items-center px-3 text-sm text-muted sm:hidden">{% t "signed_in_as" name=user.username %}</li>
+  <li class="hidden sm:flex">
+    <span class="flex min-h-tap items-center gap-1 px-2 text-sm text-muted" title="{% t 'signed_in_as' name=user.username %}">
+      {% icon "circle-user" %}<span class="sr-only">{% t "signed_in_as" name=user.username %}</span><span aria-hidden="true" class="max-w-[7rem] truncate">{{ user.username }}</span>
+    </span>
+  </li>
   <li>
     <form method="post" action="{% url 'accounts:logout' %}">
       {% csrf_token %}
-      <button type="submit" class="flex min-h-tap w-full items-center gap-2 rounded px-3 font-semibold hover:bg-paper">{% icon "log-out" %}{% t "nav_logout" %}</button>
+      <button type="submit" class="flex min-h-tap min-w-tap w-full items-center gap-2 rounded px-3 font-semibold hover:bg-paper sm:justify-center sm:px-2" title="{% t 'nav_logout' %}">{% icon "log-out" %}<span class="sm:sr-only">{% t "nav_logout" %}</span></button>
     </form>
   </li>
 {% else %}
-  <li><a href="{% url 'accounts:login' %}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper">{% icon "log-in" %}{% t "nav_login" %}</a></li>
+  <li><a href="{% url 'accounts:login' %}" class="flex min-h-tap items-center gap-2 rounded px-3 no-underline hover:bg-paper sm:px-2">{% icon "log-in" %}{% t "nav_login" %}</a></li>
   <li><a href="{% url 'accounts:register' %}" class="btn-primary w-full px-3">{% icon "user-plus" %}{% t "nav_register" %}</a></li>
 {% endif %}

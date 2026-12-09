@@ -165,6 +165,54 @@ class LogoTests(TestCase):
         self.assertNotContains(response, "logo.svg")
 
 
+class TypeAndColourTests(TestCase):
+    """Self-hosted interface fonts, the display font preload, and amber kept for Tight only."""
+
+    def test_font_files_resolve_and_only_display_font_is_preloaded(self):
+        from django.contrib.staticfiles import finders
+
+        for name in ("vendor/fonts/anek-bangla-wght.woff2", "vendor/fonts/hind-siliguri-400.woff2"):
+            self.assertIsNotNone(finders.find(name), name)
+        response = self.client.get("/")
+        preloads = re.findall(r'<link rel="preload" href="([^"]+)" as="font"', response.content.decode())
+        self.assertEqual(preloads, ["/static/vendor/fonts/anek-bangla-wght.woff2"])
+        self.assertNotContains(response, "fonts.googleapis.com")
+
+    def test_amber_only_marks_the_tight_state(self):
+        templates = settings.BASE_DIR / "templates"
+        # The risk badge and gauge draw the Tight state; the styleguide shows the swatch;
+        # warning alerts and the weather fallback label use an amber border or icon.
+        allowed = {"risk_badge.html", "shelf_gauge.html", "styleguide.html", "alert.html", "_shelf_life.html"}
+        offenders = [p.name for p in templates.rglob("*.html") if p.name not in allowed and "amber" in p.read_text(encoding="utf-8")]
+        self.assertEqual(offenders, [])
+
+
+class GaugeTests(TestCase):
+    """The likely spoilage window is red (unsafe) in every risk state."""
+
+    def test_window_and_legend_are_unsafe_red_for_every_band(self):
+        from django.template import Context, Template
+
+        for band in ("safe", "tight", "unsafe"):
+            html = Template("{% load ui %}{% shelf_gauge 6 20 40 band %}").render(Context({"band": band, "lang": "en"}))
+            self.assertEqual(len(re.findall(r'class="gauge-window[^"]*text-unsafe', html)), 2, band)
+            self.assertIn(STRINGS["gauge_range"]["en"], html)
+            self.assertNotIn("text-safe", html)
+            self.assertNotIn("text-amber", html)
+
+    def test_ticks_every_12_hours_with_at_most_four_labels(self):
+        from django.template import Context, Template
+
+        for elapsed, low, high in ((6, 62, 82), (6, 480, 586), (2, 3, 5)):
+            ctx = Template("{% load ui %}{% shelf_gauge e lo hi 'safe' %}").render(Context({"e": elapsed, "lo": low, "hi": high, "lang": "en"}))
+            ticks = re.findall(r'class="absolute top-0 h-1.5 w-px bg-muted"', ctx)
+            self.assertEqual(len(ticks), int((elapsed + high) // 12) + 1)
+            labels = re.findall(r'class="num absolute top-2[^"]*"[^>]*>([^<]+)<', ctx)
+            self.assertLessEqual(len(labels), 4)
+            self.assertEqual(labels[0], "0 h")
+            self.assertIn(STRINGS["gauge_now"]["en"], ctx)
+
+
 class HomePageTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -172,13 +220,16 @@ class HomePageTests(TestCase):
 
         call_command("seed_reference", verbosity=0)
 
-    def test_hero_buttons_and_live_gauge(self):
-        response = self.client.get("/")
-        self.assertContains(response, 'href="/quick/"')
-        self.assertContains(response, 'href="/accounts/register/"')
-        self.assertContains(response, STRINGS["sample"]["bn"])
-        # gauge text equivalent from the engine: red tomato, 6 h at 25 C, 43 to 55 h left
-        self.assertContains(response, "আরও ৪৩ থেকে ৫৫ ঘণ্টা ভালো থাকতে পারে")
+    def test_hero_has_buttons_and_photo_but_no_gauge_card(self):
+        html = self.client.get("/").content.decode()
+        hero = re.search(r'<section aria-labelledby="hero-heading".*?</section>', html, re.S).group(0)
+        self.assertIn('href="/quick/"', hero)
+        self.assertIn('href="/accounts/register/"', hero)
+        self.assertIn("/static/img/home/tomatoes.jpg", hero)
+        self.assertNotIn("<figure", hero)
+        self.assertNotIn(STRINGS["sample"]["bn"], hero)
+        # The engine sample stays in the shelf life tab preview: red tomato, 6 h at 25°C.
+        self.assertIn(STRINGS["home_hero_gauge_caption"]["bn"].format(hours="৬"), html)
 
     def test_stats_are_sourced(self):
         response = self.client.get("/")
@@ -194,9 +245,42 @@ class HomePageTests(TestCase):
             self.assertContains(response, f"<li>{name}</li>")
         for key in ("loss_bau_fe", "loss_bau_ds", "fao_151", "fao_152", "openmeteo_licence"):
             self.assertContains(response, settings.SOURCE_LINKS[key])
-        self.assertContains(response, STRINGS["disclaimer"]["bn"])
-        self.assertContains(response, STRINGS["footer_licence"]["bn"])
         self.assertContains(response, 'name="lang" value="en"', count=2)
+        html = response.content.decode()
+        docs = re.search(r"<details[^>]*>\s*<summary[^>]*><span>([^<]*)</span>", html.split('id="evidence-heading"')[1]).group(1)
+        self.assertEqual(docs, STRINGS["evidence_docs_count"]["bn"].format(n="৮"))
+
+    def test_footer_on_every_page_keeps_credits_reachable(self):
+        from apps.common.home_media import PHOTOS
+
+        for path in ("/", "/quick/", "/accounts/login/", "/accounts/register/"):
+            html = self.client.get(path).content.decode()
+            footer = re.search(r"<footer.*</footer>", html, re.S).group(0)
+            # Weather attribution is visible, outside the disclosure.
+            visible = footer.split("<details")[0]
+            self.assertIn(settings.SOURCE_LINKS["openmeteo"], visible)
+            self.assertIn(settings.SOURCE_LINKS["openmeteo_licence"], visible)
+            self.assertIn(STRINGS["footer_copyright"]["bn"], visible)
+            credits = footer.split("<details")[1]
+            self.assertIn(STRINGS["footer_credits"]["bn"], credits)
+            for photo in PHOTOS.values():
+                self.assertIn(photo.source_url, credits, path)
+                self.assertIn(photo.licence_url, credits, path)
+            for key in ("fao_151", "fao_152", "loss_tbs", "loss_bau_fe", "loss_bau_ds", "districts"):
+                self.assertIn(settings.SOURCE_LINKS[key], credits)
+            self.assertNotIn(STRINGS["disclaimer"]["bn"], footer)
+
+    def test_footer_links_follow_the_role(self):
+        from apps.accounts.models import User
+
+        html = self.client.get("/").content.decode()
+        footer = re.search(r"<footer.*</footer>", html, re.S).group(0)
+        self.assertIn('href="/accounts/login/"', footer)
+        farmer = User.objects.create_user("f1", password="x-pass-123", role="farmer")
+        self.client.force_login(farmer)
+        footer = re.search(r"<footer.*</footer>", self.client.get("/").content.decode(), re.S).group(0)
+        self.assertIn(STRINGS["nav_lots"]["bn"], footer)
+        self.assertNotIn('href="/accounts/login/"', footer)
 
     def test_both_loss_ranges_shown_separately_with_sources(self):
         response = self.client.get("/")
@@ -268,3 +352,79 @@ class HomePageTests(TestCase):
         for key in ("home_title", "tabs_title", "aud_farmer_title", "aud_buyer_title", "evidence_title", "faq_title", "cta_title", "stat_bau_value"):
             self.assertContains(response, escape(STRINGS[key]["en"]))
         self.assertContains(response, "<details class=\"group\">", count=5)
+
+
+def jpeg_size(data: bytes) -> tuple[int, int]:
+    """Width and height from a JPEG's first SOF marker (no image library needed)."""
+    i = 2
+    while i < len(data):
+        marker, length = data[i + 1], int.from_bytes(data[i + 2 : i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7 : i + 9], "big"), int.from_bytes(data[i + 5 : i + 7], "big")
+        i += 2 + length
+    raise ValueError("no SOF marker")
+
+
+class CropPhotoTests(TestCase):
+    """One credited Commons photo per crop profile, shown on the quick check, the lot page and the board."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from django.core.management import call_command
+
+        call_command("seed_reference", verbosity=0)
+
+    def test_every_crop_has_a_real_photo_with_its_size_and_alt(self):
+        from django.contrib.staticfiles import finders
+
+        from apps.common.home_media import CROP_PHOTOS
+        from apps.lots.models import Crop
+
+        self.assertEqual(set(CROP_PHOTOS), set(Crop.objects.values_list("slug", flat=True)))
+        for slug, photo in CROP_PHOTOS.items():
+            path = finders.find(f"img/crops/{photo.file}")
+            self.assertIsNotNone(path, slug)
+            with open(path, "rb") as handle:
+                data = handle.read()
+            self.assertEqual(data[:3], b"\xff\xd8\xff", slug)
+            self.assertEqual(jpeg_size(data), (photo.width, photo.height), slug)
+            self.assertEqual(photo.width, 960, slug)
+            for lang in ("bn", "en"):
+                self.assertTrue(STRINGS[photo.alt_key][lang], slug)
+            self.assertTrue(photo.source_url.startswith("https://commons.wikimedia.org/wiki/File:"), slug)
+
+    def test_quick_form_has_every_photo_lazy_and_hidden_until_chosen(self):
+        html = self.client.get("/quick/").content.decode()
+        photos = re.findall(r'<img [^>]*class="crop-photo crop-photo--[^"]*"[^>]*>', html)
+        self.assertEqual(len(photos), 7)
+        for tag in photos:
+            self.assertIn('loading="lazy"', tag)
+            self.assertIn("aspect-[4/3]", tag)
+            self.assertIn("rounded-photo", tag)
+        self.assertIn(f'alt="{STRINGS["photo_crop_banana"]["bn"]}"', html)
+
+    def test_credits_in_footer_once_each(self):
+        html = self.client.get("/quick/").content.decode()
+        for page in ("Brassica_oleracea_2011_G1.jpg", "Cauliflower2.jpg", "Papaya_1_Bangladesh_.jpg"):
+            self.assertEqual(html.count(f"https://commons.wikimedia.org/wiki/File:{page}"), 1, page)
+        # The red tomato and brinjal files are also home photos: credited once.
+        self.assertEqual(html.count("https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg"), 1)
+        self.assertEqual(html.count("https://commons.wikimedia.org/wiki/File:Brinjal_of_Bangladesh_(1).jpg"), 1)
+        # The night photo it replaced is gone.
+        self.assertNotIn("Cauliflower_Dhaka.jpg", html)
+
+    def test_bangla_credit_titles_are_marked_bn(self):
+        html = self.client.get("/quick/").content.decode()
+        self.assertIn('lang="bn">সবরী কলা</a>', html)
+        self.assertIn('lang="bn">কাঁচা টমেটো</a>', html)
+        self.assertIn('lang="en">Bangladeshi Tomato</a>', html)
+
+    @override_settings(CROP_MEDIA_CDN="https://cdn.example.test/crops")
+    def test_cdn_with_local_fallback(self):
+        self.client.cookies[settings.FG_LANG_COOKIE] = "en"
+        html = self.client.get("/quick/").content.decode()
+        self.assertIn(
+            '<img src="https://cdn.example.test/crops/papaya.jpg" data-fallback="/static/img/crops/papaya.jpg" '
+            'onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Three green papayas hanging on the tree"',
+            html,
+        )

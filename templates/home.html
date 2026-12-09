@@ -2,17 +2,17 @@
 {% load ui %}
 {% comment %}
 Home page. Bands alternate deep green, paper and white. Every number is either
-sourced (stats, evidence band) or computed by the engine (gauge, tab previews).
+sourced (stats, evidence band) or computed by the engine (tab previews).
 Tabs are plain sections without JavaScript; the script at the end turns them into ARIA tabs.
 {% endcomment %}
 {% block main_class %}w-full flex-1{% endblock %}
 {% block messages_class %}mx-auto max-w-5xl px-4 pt-6 sm:px-6{% endblock %}
 {% block content %}
-<section aria-labelledby="hero-heading" class="dark-band bg-ink text-paper">
+<section aria-labelledby="hero-heading" class="dark-band bg-band text-white">
   <div class="mx-auto grid max-w-5xl items-center gap-10 px-4 pb-28 pt-12 sm:px-6 md:grid-cols-2 md:pb-36 md:pt-20">
     <div class="space-y-6">
       <h1 id="hero-heading" class="text-2xl font-bold md:text-3xl lg:text-4xl">{% t "home_title" %}</h1>
-      <p class="text-lg text-line">{% t "home_hero_text" %}</p>
+      <p class="text-lg text-band-soft">{% t "home_hero_text" %}</p>
       {% if user.is_authenticated %}<p class="font-semibold">{% t "home_welcome" name=user.username %}</p>{% endif %}
       <div class="flex flex-wrap gap-3">
         <a href="{% url 'quick' %}" class="btn-light">{% icon "timer" %}{% t "home_cta_quick" %}</a>
@@ -23,19 +23,6 @@ Tabs are plain sections without JavaScript; the script at the end turns them int
     </div>
     <div>
       {% home_photo "tomatoes" css="aspect-[3/2] h-auto w-full rounded-photo object-cover" eager=True %}
-      {% if example %}
-        <figure class="relative mx-3 -mt-16 space-y-3 rounded border border-line bg-surface p-4 text-ink sm:mx-6">
-          <figcaption class="flex flex-wrap items-center gap-2 text-sm text-muted">
-            <span class="rounded border border-muted px-2 font-semibold text-ink">{% t "sample" %}</span>
-            <span>{% t "home_hero_gauge_caption" hours=example.hours %}</span>
-          </figcaption>
-          <div class="flex flex-wrap gap-2">
-            {% risk_badge example.estimate.band %}
-            {% include "components/countdown_badge.html" with low=example.low_h high=example.high_h %}
-          </div>
-          {% shelf_gauge example.estimate.elapsed_hours example.estimate.remaining_hours_pessimistic example.estimate.remaining_hours_optimistic example.estimate.band %}
-        </figure>
-      {% endif %}
     </div>
   </div>
 </section>
@@ -66,11 +53,11 @@ Tabs are plain sections without JavaScript; the script at the end turns them int
       <p class="text-lg text-muted">{% t "tabs_intro" %}</p>
     </div>
     <div data-tabs>
-      <div role="tablist" aria-labelledby="tabs-heading" class="tab-row -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" data-tablist hidden>
-        <button type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="true" class="tab-chip btn-secondary shrink-0 whitespace-nowrap rounded-full">{% icon "timer" %}{% t "tab_shelf" %}</button>
-        <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary shrink-0 whitespace-nowrap rounded-full">{% icon "scale" %}{% t "tab_plan" %}</button>
-        <button type="button" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary shrink-0 whitespace-nowrap rounded-full">{% icon "sprout" %}{% t "tab_board" %}</button>
-        <button type="button" role="tab" id="tab-advice" aria-controls="panel-advice" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary shrink-0 whitespace-nowrap rounded-full">{% icon "book-open" %}{% t "tab_advice" %}</button>
+      <div role="tablist" aria-labelledby="tabs-heading" class="tab-row grid auto-rows-fr grid-cols-2 gap-2 pb-2 min-[641px]:flex min-[641px]:overflow-x-auto" data-tablist hidden>
+        <button type="button" role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="true" class="tab-chip btn-secondary rounded px-3 min-[641px]:rounded-full min-[641px]:shrink-0 min-[641px]:whitespace-nowrap min-[641px]:px-4">{% icon "timer" %}{% t "tab_shelf" %}</button>
+        <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary rounded px-3 min-[641px]:rounded-full min-[641px]:shrink-0 min-[641px]:whitespace-nowrap min-[641px]:px-4">{% icon "scale" %}{% t "tab_plan" %}</button>
+        <button type="button" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary rounded px-3 min-[641px]:rounded-full min-[641px]:shrink-0 min-[641px]:whitespace-nowrap min-[641px]:px-4">{% icon "sprout" %}{% t "tab_board" %}</button>
+        <button type="button" role="tab" id="tab-advice" aria-controls="panel-advice" aria-selected="false" tabindex="-1" class="tab-chip btn-secondary rounded px-3 min-[641px]:rounded-full min-[641px]:shrink-0 min-[641px]:whitespace-nowrap min-[641px]:px-4">{% icon "book-open" %}{% t "tab_advice" %}</button>
       </div>
       <div class="mt-6 space-y-12">
         <section id="panel-shelf" data-tab-panel aria-labelledby="panel-shelf-heading" class="grid items-start gap-6 rounded border border-line bg-surface p-5 md:grid-cols-2 md:p-8">
@@ -199,33 +186,33 @@ Tabs are plain sections without JavaScript; the script at the end turns them int
   </div>
 </section>
 
-<section aria-labelledby="evidence-heading" class="dark-band bg-ink text-paper">
+<section aria-labelledby="evidence-heading" class="dark-band bg-band text-white">
   <div class="mx-auto max-w-5xl space-y-10 px-4 py-16 sm:px-6 md:py-24" data-reveal>
     <div class="max-w-2xl space-y-3">
       <h2 id="evidence-heading" class="text-xl font-bold md:text-2xl">{% t "evidence_title" %}</h2>
-      <p class="text-lg text-line">{% t "evidence_intro" %}</p>
+      <p class="text-lg text-band-soft">{% t "evidence_intro" %}</p>
     </div>
-    <ul aria-label="{% t 'evidence_names_label' %}" class="flex flex-wrap gap-x-8 gap-y-2 border-y border-line/40 py-4 text-lg font-bold" lang="en">
+    <ul aria-label="{% t 'evidence_names_label' %}" class="flex flex-wrap gap-x-8 gap-y-2 border-y border-lime py-4 text-lg font-bold" lang="en">
       <li>FAO</li><li>BARI</li><li>BARC</li><li>Bangladesh Agricultural University</li><li>Open-Meteo</li>
     </ul>
     <div class="grid gap-10 md:grid-cols-2">
       <div class="space-y-3">
         <h3 class="font-bold">{% t "evidence_figures" %}</h3>
-        <ul class="space-y-3 text-line">
-          <li><a href="{{ sources.fao_151 }}" rel="noopener" class="text-paper">{% t "source_fao_151" %}</a></li>
-          <li><a href="{{ sources.fao_152 }}" rel="noopener" class="text-paper">{% t "source_fao_152" %}</a></li>
-          <li><a href="{{ sources.loss_tbs }}" rel="noopener" class="text-paper">{% t "stat_loss_source" %}</a></li>
-          <li>{% t "evidence_bau" %} <a href="{{ sources.loss_bau_fe }}" rel="noopener" class="text-paper" lang="en">The Financial Express</a>, <a href="{{ sources.loss_bau_ds }}" rel="noopener" class="text-paper" lang="en">The Daily Star</a></li>
-          <li><a href="{{ sources.openmeteo }}" rel="noopener" class="text-paper">{% t "attribution_openmeteo" %}</a> (<a href="{{ sources.openmeteo_licence }}" rel="noopener" class="text-paper">{% t "attribution_licence" %}</a>)</li>
-          <li><a href="{{ sources.districts }}" rel="noopener" class="text-paper">{% t "stat_districts_source" %}</a></li>
+        <ul class="space-y-3 text-band-soft">
+          <li><a href="{{ sources.fao_151 }}" rel="noopener" class="text-white">{% t "source_fao_151" %}</a></li>
+          <li><a href="{{ sources.fao_152 }}" rel="noopener" class="text-white">{% t "source_fao_152" %}</a></li>
+          <li><a href="{{ sources.loss_tbs }}" rel="noopener" class="text-white">{% t "stat_loss_source" %}</a></li>
+          <li>{% t "evidence_bau" %} <a href="{{ sources.loss_bau_fe }}" rel="noopener" class="text-white" lang="en">The Financial Express</a>, <a href="{{ sources.loss_bau_ds }}" rel="noopener" class="text-white" lang="en">The Daily Star</a></li>
+          <li><a href="{{ sources.openmeteo }}" rel="noopener" class="text-white">{% t "attribution_openmeteo" %}</a> (<a href="{{ sources.openmeteo_licence }}" rel="noopener" class="text-white">{% t "attribution_licence" %}</a>)</li>
+          <li><a href="{{ sources.districts }}" rel="noopener" class="text-white">{% t "stat_districts_source" %}</a></li>
         </ul>
       </div>
-      <div class="space-y-3">
-        <h3 class="font-bold">{% t "evidence_docs" %}</h3>
-        <ol class="space-y-3 text-line">
+      <details class="group space-y-3 self-start">
+        <summary class="flex min-h-tap cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden"><span>{% t "evidence_docs_count" n=documents|length %}</span>{% icon "chevron-down" "h-5 w-5 shrink-0 transition-transform group-open:rotate-180" %}</summary>
+        <ol class="space-y-3 text-band-soft">
           {% for doc in documents %}<li><span lang="en">{{ doc.title }}</span>{% if doc.year %}, <span class="num">{{ doc.year|digits:lang }}</span>{% endif %}</li>{% endfor %}
         </ol>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -263,17 +250,6 @@ Tabs are plain sections without JavaScript; the script at the end turns them int
 </section>
 {% endblock %}
 
-{% block footer_extra %}
-  <div class="mx-auto max-w-5xl border-t border-line px-4 py-6 text-sm text-muted sm:px-6">
-    <p class="font-semibold text-ink">{% t "footer_photos" %}</p>
-    <ul class="mt-2 space-y-1">
-      {% for photo in photo_credits %}
-        <li><a href="{{ photo.source_url }}" rel="noopener" lang="en">{{ photo.title }}</a>, <span lang="en">{{ photo.author }}</span>, <a href="{{ photo.licence_url }}" rel="noopener" lang="en">{{ photo.licence }}</a>, {% t "footer_photo_via" %}</li>
-      {% endfor %}
-    </ul>
-  </div>
-{% endblock %}
-
 {% block page_script %}
   <script>
     /* Tabs: sections without JavaScript; ARIA tabs with arrow keys, Home and End when it runs. */
@@ -307,16 +283,37 @@ Tabs are plain sections without JavaScript; the script at the end turns them int
       list.hidden = false;
       select(tabs[0], false);
     })();
-    /* Gentle scroll-in for bands marked data-reveal. Skipped when reduced motion is preferred. */
+    /* Scroll-in for the blocks inside each data-reveal band: fade and 28 px rise over 700 ms,
+       replayed each time a block enters the viewport (down or up) and reset once it has fully left.
+       Blocks entering together are staggered by 90 ms, at most 5 steps (0 to 360 ms). Blocks visible at load
+       are shown at once. No JavaScript or reduced motion: everything is simply visible. */
     (function () {
       if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var blocks = [];
+      document.querySelectorAll("[data-reveal]").forEach(function (band) {
+        Array.prototype.forEach.call(band.children, function (el) { blocks.push(el); });
+      });
+      blocks.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
+      });
       document.documentElement.classList.add("js-reveal");
-      var seen = new IntersectionObserver(function (entries) {
+      var observer = new IntersectionObserver(function (entries) {
+        var step = 0;
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); seen.unobserve(entry.target); }
+          var el = entry.target;
+          if (entry.isIntersecting) {
+            if (el.classList.contains("is-visible")) return;
+            el.style.setProperty("--reveal-delay", Math.min(step, 4) * 90 + "ms");
+            step += 1;
+            el.classList.add("is-visible");
+          } else {
+            el.style.setProperty("--reveal-delay", "0ms");
+            el.classList.remove("is-visible");
+          }
         });
-      }, { rootMargin: "0px 0px -10% 0px" });
-      document.querySelectorAll("[data-reveal]").forEach(function (el) { seen.observe(el); });
+      });
+      blocks.forEach(function (el) { observer.observe(el); });
     })();
   </script>
 {% endblock %}
