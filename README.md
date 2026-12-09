@@ -21,8 +21,8 @@ TechArenaX Vibe Coding Challenge Season 01, Theme 03 (Power Everyday Business), 
 
 A farmer who has just harvested tomatoes must decide fast: sell nearby now, carry the lot to a better market, or hold it. Every choice uses shelf life, and heat uses it faster. Published post harvest loss estimates for fruit and vegetables in Bangladesh differ by study, so they are kept apart:
 
-- Roughly 17 to 32 percent (FAO figures, reported by The Business Standard).
-- 23.6 to 43.5 percent for 13 fruits and vegetables (Bangladesh Agricultural University study, as reported by The Financial Express).
+- Roughly 17% to 32% (FAO figures, reported by The Business Standard).
+- 23.6% to 43.5% for 13 fruits and vegetables (Bangladesh Agricultural University study, as reported by The Financial Express).
 
 Full citations are in [docs/CREDITS.md](docs/CREDITS.md).
 
