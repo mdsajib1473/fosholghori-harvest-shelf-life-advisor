@@ -33,7 +33,7 @@ of the question, which can differ from the interface language.
         {% if advice.status == "answered" %}
           <article class="space-y-3 rounded border border-line bg-surface p-4" lang="{{ advice.language }}">
             <h3 class="font-bold">{% t "advice_answer_title" %}</h3>
-            <p class="whitespace-pre-line">{{ advice.answer }}</p>
+            <div class="space-y-2">{{ advice.answer_html }}</div>
           </article>
         {% elif advice.status == "not_found" %}
           {% t "advice_not_found_title" as nf_title %}{% t "advice_not_found" as nf_text %}

@@ -412,7 +412,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "en": "Answers come only from our source documents, with the sources named. Ask in English for an English answer.",
     },
     "field_question": {"bn": "আপনার প্রশ্ন", "en": "Your question"},
-    "help_question": {"bn": "যেমন: ফসল তোলার পর সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব?", "en": "For example: how do I keep the tomatoes good until evening after harvest?"},
+    "help_question": {"bn": "যেমন: ফসল তোলার পর সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব?", "en": "For example: How should tomatoes be harvested and packed to avoid damage?"},
     "err_question": {"bn": "৫০০ অক্ষরের মধ্যে একটি প্রশ্ন লিখুন।", "en": "Write a question of up to 500 characters."},
     "advice_submit": {"bn": "উত্তর খুঁজুন", "en": "Find the answer"},
     "advice_waking": {

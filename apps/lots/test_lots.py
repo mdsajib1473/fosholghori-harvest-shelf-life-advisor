@@ -253,6 +253,11 @@ class RescuePlanViewTests(LotTestCase):
         self.assertNotIn("<table", html)
         self.assertNotIn('class="alert', html)
 
+    def test_method_and_limits_open_on_the_lot_page(self):
+        lot = self.make_lot()
+        response = self.client.get(f"/lots/{lot.pk}/")
+        self.assertContains(response, '<details open class="rounded border border-line bg-surface">', count=1)
+
     def test_lot_page_starts_with_the_crop_photo(self):
         lot = self.make_lot()
         html = self.client.get(f"/lots/{lot.pk}/").content.decode()

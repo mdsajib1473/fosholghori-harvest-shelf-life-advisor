@@ -13,6 +13,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from django.conf import settings
+from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 from apps.common import cache_service, throttle
 from apps.common.sanitize import clean_text
@@ -57,6 +59,11 @@ class AdviceResult:
     translated: bool = False
     cached: bool = False
 
+    @property
+    def answer_html(self) -> str:
+        """The answer as escaped HTML, cleaned at display time so older cached answers are fixed too."""
+        return answer_html(self.answer)
+
 
 def detect_language(text: str) -> str:
     """bn when the question is mostly Bengali script, else en."""
@@ -87,10 +94,35 @@ def longest_shared_run(answer: str, source: str) -> int:
     return best
 
 
+LITERAL_NEWLINE = re.compile(r"\\r\\n|\\n")
+BULLET = "- "
+
+
 def clean_answer(text: str) -> str:
-    """Strip HTML and control characters line by line, keeping line breaks (bullet lists)."""
+    """
+    Turn literal backslash-n sequences from the model into line breaks, then strip
+    HTML and control characters line by line, keeping line breaks (bullet lists).
+    """
+    text = LITERAL_NEWLINE.sub("\n", text)
     lines = [clean_text(line, max_length=2000) for line in text.replace("\r", "").split("\n")]
     return "\n".join(line for line in lines if line)[:2000]
+
+
+def answer_html(text: str) -> str:
+    """Paragraphs, with runs of lines starting with "- " as a bulleted list; every piece of text is escaped."""
+    parts, bullets = [], []
+    for line in clean_answer(text).split("\n"):
+        if line.startswith(BULLET):
+            bullets.append(format_html("<li>{}</li>", line[len(BULLET) :].strip()))
+            continue
+        if bullets:
+            parts.append(format_html('<ul class="list-disc space-y-1 pl-5">{}</ul>', mark_safe("".join(bullets))))
+            bullets = []
+        if line:
+            parts.append(format_html("<p>{}</p>", line))
+    if bullets:
+        parts.append(format_html('<ul class="list-disc space-y-1 pl-5">{}</ul>', mark_safe("".join(bullets))))
+    return mark_safe("".join(parts))
 
 
 def make_validator(language: str, prompt_passages: Sequence[PromptPassage]):

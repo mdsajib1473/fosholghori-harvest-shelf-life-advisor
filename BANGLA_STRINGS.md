@@ -241,7 +241,7 @@ Every Bangla text the interface shows, with the English for context. Generated o
 | advice_title | ফসল রাখা নিয়ে প্রশ্ন করুন | Ask about handling |
 | advice_intro | উত্তর আসে শুধু আমাদের উৎস নথি থেকে, উৎসের নামসহ। বাংলায় প্রশ্ন করলে বাংলায় উত্তর পাবেন। | Answers come only from our source documents, with the sources named. Ask in English for an English answer. |
 | field_question | আপনার প্রশ্ন | Your question |
-| help_question | যেমন: ফসল তোলার পর সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব? | For example: how do I keep the tomatoes good until evening after harvest? |
+| help_question | যেমন: ফসল তোলার পর সন্ধ্যা পর্যন্ত টমেটো কীভাবে ভালো রাখব? | For example: How should tomatoes be harvested and packed to avoid damage? |
 | err_question | ৫০০ অক্ষরের মধ্যে একটি প্রশ্ন লিখুন। | Write a question of up to 500 characters. |
 | advice_submit | উত্তর খুঁজুন | Find the answer |
 | advice_waking | উত্তর খোঁজা হচ্ছে। বিনামূল্যের সার্ভার বা মডেল ঘুম থেকে জাগলে এক মিনিট পর্যন্ত লাগতে পারে। | Looking for the answer. If the free server or model is waking up, this can take up to a minute. |

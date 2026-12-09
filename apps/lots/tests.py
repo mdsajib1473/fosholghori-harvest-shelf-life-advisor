@@ -103,6 +103,8 @@ class QuickCheckViewTests(TestCase):
         self.assertNotContains(response, "<html")
         self.assertContains(response, 'id="quick-panel"')
         self.assertContains(response, 'aria-live="polite"')
+        # Method and limits is open in the swapped result, still a closable disclosure.
+        self.assertContains(response, '<details open class="rounded border border-line bg-surface">', count=1)
 
     def test_english(self):
         from django.conf import settings
