@@ -1,28 +1,37 @@
 # FosholGhori (ফসলঘড়ি)
 
-A bilingual web app that tells Bangladeshi smallholders how long a harvested lot will stay good, which way of selling it pays most, and which buyers want it.
+A bilingual web app that tells Bangladeshi smallholders how long a harvested lot will stay good which way of selling it pays most and which buyers want it.
 
 [![Live demo](https://img.shields.io/badge/live_demo-open-0B2F3A?style=flat-square)](https://fosholghori.onrender.com/)
 [![Demo video](https://img.shields.io/badge/demo_video-watch-0B2F3A?style=flat-square)](VIDEO_URL_PLACEHOLDER)
 [![Hugging Face Space](https://img.shields.io/badge/Hugging_Face-Space-FFD21E?style=flat-square)](https://huggingface.co/spaces/mdsajib1473/fosholghori-harvest-shelf-life-advisor)
+
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square)
 ![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?style=flat-square)
+![HTMX](https://img.shields.io/badge/HTMX-3366CC?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square)
 ![PostgreSQL with pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square)
+
+![OpenAI gpt-oss](https://img.shields.io/badge/OpenAI-gpt--oss-10A37F?style=flat-square)
+![Groq](https://img.shields.io/badge/Groq-inference-F55036?style=flat-square)
+![Qwen 3.5 9B](https://img.shields.io/badge/Qwen-3.5--9B-615CED?style=flat-square)
+![multilingual-e5-small embeddings](https://img.shields.io/badge/Embeddings-multilingual--e5--small-0B2F3A?style=flat-square)
+
+![Hosted on Render and Neon](https://img.shields.io/badge/hosted_on-Render_%2B_Neon-0B2F3A?style=flat-square)
 ![Tests](https://img.shields.io/badge/tests-246_%283_skipped%29-2E7D32?style=flat-square)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-555555?style=flat-square)](LICENSE)
 ![Bangla and English](https://img.shields.io/badge/languages-Bangla_and_English-0B2F3A?style=flat-square)
-![TechArenaX Season 01](https://img.shields.io/badge/TechArenaX-Season_01-7CC62E?style=flat-square)
 
 ![FosholGhori home page in Bangla at 1280 px: the headline asks how long harvested produce will stay good, with buttons for the quick check and registration beside a photo of tomatoes](docs/screenshots/home-hero-bangla-1280.png)
 
-TechArenaX Vibe Coding Challenge Season 01, Theme 03 (Power Everyday Business), Category 2 (Agriculture and Local Supply Chains), solo entry.
+TechArenaX Vibe Coding Challenge Season 01, Theme 03 (Power Everyday Business), Category 2 (Agriculture and Local Supply Chains), duo entry.
 
 ## The problem
 
 A farmer who has just harvested tomatoes must decide fast: sell nearby now, carry the lot to a better market, or hold it. Every choice uses shelf life, and heat uses it faster. Published post harvest loss estimates for fruit and vegetables in Bangladesh differ by study, so they are kept apart:
 
-- Roughly 17% to 32% (FAO figures, reported by The Business Standard).
-- 23.6% to 43.5% for 13 fruits and vegetables (Bangladesh Agricultural University study, as reported by The Financial Express).
+- Roughly **17% to 32%** (FAO figures, reported by The Business Standard).
+- **23.6% to 43.5%** for 13 fruits and vegetables (Bangladesh Agricultural University study, as reported by The Financial Express).
 
 Full citations are in [docs/CREDITS.md](docs/CREDITS.md).
 
