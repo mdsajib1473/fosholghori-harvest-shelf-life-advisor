@@ -47,7 +47,7 @@ class QuickCheckForm(forms.Form):
         self.fields["crop"].choices = list(groups.items())
         self.fields["maturity"].choices = [(m, translate(MATURITY_KEYS[m], lang)) for m in MATURITIES]
         max_hours = settings.QUICK_MAX_HOURS_SINCE_HARVEST
-        self.fields["hours"].widget.attrs.update({"inputmode": "numeric", "min": 0, "max": max_hours})
+        self.fields["hours"] = LocalIntegerField(min_value=0, max_value=max_hours, widget=LocalNumberInput(lang, decimal=False))
         self.fields["district"] = DistrictChoiceField(
             queryset=District.objects.order_by("name_bn" if lang == "bn" else "name_en"),
             lang=lang,

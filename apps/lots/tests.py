@@ -137,6 +137,56 @@ class QuickCheckViewTests(TestCase):
         self.assertContains(response, 'aria-invalid="true"')
         self.assertNotIn("result", response.context)
 
+    def test_hours_accepts_bangla_and_ascii_digits(self):
+        from django.conf import settings
+
+        for lang in ("bn", "en"):
+            with self.subTest(lang=lang):
+                self.client.cookies[settings.FG_LANG_COOKIE] = lang
+                bangla = self.get_with_weather(self.params(hours="৩৬"))
+                ascii_ = self.get_with_weather(self.params(hours="36"))
+                self.assertTrue(bangla.context["form"].is_valid())
+                self.assertTrue(ascii_.context["form"].is_valid())
+                self.assertEqual(bangla.context["form"].cleaned_data["hours"], 36)
+                self.assertEqual(bangla.context["result"].estimate, ascii_.context["result"].estimate)
+
+    def test_hours_rejects_bad_values_in_interface_language(self):
+        from django.conf import settings
+
+        from apps.common.i18n import translate
+
+        max_hours = settings.QUICK_MAX_HOURS_SINCE_HARVEST
+        for lang in ("bn", "en"):
+            self.client.cookies[settings.FG_LANG_COOKIE] = lang
+            cases = {
+                "৭৩": translate("err_hours", lang, max=max_hours),
+                "-১": translate("err_hours", lang, max=max_hours),
+                "abc": translate("err_hours", lang, max=max_hours),
+                "": translate("err_required", lang),
+            }
+            for value, message in cases.items():
+                with self.subTest(lang=lang, value=value):
+                    response = self.client.get("/quick/", self.params(hours=value))
+                    self.assertNotIn("result", response.context)
+                    self.assertEqual(response.context["form"].errors["hours"], [message])
+
+    def test_hours_input_is_text_with_numeric_keypad(self):
+        response = self.client.get("/quick/")
+        field = response.context["form"]["hours"]
+        self.assertEqual(field.field.widget.input_type, "text")
+        self.assertEqual(field.field.widget.attrs["inputmode"], "numeric")
+        self.assertContains(response, 'type="text" name="hours"')
+        self.assertNotContains(response, 'type="number"')
+
+    def test_invalid_hours_rerendered_in_interface_digits(self):
+        from django.conf import settings
+
+        response = self.client.get("/quick/", self.params(hours="73"))
+        self.assertContains(response, 'value="৭৩"')
+        self.client.cookies[settings.FG_LANG_COOKIE] = "en"
+        response = self.client.get("/quick/", self.params(hours="73"))
+        self.assertContains(response, 'value="73"')
+
     def test_tomato_needs_maturity(self):
         response = self.client.get("/quick/", self.params(maturity=""))
         self.assertNotIn("result", response.context)
@@ -159,3 +209,27 @@ class QuickCheckViewTests(TestCase):
     def test_other_crops_have_no_caution(self):
         response = self.get_with_weather(self.params())
         self.assertNotContains(response, "সতর্কতা:")
+
+
+class NoNumberInputTests(TestCase):
+    """Browsers limit type="number" to ASCII digits, so no form may render one."""
+
+    def test_no_field_renders_number_input(self):
+        from apps.accounts.forms import RegisterForm
+        from apps.market.forms import BuyRequestForm
+
+        from .forms import LotForm, QuickCheckForm, SaleOptionForm
+        from .models import Lot
+
+        for lang in ("bn", "en"):
+            forms = [
+                QuickCheckForm(lang=lang),
+                LotForm(lang=lang),
+                SaleOptionForm(kind="hold", lang=lang),
+                BuyRequestForm(lot=Lot(quantity_kg=Decimal("100")), lang=lang),
+                RegisterForm(lang=lang),
+            ]
+            for form in forms:
+                for name, field in form.fields.items():
+                    with self.subTest(lang=lang, form=type(form).__name__, field=name):
+                        self.assertNotEqual(getattr(field.widget, "input_type", None), "number")
